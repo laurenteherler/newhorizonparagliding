@@ -1,25 +1,47 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="de" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>New Horizon Paragliding – Tandemfliegen an der Kampenwand</title>
+  <title>New Horizon Paragliding – Tandemfliegen im Chiemgau</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- jsPDF für echten PDF-Gutschein-Download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
   <style>
+    /* ================= FARBTHEMEN (DARK & LIGHT) ================= */
     :root {
-      --bg-deep: #070d12;
-      --bg-surface: #0e1720;
-      --bg-card: rgba(16, 26, 36, 0.78);
-      --border-subtle: rgba(255, 255, 255, 0.1);
-      --text-main: #f3f7fa;
-      --text-muted: #98a9ba;
-      --accent-blue: #1d63ed;   /* Schirmblau aus dem Foto */
-      --accent-orange: #ff5a1f; /* Jacken-Orange aus dem Foto */
-      --alpine-green: #162a24;
+      --accent-blue: #1d63ed;
+      --accent-orange: #ff5a1f;
       --font-display: 'Barlow Condensed', sans-serif;
       --font-body: 'Plus Jakarta Sans', sans-serif;
+
+      /* Dark Mode (Nacht) */
+      --bg-deep: #070d12;
+      --bg-surface: #0e1720;
+      --bg-elevated: #13202d;
+      --bg-nav: rgba(7, 13, 18, 0.84);
+      --border-subtle: rgba(255, 255, 255, 0.11);
+      --text-main: #f3f7fa;
+      --text-muted: #98a9ba;
+      --card-shadow: 0 24px 54px rgba(0, 0, 0, 0.5);
+      --input-bg: rgba(7, 13, 18, 0.72);
+      --hero-fade-bottom: #070d12;
+    }
+
+    html[data-theme="light"] {
+      /* Light Mode (Tag: Sonnenauf- bis Untergang) */
+      --bg-deep: #f4f7fb;
+      --bg-surface: #ffffff;
+      --bg-elevated: #eaf0f7;
+      --bg-nav: rgba(244, 247, 251, 0.88);
+      --border-subtle: rgba(15, 28, 46, 0.11);
+      --text-main: #0e1a28;
+      --text-muted: #52657a;
+      --card-shadow: 0 20px 44px rgba(14, 26, 40, 0.08);
+      --input-bg: #f8fafd;
+      --hero-fade-bottom: #f4f7fb;
     }
 
     * {
@@ -33,6 +55,7 @@
       background-color: var(--bg-deep);
       color: var(--text-main);
       font-family: var(--font-body);
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
     body {
@@ -47,7 +70,7 @@
       left: 0;
       width: 100%;
       z-index: 100;
-      padding: 1.2rem 5vw;
+      padding: 1rem 5vw;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -56,9 +79,21 @@
     }
 
     .navbar.scrolled {
-      background: rgba(7, 13, 18, 0.82);
+      background: var(--bg-nav);
       backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom-color: var(--border-subtle);
+    }
+
+    /* Über dem dunklen Foto-Hero bleibt der Nav-Text vor dem Scrollen immer hell */
+    .navbar:not(.scrolled) .brand,
+    .navbar:not(.scrolled) .nav-links a:not(.btn-primary),
+    .navbar:not(.scrolled) .theme-toggle {
+      color: #f3f7fa;
+    }
+
+    .navbar:not(.scrolled) .brand-text span {
+      color: rgba(243, 247, 250, 0.78);
     }
 
     .brand {
@@ -74,6 +109,7 @@
       height: 34px;
       border-radius: 8px;
       background: linear-gradient(135deg, var(--accent-blue), #0f3b9c);
+      color: #fff;
       display: grid;
       place-items: center;
       font-family: var(--font-display);
@@ -98,15 +134,21 @@
 
     .brand-text span {
       font-size: 0.68rem;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--text-muted);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 2rem;
+      gap: 1.6rem;
       list-style: none;
     }
 
@@ -119,14 +161,33 @@
     }
 
     .nav-links a:hover {
+      color: var(--accent-orange);
+    }
+
+    .theme-toggle {
+      background: rgba(128, 128, 128, 0.14);
+      border: 1px solid var(--border-subtle);
       color: var(--text-main);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.08);
     }
 
     .btn-primary {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.5rem;
-      padding: 0.75rem 1.45rem;
+      padding: 0.78rem 1.45rem;
       background: var(--accent-orange);
       color: #fff !important;
       font-weight: 600;
@@ -136,39 +197,41 @@
       border: none;
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-      box-shadow: 0 8px 24px rgba(255, 90, 31, 0.3);
+      box-shadow: 0 8px 24px rgba(255, 90, 31, 0.28);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
       background: #ff6e3a;
-      box-shadow: 0 12px 28px rgba(255, 90, 31, 0.45);
+      box-shadow: 0 12px 28px rgba(255, 90, 31, 0.42);
     }
 
     .btn-ghost {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 0.5rem;
-      padding: 0.75rem 1.45rem;
-      background: rgba(255, 255, 255, 0.06);
+      padding: 0.78rem 1.45rem;
+      background: transparent;
       color: var(--text-main);
       font-weight: 600;
       font-size: 0.9rem;
       border-radius: 999px;
       text-decoration: none;
       border: 1px solid var(--border-subtle);
+      cursor: pointer;
       transition: background 0.2s ease, border-color 0.2s ease;
     }
 
     .btn-ghost:hover {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.28);
+      background: rgba(29, 99, 237, 0.08);
+      border-color: var(--accent-blue);
     }
 
-    /* ================= SCROLL-ZOOM KAMPENWAND HERO ================= */
+    /* ================= KOMPAKTER SCROLL-ZOOM HERO (FOTOREALISTISCH) ================= */
     .kampenwand-track {
       position: relative;
-      height: 460vh;
+      height: 255vh; /* Deutlich verkürzt für direktes, flüssiges Scrollen */
       width: 100%;
     }
 
@@ -178,31 +241,39 @@
       height: 100vh;
       width: 100%;
       overflow: hidden;
-      background: radial-gradient(circle at 55% 28%, #1c3654 0%, #0d1b2a 48%, #070d12 100%);
+      background: #0a141f;
     }
 
-    .mountain-stage {
+    .photo-stage {
       position: absolute;
       inset: 0;
       width: 100%;
       height: 100%;
       will-change: transform;
-      transform-origin: 54% 48%;
+      transform-origin: 52% 42%;
     }
 
-    .mountain-stage svg {
+    /* Fotorealistisches Kampenwand- / Alpenmassiv-Bild */
+    .photo-stage img {
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 40%;
       display: block;
+      filter: contrast(1.06) saturate(1.1) brightness(0.86);
+      transition: filter 0.4s ease;
+    }
+
+    html[data-theme="light"] .photo-stage img {
+      filter: contrast(1.04) saturate(1.12) brightness(0.95);
     }
 
     .stage-vignette {
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(180deg, rgba(7, 13, 18, 0.55) 0%, transparent 25%, transparent 72%, #070d12 100%),
-        radial-gradient(circle at center, transparent 45%, rgba(7, 13, 18, 0.65) 100%);
+        linear-gradient(180deg, rgba(7, 13, 18, 0.58) 0%, rgba(7, 13, 18, 0.18) 32%, rgba(7, 13, 18, 0.28) 72%, var(--hero-fade-bottom) 100%),
+        radial-gradient(circle at center, transparent 42%, rgba(7, 13, 18, 0.52) 100%);
       pointer-events: none;
       z-index: 4;
     }
@@ -217,7 +288,7 @@
       align-items: center;
       text-align: center;
       padding: 0 6vw;
-      pointer-events: auto;
+      color: #f3f7fa;
       will-change: opacity, transform;
     }
 
@@ -225,72 +296,80 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      padding: 0.4rem 1rem;
+      padding: 0.42rem 1.05rem;
       border-radius: 999px;
-      background: rgba(29, 99, 237, 0.18);
-      border: 1px solid rgba(29, 99, 237, 0.45);
-      color: #93c5fd;
+      background: rgba(10, 20, 32, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #e0edff;
       font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-bottom: 1.25rem;
-      backdrop-filter: blur(8px);
+      margin-bottom: 1.1rem;
+      backdrop-filter: blur(10px);
     }
 
     .hero-intro h1 {
       font-family: var(--font-display);
-      font-size: clamp(3.4rem, 9.5vw, 7.8rem);
+      font-size: clamp(3.3rem, 9vw, 7.4rem);
       font-weight: 800;
       line-height: 0.92;
       letter-spacing: 0.02em;
       text-transform: uppercase;
-      max-width: 14ch;
-      text-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+      max-width: 15ch;
+      text-shadow: 0 16px 42px rgba(0, 0, 0, 0.55);
     }
 
     .hero-intro h1 span {
       color: transparent;
-      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);
+      -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.92);
     }
 
     .hero-intro p {
-      margin-top: 1.25rem;
-      max-width: 540px;
-      color: #d0dce7;
-      font-size: clamp(1rem, 1.4vw, 1.15rem);
+      margin-top: 1.15rem;
+      max-width: 560px;
+      color: #eaf2fa;
+      font-size: clamp(1rem, 1.35vw, 1.12rem);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
     }
 
     .hero-actions {
-      margin-top: 2rem;
+      margin-top: 1.8rem;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 1rem;
+      gap: 0.9rem;
+    }
+
+    .hero-actions .btn-ghost {
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.38);
+      background: rgba(10, 20, 32, 0.45);
+      backdrop-filter: blur(8px);
     }
 
     .scroll-cue {
       position: absolute;
-      bottom: 2.2rem;
+      bottom: 2rem;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.45rem;
-      font-size: 0.75rem;
+      gap: 0.4rem;
+      font-size: 0.74rem;
       letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--text-muted);
-      animation: floatCue 2.2s ease-in-out infinite;
+      color: rgba(255, 255, 255, 0.85);
+      animation: floatCue 2s ease-in-out infinite;
     }
 
     @keyframes floatCue {
-      0%, 100% { transform: translate(-50%, 0); opacity: 0.7; }
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.75; }
       50% { transform: translate(-50%, 7px); opacity: 1; }
     }
 
-    /* ================= ABLAUF-SCHRITTE ================= */
+    /* ================= 4 ABLAUF-SCHRITTE ================= */
     .steps-overlay {
       position: absolute;
       inset: 0;
@@ -298,24 +377,23 @@
       pointer-events: none;
       display: flex;
       align-items: center;
-      justify-content: flex-start;
       padding: 0 6vw;
     }
 
     .step-card {
       position: absolute;
       max-width: 440px;
-      padding: 2rem 2.2rem;
+      padding: 1.9rem 2.1rem;
       border-radius: 20px;
-      background: rgba(9, 16, 24, 0.76);
+      background: rgba(9, 16, 24, 0.78);
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
-      border: 1px solid rgba(255, 255, 255, 0.13);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #f3f7fa;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
       opacity: 0;
-      transform: translateY(32px) scale(0.97);
-      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
-      pointer-events: none;
+      transform: translateY(24px) scale(0.97);
+      transition: opacity 0.35s ease, transform 0.35s ease;
     }
 
     .step-card.is-active {
@@ -331,71 +409,72 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
 
     .step-num {
       font-family: var(--font-display);
       font-size: 1rem;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--accent-orange);
       font-weight: 700;
     }
 
     .step-alt {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
       color: #93c5fd;
-      background: rgba(29, 99, 237, 0.2);
-      border: 1px solid rgba(29, 99, 237, 0.4);
-      padding: 0.22rem 0.65rem;
+      background: rgba(29, 99, 237, 0.25);
+      border: 1px solid rgba(29, 99, 237, 0.45);
+      padding: 0.2rem 0.65rem;
       border-radius: 999px;
     }
 
     .step-card h2 {
       font-family: var(--font-display);
-      font-size: clamp(1.9rem, 3vw, 2.5rem);
+      font-size: clamp(1.85rem, 2.8vw, 2.4rem);
       line-height: 1.05;
       text-transform: uppercase;
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.65rem;
     }
 
     .step-card p {
-      color: #c8d5e2;
-      font-size: 0.96rem;
+      color: #d3dfeb;
+      font-size: 0.95rem;
     }
 
     .altitude-hud {
       position: absolute;
-      right: 2.2rem;
+      right: 2rem;
       top: 50%;
       transform: translateY(-50%);
       z-index: 15;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.7rem;
       opacity: 0;
-      transition: opacity 0.4s ease;
+      transition: opacity 0.3s ease;
     }
 
     .altitude-hud.visible { opacity: 1; }
 
     .hud-value {
       font-family: var(--font-display);
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 700;
       letter-spacing: 0.06em;
-      color: var(--text-main);
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
       writing-mode: vertical-rl;
       transform: rotate(180deg);
     }
 
     .hud-bar {
       width: 3px;
-      height: 140px;
-      background: rgba(255, 255, 255, 0.16);
+      height: 120px;
+      background: rgba(255, 255, 255, 0.25);
       border-radius: 4px;
       overflow: hidden;
       position: relative;
@@ -408,12 +487,11 @@
       width: 100%;
       height: 0%;
       background: linear-gradient(180deg, var(--accent-orange), var(--accent-blue));
-      border-radius: 4px;
     }
 
     /* ================= ALLGEMEINE SEKTIONEN ================= */
     section.content-section {
-      padding: 6.5rem 6vw;
+      padding: 5.5rem 6vw;
       max-width: 1320px;
       margin: 0 auto;
     }
@@ -424,144 +502,84 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--accent-orange);
-      margin-bottom: 0.75rem;
+      margin-bottom: 0.65rem;
     }
 
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-size: clamp(2.3rem, 4.8vw, 3.8rem);
       line-height: 0.98;
       text-transform: uppercase;
-      margin-bottom: 1.2rem;
+      margin-bottom: 1rem;
     }
 
-    /* ================= PILOT & FOTO SHOWCASE ================= */
-    .experience-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 4rem;
-      align-items: center;
-    }
-
-    .photo-showcase {
-      position: relative;
-      border-radius: 26px;
-      overflow: hidden;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.6);
-      aspect-ratio: 4 / 4.2;
-    }
-
-    .photo-showcase img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 42%;
-      filter: contrast(1.1) saturate(1.18) brightness(0.95);
-      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .photo-showcase:hover img {
-      transform: scale(1.04);
-    }
-
-    .photo-showcase::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(7, 13, 18, 0.32) 0%, transparent 28%, transparent 62%, rgba(7, 13, 18, 0.88) 100%),
-        linear-gradient(125deg, rgba(29, 99, 237, 0.16) 0%, transparent 45%);
-      pointer-events: none;
-    }
-
-    .photo-caption-bar {
-      position: absolute;
-      bottom: 1.4rem;
-      left: 1.4rem;
-      right: 1.4rem;
-      z-index: 3;
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 1rem;
-    }
-
-    .photo-tag {
-      background: rgba(7, 13, 18, 0.75);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      padding: 0.7rem 1rem;
-      border-radius: 14px;
-    }
-
-    .photo-tag strong {
-      display: block;
-      font-size: 0.9rem;
-      color: var(--text-main);
-    }
-
-    .photo-tag span {
-      font-size: 0.76rem;
+    .section-lead {
       color: var(--text-muted);
-    }
-
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      padding: 0.45rem 0.85rem;
-      border-radius: 999px;
-      background: rgba(255, 90, 31, 0.9);
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .experience-copy p {
-      color: var(--text-muted);
-      margin-bottom: 1.4rem;
+      max-width: 660px;
       font-size: 1.02rem;
     }
 
-    .stats-row {
+    /* ================= FLUGBERGE STRIP (GLEICHWERTIG) ================= */
+    .mountains-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.2rem;
-      margin: 2rem 0 2.4rem;
-      padding-top: 1.8rem;
-      border-top: 1px solid var(--border-subtle);
+      gap: 1.25rem;
+      margin-top: 2.2rem;
+      margin-bottom: 3.5rem;
     }
 
-    .stat-item strong {
-      display: block;
+    .mountain-pill-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.4rem 1.5rem;
+      box-shadow: var(--card-shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .mountain-pill-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mountain-pill-card h3 {
       font-family: var(--font-display);
-      font-size: 2.3rem;
-      line-height: 1;
-      color: var(--text-main);
+      font-size: 1.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
     }
 
-    .stat-item span {
-      font-size: 0.82rem;
+    .mountain-height {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--accent-blue);
+      background: rgba(29, 99, 237, 0.12);
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+    }
+
+    .mountain-pill-card p {
+      font-size: 0.88rem;
       color: var(--text-muted);
     }
 
-    /* ================= FLUGPAKETE ================= */
+    /* ================= FLUGPAKETE & BUCHUNG ================= */
     .packages-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.6rem;
-      margin-top: 3rem;
+      margin-top: 2.5rem;
     }
 
     .package-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       border-radius: 22px;
-      padding: 2.2rem;
+      padding: 2.1rem;
+      box-shadow: var(--card-shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -569,43 +587,49 @@
     }
 
     .package-card:hover {
-      transform: translateY(-6px);
-      border-color: rgba(255, 255, 255, 0.24);
+      transform: translateY(-5px);
+      border-color: var(--accent-blue);
     }
 
     .package-card.featured {
-      background: linear-gradient(160deg, rgba(29, 99, 237, 0.16), var(--bg-surface) 60%);
-      border-color: rgba(29, 99, 237, 0.55);
+      border-color: var(--accent-blue);
       position: relative;
+      background: linear-gradient(160deg, rgba(29, 99, 237, 0.12), var(--bg-surface) 58%);
     }
 
     .featured-badge {
       position: absolute;
       top: -12px;
-      right: 1.6rem;
+      right: 1.5rem;
       background: var(--accent-blue);
       color: #fff;
       font-size: 0.72rem;
       font-weight: 700;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      padding: 0.3rem 0.8rem;
+      padding: 0.3rem 0.85rem;
       border-radius: 999px;
     }
 
     .package-card h3 {
       font-family: var(--font-display);
-      font-size: 1.9rem;
+      font-size: 1.95rem;
       text-transform: uppercase;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .package-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
     }
 
     .package-price {
       font-family: var(--font-display);
-      font-size: 2.8rem;
+      font-size: 2.85rem;
       font-weight: 800;
       color: var(--text-main);
-      margin: 1rem 0;
+      margin: 1rem 0 0.6rem;
+      line-height: 1;
     }
 
     .package-price span {
@@ -617,18 +641,18 @@
 
     .package-features {
       list-style: none;
-      margin: 1.2rem 0 2rem;
+      margin: 1.1rem 0 1.4rem;
       display: flex;
       flex-direction: column;
-      gap: 0.65rem;
+      gap: 0.55rem;
     }
 
     .package-features li {
-      font-size: 0.92rem;
-      color: #c8d5e2;
+      font-size: 0.91rem;
+      color: var(--text-muted);
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.55rem;
     }
 
     .package-features li::before {
@@ -637,23 +661,297 @@
       font-weight: 800;
     }
 
+    /* Interaktive +40€ Foto-/Video-Option */
+    .addon-toggle {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.8rem 1rem;
+      margin-bottom: 1.4rem;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      font-size: 0.86rem;
+      font-weight: 600;
+      user-select: none;
+    }
+
+    .addon-toggle input {
+      accent-color: var(--accent-orange);
+      width: 17px;
+      height: 17px;
+      cursor: pointer;
+    }
+
+    .addon-price {
+      color: var(--accent-orange);
+      font-weight: 700;
+    }
+
+    /* ================= BUCHUNGSBOX ================= */
+    .booking-box {
+      margin-top: 3rem;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 26px;
+      padding: 3rem;
+      box-shadow: var(--card-shadow);
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .booking-form {
+      display: grid;
+      gap: 0.95rem;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.95rem;
+    }
+
+    .booking-form input,
+    .booking-form select,
+    .booking-form textarea,
+    .voucher-form input,
+    .voucher-form select {
+      width: 100%;
+      padding: 0.88rem 1.05rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--input-bg);
+      color: var(--text-main);
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .booking-form input:focus,
+    .booking-form select:focus,
+    .booking-form textarea:focus,
+    .voucher-form input:focus,
+    .voucher-form select:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .form-status {
+      font-size: 0.9rem;
+      color: #16a34a;
+      font-weight: 600;
+      display: none;
+    }
+
+    /* ================= GUTSCHEIN GENERATOR (PDF) ================= */
+    .voucher-box {
+      background: linear-gradient(135deg, rgba(29, 99, 237, 0.1), var(--bg-surface) 55%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 28px;
+      padding: 3.2rem;
+      box-shadow: var(--card-shadow);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.2rem;
+      align-items: center;
+    }
+
+    .voucher-preview {
+      background: linear-gradient(135deg, #0b1622 0%, #152b44 100%);
+      color: #f3f7fa;
+      border-radius: 20px;
+      padding: 2rem;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .voucher-preview::before {
+      content: "";
+      position: absolute;
+      top: -40px;
+      right: -40px;
+      width: 160px;
+      height: 160px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 90, 31, 0.35), transparent 70%);
+    }
+
+    .voucher-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #93c5fd;
+    }
+
+    .voucher-preview h3 {
+      font-family: var(--font-display);
+      font-size: 2.3rem;
+      text-transform: uppercase;
+      line-height: 1;
+      margin-bottom: 0.5rem;
+    }
+
+    .voucher-recipient {
+      font-size: 1.05rem;
+      color: #ffd7c7;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+
+    .voucher-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 1.2rem;
+      margin-top: 1.2rem;
+      border-top: 1px dashed rgba(255, 255, 255, 0.22);
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .voucher-price-tag {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
+    }
+
+    .voucher-form {
+      display: grid;
+      gap: 0.95rem;
+    }
+
+    /* ================= ÜBER MICH & FOTO ================= */
+    .experience-grid {
+      display: grid;
+      grid-template-columns: 1.02fr 0.98fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .photo-showcase {
+      position: relative;
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--card-shadow);
+      aspect-ratio: 4 / 4.2;
+    }
+
+    .photo-showcase img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      filter: contrast(1.08) saturate(1.15);
+      transition: transform 0.6s ease;
+    }
+
+    .photo-showcase:hover img {
+      transform: scale(1.03);
+    }
+
+    .photo-showcase::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 58%, rgba(7, 13, 18, 0.85) 100%);
+      pointer-events: none;
+    }
+
+    .photo-caption-bar {
+      position: absolute;
+      bottom: 1.3rem;
+      left: 1.3rem;
+      right: 1.3rem;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      color: #f3f7fa;
+    }
+
+    .photo-tag {
+      background: rgba(7, 13, 18, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 0.65rem 0.95rem;
+      border-radius: 14px;
+    }
+
+    .photo-tag strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .photo-tag span {
+      font-size: 0.76rem;
+      color: #cbd5e1;
+    }
+
+    .live-pill {
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      background: var(--accent-orange);
+      color: #fff;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .experience-copy p {
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+      font-size: 1rem;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      margin: 1.8rem 0 2rem;
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      line-height: 1;
+    }
+
+    .stat-item span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
     /* ================= FAQ AKKORDEON ================= */
     .faq-layout {
       display: grid;
       grid-template-columns: 0.85fr 1.15fr;
-      gap: 4rem;
+      gap: 3.5rem;
       align-items: start;
-    }
-
-    .faq-intro p {
-      color: var(--text-muted);
-      margin-bottom: 1.8rem;
     }
 
     .faq-list {
       display: flex;
       flex-direction: column;
-      gap: 0.9rem;
+      gap: 0.85rem;
     }
 
     .faq-item {
@@ -661,12 +959,11 @@
       border: 1px solid var(--border-subtle);
       border-radius: 16px;
       overflow: hidden;
-      transition: border-color 0.25s ease, background 0.25s ease;
+      transition: border-color 0.25s ease;
     }
 
     .faq-item.open {
-      border-color: rgba(29, 99, 237, 0.55);
-      background: linear-gradient(160deg, rgba(29, 99, 237, 0.08), var(--bg-surface) 70%);
+      border-color: var(--accent-blue);
     }
 
     .faq-trigger {
@@ -675,10 +972,10 @@
       border: none;
       color: var(--text-main);
       font-family: var(--font-body);
-      font-size: 1.02rem;
+      font-size: 1rem;
       font-weight: 600;
       text-align: left;
-      padding: 1.35rem 1.5rem;
+      padding: 1.25rem 1.4rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -687,16 +984,15 @@
     }
 
     .faq-icon {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.06);
+      background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       display: grid;
       place-items: center;
       flex-shrink: 0;
       position: relative;
-      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
     }
 
     .faq-icon::before,
@@ -708,100 +1004,38 @@
       transition: transform 0.25s ease, opacity 0.25s ease;
     }
 
-    .faq-icon::before {
-      width: 12px;
-      height: 2px;
-    }
-
-    .faq-icon::after {
-      width: 2px;
-      height: 12px;
-    }
+    .faq-icon::before { width: 11px; height: 2px; }
+    .faq-icon::after { width: 2px; height: 11px; }
 
     .faq-item.open .faq-icon {
       background: var(--accent-orange);
       border-color: var(--accent-orange);
     }
 
-    .faq-item.open .faq-icon::after {
-      transform: rotate(90deg);
-      opacity: 0;
-    }
+    .faq-item.open .faq-icon::before { background: #fff; }
+    .faq-item.open .faq-icon::after { transform: rotate(90deg); opacity: 0; }
 
     .faq-panel {
       display: grid;
       grid-template-rows: 0fr;
-      transition: grid-template-rows 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: grid-template-rows 0.28s ease;
     }
 
     .faq-item.open .faq-panel {
       grid-template-rows: 1fr;
     }
 
-    .faq-content {
-      overflow: hidden;
-    }
+    .faq-content { overflow: hidden; }
 
     .faq-content p {
-      padding: 0 1.5rem 1.4rem;
+      padding: 0 1.4rem 1.3rem;
       color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.65;
-    }
-
-    /* ================= BUCHUNG / KONTAKT ================= */
-    .booking-box {
-      background: linear-gradient(135deg, #101d2b 0%, #0a1219 100%);
-      border: 1px solid var(--border-subtle);
-      border-radius: 28px;
-      padding: 3.5rem;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3.5rem;
-      align-items: center;
-    }
-
-    .booking-form {
-      display: grid;
-      gap: 1rem;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    .booking-form input,
-    .booking-form select,
-    .booking-form textarea {
-      width: 100%;
-      padding: 0.9rem 1.1rem;
-      border-radius: 12px;
-      border: 1px solid var(--border-subtle);
-      background: rgba(7, 13, 18, 0.7);
-      color: var(--text-main);
-      font-family: var(--font-body);
-      font-size: 0.92rem;
-      outline: none;
-      transition: border-color 0.2s ease;
-    }
-
-    .booking-form input:focus,
-    .booking-form select:focus,
-    .booking-form textarea:focus {
-      border-color: var(--accent-blue);
-    }
-
-    .form-status {
-      font-size: 0.9rem;
-      color: #86efac;
-      display: none;
+      font-size: 0.94rem;
     }
 
     footer {
       border-top: 1px solid var(--border-subtle);
-      padding: 2.8rem 6vw;
+      padding: 2.5rem 6vw;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -813,17 +1047,14 @@
 
     /* ================= RESPONSIVE ================= */
     @media (max-width: 960px) {
-      .nav-links {
-        display: none;
-      }
-      .experience-grid,
+      .nav-links { display: none; }
+      .mountains-grid,
       .packages-grid,
-      .faq-layout,
-      .booking-box {
-        grid-template-columns: 1fr;
-      }
+      .booking-box,
+      .voucher-box,
+      .experience-grid,
       .faq-layout {
-        gap: 2.2rem;
+        grid-template-columns: 1fr;
       }
       .step-card.align-left,
       .step-card.align-right {
@@ -831,17 +1062,10 @@
         right: 5vw;
         max-width: none;
         bottom: 6vh;
-        top: auto;
       }
-      .altitude-hud {
-        right: 1rem;
-      }
-      .booking-box {
-        padding: 2rem;
-      }
-      .form-row {
-        grid-template-columns: 1fr;
-      }
+      .altitude-hud { right: 1rem; }
+      .booking-box, .voucher-box { padding: 1.8rem; }
+      .form-row { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -853,153 +1077,45 @@
       <div class="brand-mark">NH</div>
       <div class="brand-text">
         <strong>New Horizon</strong>
-        <span>Paragliding · Kampenwand</span>
+        <span>Paragliding · Chiemgau</span>
       </div>
     </a>
-    <ul class="nav-links">
-      <li><a href="#ablauf">Ablauf</a></li>
-      <li><a href="#erlebnis">Über mich</a></li>
-      <li><a href="#pakete">Flüge & Preise</a></li>
-      <li><a href="#faq">FAQ</a></li>
-      <li><a href="#buchen" class="btn-primary">Flug anfragen</a></li>
-    </ul>
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="#ablauf">Ablauf</a></li>
+        <li><a href="#fluege">Flüge & Preise</a></li>
+        <li><a href="#gutschein">Gutschein</a></li>
+        <li><a href="#pilot">Über mich</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#anfrage" class="btn-primary">Flug anfragen</a></li>
+      </ul>
+      <button class="theme-toggle" id="themeToggle" title="Tag-/Nachtmodus wechseln" aria-label="Farbmodus wechseln">☀️</button>
+    </div>
   </header>
 
-  <!-- SCROLL-ZOOM KAMPENWAND SEKTION -->
+  <!-- 1. FOTOREALISTISCHER KAMPENWAND SCROLL-ZOOM & ABLAUF -->
   <div class="kampenwand-track" id="ablauf">
     <div class="kampenwand-sticky">
-
-      <!-- Mehrschichtige Kampenwand-SVG-Animation -->
-      <div class="mountain-stage" id="mountainStage">
-        <svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-          <defs>
-            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0a1626" />
-              <stop offset="48%" stop-color="#193454" />
-              <stop offset="78%" stop-color="#355d7a" />
-              <stop offset="100%" stop-color="#0c1822" />
-            </linearGradient>
-
-            <radialGradient id="sunGlow" cx="56%" cy="32%" r="42%">
-              <stop offset="0%" stop-color="#ff8a4c" stop-opacity="0.34" />
-              <stop offset="45%" stop-color="#2563eb" stop-opacity="0.16" />
-              <stop offset="100%" stop-color="#070d12" stop-opacity="0" />
-            </radialGradient>
-
-            <linearGradient id="kampenwandRock" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#607b94" />
-              <stop offset="32%" stop-color="#2b4257" />
-              <stop offset="100%" stop-color="#0f1d28" />
-            </linearGradient>
-
-            <linearGradient id="rockLight" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#9cb5ca" stop-opacity="0.45" />
-              <stop offset="100%" stop-color="#1b2f40" stop-opacity="0" />
-            </linearGradient>
-
-            <linearGradient id="forestMid" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#163029" />
-              <stop offset="100%" stop-color="#0a1615" />
-            </linearGradient>
-
-            <linearGradient id="forestFront" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#0d1e1b" />
-              <stop offset="100%" stop-color="#060c10" />
-            </linearGradient>
-          </defs>
-
-          <rect width="1600" height="900" fill="url(#skyGrad)" />
-          <rect width="1600" height="900" fill="url(#sunGlow)" />
-
-          <!-- Ferne Alpenkette & Chiemsee-Horizont -->
-          <g id="layerFar">
-            <path d="M0 570 L180 510 L310 535 L470 465 L610 515 L760 480 L940 520 L1140 465 L1330 510 L1490 475 L1600 500 L1600 900 L0 900 Z" fill="#182b3e" opacity="0.72" />
-            <ellipse cx="1310" cy="600" rx="220" ry="18" fill="#60a5fa" opacity="0.22" />
-          </g>
-
-          <!-- HAUPTMOTIV: Kampenwand -->
-          <g id="layerKampenwand">
-            <path d="
-              M -40 760
-              L 160 635
-              L 295 575
-              L 410 515
-              L 485 450
-              L 535 468
-              L 595 365
-              L 632 390
-              L 682 292
-              L 718 338
-              L 764 252
-              L 798 308
-              L 848 228
-              L 888 292
-              L 935 260
-              L 988 345
-              L 1055 395
-              L 1140 448
-              L 1245 530
-              L 1390 615
-              L 1640 725
-              L 1640 900
-              L -40 900 Z"
-              fill="url(#kampenwandRock)" />
-
-            <path d="M682 292 L718 338 L695 455 L645 430 Z" fill="url(#rockLight)" />
-            <path d="M764 252 L798 308 L770 445 L728 410 Z" fill="url(#rockLight)" />
-            <path d="M848 228 L888 292 L862 435 L812 395 Z" fill="url(#rockLight)" />
-            <path d="M935 260 L988 345 L950 470 L902 420 Z" fill="url(#rockLight)" />
-
-            <!-- Gipfelkreuz (1.669 m) -->
-            <g stroke="#e2edf7" stroke-width="2.5" stroke-linecap="round" opacity="0.9">
-              <line x1="848" y1="228" x2="848" y2="205" />
-              <line x1="840" y1="213" x2="856" y2="213" />
-            </g>
-
-            <!-- Startplatz -->
-            <circle cx="988" cy="345" r="5" fill="#ff5a1f" />
-            <circle cx="988" cy="345" r="14" fill="none" stroke="#ff5a1f" stroke-width="1.5" opacity="0.6" />
-
-            <!-- Flugroute -->
-            <path id="flightPath"
-              d="M 988 345 C 1070 320, 1145 360, 1185 430 C 1225 500, 1120 565, 960 605 C 830 638, 690 675, 520 735"
-              fill="none"
-              stroke="#60a5fa"
-              stroke-width="2.2"
-              stroke-dasharray="7 8"
-              opacity="0.55" />
-
-            <!-- Animierter Gleitschirm -->
-            <g id="gliderIcon" transform="translate(988, 345)">
-              <path d="M -22 -14 Q 0 -30 22 -14 Q 0 -19 -22 -14 Z" fill="#1d63ed" stroke="#93c5fd" stroke-width="1" />
-              <line x1="-18" y1="-14" x2="-3" y2="4" stroke="#e2e8f0" stroke-width="0.7" opacity="0.8" />
-              <line x1="18" y1="-14" x2="3" y2="4" stroke="#e2e8f0" stroke-width="0.7" opacity="0.8" />
-              <circle cx="0" cy="6" r="3.2" fill="#ff5a1f" />
-            </g>
-          </g>
-
-          <g id="layerMid">
-            <path d="M-40 660 Q 260 565 560 665 T 1180 650 T 1640 690 L1640 900 L-40 900 Z" fill="url(#forestMid)" />
-          </g>
-
-          <g id="layerFront">
-            <path d="M-60 770 Q 220 695 490 795 T 1120 785 T 1660 735 L1660 940 L-60 940 Z" fill="url(#forestFront)" />
-          </g>
-        </svg>
+      <div class="photo-stage" id="mountainStage">
+        <!-- Tipp: Du kannst das Bild jederzeit durch dein eigenes lokales Foto (z.B. src="kampenwand.jpg") ersetzen -->
+        <img
+          src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2200&q=85"
+          alt="Fotorealistisches Alpenmassiv der Kampenwand im Chiemgau"
+        />
       </div>
 
       <div class="stage-vignette"></div>
 
       <!-- HERO INTRO -->
       <div class="hero-intro" id="heroIntro">
-        <div class="hero-badge">Aschau im Chiemgau · 1.669 m</div>
-        <h1>New Horizon <span>Kampenwand</span></h1>
+        <div class="hero-badge">Kampenwand · Hochfelln · Hochries</div>
+        <h1>New Horizon <span>Paragliding</span></h1>
         <p>
-          Erlebe das Chiemgau aus der Vogelperspektive. Dein individueller Tandemflug vom markantesten Gipfel zwischen Rosenheim und dem Chiemsee.
+          Erlebe die Chiemgauer Alpen aus der Vogelperspektive. Dein individueller Tandemflug an Kampenwand, Hochfelln oder Hochries.
         </p>
         <div class="hero-actions">
-          <a href="#buchen" class="btn-primary">Tandemflug buchen</a>
-          <a href="#erlebnis" class="btn-ghost">Mehr erfahren</a>
+          <a href="#fluege" class="btn-primary">Flüge ansehen & buchen</a>
+          <a href="#gutschein" class="btn-ghost">PDF-Gutschein erstellen</a>
         </div>
         <div class="scroll-cue">
           <span>Scrollen für den Ablauf</span>
@@ -1014,33 +1130,33 @@
         <article class="step-card align-left" data-step="0">
           <div class="step-meta">
             <span class="step-num">Schritt 01 / 04</span>
-            <span class="step-alt">615 m → 1.467 m</span>
+            <span class="step-alt">Treffpunkt & Auffahrt</span>
           </div>
-          <h2>Treffpunkt & Bergfahrt</h2>
+          <h2>Gemeinsam auf den Berg</h2>
           <p>
-            Wir treffen uns entspannt an der Talstation der Kampenwandbahn in Aschau. Während der kultigen Gondelfahrt nach oben lernen wir uns kennen und checken gemeinsam Wind und Panorama.
+            Je nach Wind- und Wetterlage treffen wir uns an der Talstation von Kampenwand, Hochfelln oder Hochries und fahren entspannt mit der Bergbahn zum Startplatz.
           </p>
         </article>
 
         <article class="step-card align-right" data-step="1">
           <div class="step-meta">
             <span class="step-num">Schritt 02 / 04</span>
-            <span class="step-alt">Startplatz · 1.467 m</span>
+            <span class="step-alt">Startplatz-Briefing</span>
           </div>
-          <h2>Briefing & Ausrüstung</h2>
+          <h2>Ausrüstung & Einweisung</h2>
           <p>
-            Oben am Startplatz lege ich dir dein komfortables Gurtzeug und den Helm an. Ich erkläre dir in Ruhe die wenigen Handgriffe – du brauchst keinerlei Vorkenntnisse.
+            Oben lege ich dir dein komfortables Gurtzeug und den Helm an. Ich erkläre dir in Ruhe die wenigen Handgriffe – du brauchst keinerlei Vorkenntnisse.
           </p>
         </article>
 
         <article class="step-card align-left" data-step="2">
           <div class="step-meta">
             <span class="step-num">Schritt 03 / 04</span>
-            <span class="step-alt">Take-Off · Abheben</span>
+            <span class="step-alt">Take-Off</span>
           </div>
-          <h2>Wenige Schritte – dann fliegen wir</h2>
+          <h2>Wenige Schritte – und wir fliegen</h2>
           <p>
-            Ein paar lockere Schritte bergab gegen den Wind, der Schirm füllt sich über uns und hebt uns sanft in die Luft. Kein Sprung, kein freier Fall – einfach schwereloses Gleiten.
+            Ein paar lockere Schritte bergab gegen den Wind, der Schirm füllt sich über uns und hebt uns sanft ab. Kein Sprung, kein freier Fall – einfach schwereloses Gleiten.
           </p>
         </article>
 
@@ -1049,362 +1165,104 @@
             <span class="step-num">Schritt 04 / 04</span>
             <span class="step-alt">Flug & Landung</span>
           </div>
-          <h2>Freiheit genießen & sanft landen</h2>
+          <h2>Panorama genießen & sanft landen</h2>
           <p>
-            Du sitzt entspannt vorne mit freiem Blick auf die Alpen und den Chiemsee. Ob ruhiges Genussgleiten oder sportliche Kurven: Du entscheidest. Am Ende setzen wir butterweich auf der Landewiese auf.
+            Du sitzt entspannt vorne mit freiem Blick über das Chiemgau bis zum Chiemsee. Am Ende setzen wir butterweich auf der Landewiese im Tal auf.
           </p>
         </article>
       </div>
 
       <!-- HÖHENMESSER HUD -->
       <div class="altitude-hud" id="altitudeHud">
-        <span class="hud-value" id="hudAltText">1.467 M</span>
+        <span class="hud-value" id="hudAltText">1.500 M</span>
         <div class="hud-bar">
           <div class="hud-fill" id="hudFill"></div>
         </div>
       </div>
-
     </div>
   </div>
 
-  <!-- ÜBER MICH & DEIN TANDEMFOTO -->
-  <section class="content-section" id="erlebnis">
-    <div class="experience-grid">
-      <div class="photo-showcase">
-        <img src="Tandemflug.jpg" alt="Tandemflug mit New Horizon Paragliding über dem Chiemgau und Blick zum Chiemsee" />
-        <div class="photo-caption-bar">
-          <div class="photo-tag">
-            <strong>Echtes Chiemgau-Panorama</strong>
-            <span>Blick bis zum Chiemsee · Foto- & Videopaket inklusive Option</span>
-          </div>
-          <span class="live-pill">DHV Zertifiziert</span>
+  <!-- 2. DIREKT NACH DEM SCROLLEN: UNSERE 3 FLUGBERGE & FLÜGE ZUM BUCHEN -->
+  <section class="content-section" id="fluege">
+    <div class="section-kicker">Unsere 3 Flugberge im Chiemgau</div>
+    <h2 class="section-title">Kampenwand, Hochfelln & Hochries</h2>
+    <p class="section-lead">
+      Wir fliegen dort, wo Wind und Wetter am jeweiligen Tag die besten und sichersten Bedingungen bieten – alle drei Chiemgauer Klassiker sind gleichwertig im Programm.
+    </p>
+
+    <div class="mountains-grid">
+      <div class="mountain-pill-card">
+        <div class="mountain-pill-top">
+          <h3>Kampenwand</h3>
+          <span class="mountain-height">1.669 m</span>
         </div>
+        <p>Aschau im Chiemgau · Markante Felskante mit weitem Blick über das Priental und den Chiemsee.</p>
       </div>
 
-      <div class="experience-copy">
-        <div class="section-kicker">Dein Pilot & das Erlebnis</div>
-        <h2 class="section-title">Persönlich, sicher & mit Leidenschaft in der Luft.</h2>
-        <p>
-          Bei <strong>New Horizon Paragliding</strong> bist du keine Nummer in der Massenabfertigung. Ich nehme mir für jeden Flug die Zeit, die du brauchst – vom ersten Gespräch am Berg bis zum Grinsen nach der Landung.
-        </p>
-        <p>
-          Die Kampenwand bietet mit ihrer markanten Felskante und dem weiten Blick über den Chiemsee eine der schönsten Flugkulissen Bayerns. Modernste, regelmäßig geprüfte Ausrüstung und jahrelange Flugerfahrung garantieren dir maximale Sicherheit.
-        </p>
-
-        <div class="stats-row">
-          <div class="stat-item">
-            <strong>850+ m</strong>
-            <span>Höhenunterschied</span>
-          </div>
-          <div class="stat-item">
-            <strong>15–40</strong>
-            <span>Minuten Flugzeit</span>
-          </div>
-          <div class="stat-item">
-            <strong>100%</strong>
-            <span>Wetter-Garantie</span>
-          </div>
+      <div class="mountain-pill-card">
+        <div class="mountain-pill-top">
+          <h3>Hochfelln</h3>
+          <span class="mountain-height">1.674 m</span>
         </div>
+        <p>Bergen im Chiemgau · Die „Aussichtsterrasse des Chiemgaus“ mit 360°-Alpenpanorama und tollen Thermikflügen.</p>
+      </div>
 
-        <a href="#buchen" class="btn-primary">Jetzt Wunschtermin sichern</a>
+      <div class="mountain-pill-card">
+        <div class="mountain-pill-top">
+          <h3>Hochries</h3>
+          <span class="mountain-height">1.569 m</span>
+        </div>
+        <p>Samerberg · Eines der beliebtesten Fluggebiete Oberbayerns mit perfektem Startplatz und großer Landewiese.</p>
       </div>
     </div>
-  </section>
 
-  <!-- FLUGPAKETE -->
-  <section class="content-section" id="pakete">
-    <div class="section-kicker">Flugpakete & Gutscheine</div>
-    <h2 class="section-title">Wähle dein Abenteuer</h2>
+    <div class="section-kicker">Tandemflüge & Preise</div>
+    <h2 class="section-title">Wähle deinen Flug</h2>
 
     <div class="packages-grid">
+      <!-- GLEITFLUG -->
       <div class="package-card">
         <div>
-          <h3>Panorama-Flug</h3>
-          <p style="color: var(--text-muted); font-size: 0.92rem;">Der perfekte Einstieg für alle, die das Schweben entspannt genießen wollen.</p>
-          <div class="package-price">169 € <span>/ Person</span></div>
+          <h3>Gleitflug</h3>
+          <p class="package-desc">Der entspannte Einstieg: ruhig ins Tal schweben und das Bergpanorama genießen.</p>
+          <div class="package-price" id="priceGleit">140 € <span>/ Person</span></div>
           <ul class="package-features">
-            <li>Ca. 15–20 Min. Flugzeit</li>
-            <li>Start an der Kampenwand (1.467 m)</li>
-            <li>Komplette Leihausrüstung</li>
-            <li>Auf Wunsch: Foto- & Videopaket</li>
+            <li>Ca. 10–15 Min. Flugzeit</li>
+            <li>Kampenwand, Hochfelln oder Hochries</li>
+            <li>Komplette Leihausrüstung inklusive</li>
           </ul>
+          <label class="addon-toggle">
+            <span><input type="checkbox" id="addonGleit" onchange="updateFlightPrices()" /> Foto- & Videopaket</span>
+            <span class="addon-price">+40 €</span>
+          </label>
         </div>
-        <a href="#buchen" class="btn-ghost" style="justify-content: center;">Panorama anfragen</a>
+        <button class="btn-ghost" onclick="selectFlight('Gleitflug (140 €)', 'addonGleit')">Gleitflug anfragen</button>
       </div>
 
+      <!-- THERMIKFLUG -->
       <div class="package-card featured">
         <span class="featured-badge">Beliebteste Wahl</span>
         <div>
-          <h3>Thermik-Flug</h3>
-          <p style="color: var(--text-muted); font-size: 0.92rem;">Wir nutzen die Aufwinde entlang der Kampenwand und schrauben uns noch höher hinauf.</p>
-          <div class="package-price">219 € <span>/ Person</span></div>
+          <h3>Thermikflug</h3>
+          <p class="package-desc">Wir nutzen die Aufwinde der Berge für deutlich mehr Flugzeit und Höhe.</p>
+          <div class="package-price" id="priceThermik">180 € <span>/ Person</span></div>
           <ul class="package-features">
-            <li>Ca. 30–40 Min. Flugzeit</li>
-            <li>Höher als das Gipfelkreuz (bei Thermik)</li>
-            <li>Einzigartiger Chiemsee-Weitblick</li>
+            <li>Ca. 20–30 Min. Flugzeit (je nach Wetter & Stimmung)</li>
+            <li>Kampenwand, Hochfelln oder Hochries</li>
             <li>Auf Wunsch selbst steuern in ruhiger Luft</li>
           </ul>
+          <label class="addon-toggle">
+            <span><input type="checkbox" id="addonThermik" onchange="updateFlightPrices()" /> Foto- & Videopaket</span>
+            <span class="addon-price">+40 €</span>
+          </label>
         </div>
-        <a href="#buchen" class="btn-primary" style="justify-content: center;">Thermik-Flug buchen</a>
+        <button class="btn-primary" onclick="selectFlight('Thermikflug (180 €)', 'addonThermik')">Thermikflug buchen</button>
       </div>
 
+      <!-- COUPLE- ODER GRUPPENFLÜGE -->
       <div class="package-card">
         <div>
-          <h3>Geschenkgutschein</h3>
-          <p style="color: var(--text-muted); font-size: 0.92rem;">Schenke ein Erlebnis, das garantiert für immer im Kopf bleibt – 3 Jahre gültig.</p>
-          <div class="package-price">ab 169 € <span>/ flexibel</span></div>
-          <ul class="package-features">
-            <li>Sofort als PDF oder edle Postkarte</li>
-            <li>Freie Terminwahl an der Kampenwand</li>
-            <li>Für alle Flugpakete einlösbar</li>
-            <li>Keine Altersgrenze (ab ca. 35 kg)</li>
-          </ul>
-        </div>
-        <a href="#buchen" class="btn-ghost" style="justify-content: center;">Gutschein bestellen</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- FAQ SEKTION -->
-  <section class="content-section" id="faq">
-    <div class="faq-layout">
-      <div class="faq-intro">
-        <div class="section-kicker">Häufige Fragen</div>
-        <h2 class="section-title">Gut zu wissen vor dem Start</h2>
-        <p>
-          Hier findest du die Antworten auf die wichtigsten Fragen rund um deinen Tandemflug an der Kampenwand. Deine Frage ist nicht dabei? Schreib mir einfach direkt über das Formular unten.
-        </p>
-        <a href="#buchen" class="btn-ghost">Persönliche Frage stellen</a>
-      </div>
-
-      <div class="faq-list" id="faqList">
-        <div class="faq-item open">
-          <button class="faq-trigger" aria-expanded="true">
-            <span>Brauche ich Vorkenntnisse oder besondere Fitness?</span>
-            <span class="faq-icon" aria-hidden="true"></span>
-          </button>
-          <div class="faq-panel">
-            <div class="faq-content">
-              <p>
-                Nein, du brauchst keinerlei Vorkenntnisse. Wenn du beim Start ein paar Schritte zügig bergab laufen kannst, bist du bestens vorbereitet. Das Gewicht sollte je nach Windbedingungen zwischen ca. 35 kg und 110 kg liegen – sprich mich bei Unsicherheiten einfach kurz an.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-trigger" aria-expanded="false">
-            <span>Was ist, wenn ich Höhenangst habe?</span>
-            <span class="faq-icon" aria-hidden="true"></span>
-          </button>
-          <div class="faq-panel">
-            <div class="faq-content">
-              <p>
-                Überraschenderweise haben fast alle Passagiere mit Höhenangst beim Gleitschirmfliegen gar kein Problem. Da du keine direkte Verbindung zum Boden spürst und bequem im Gurtzeug sitzt, entsteht ein ruhiges Schweben wie im Flugzeug – ohne Schwindelgefühl oder „Fallen“.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-trigger" aria-expanded="false">
-            <span>Was muss ich anziehen und mitbringen?</span>
-            <span class="faq-icon" aria-hidden="true"></span>
-          </button>
-          <div class="faq-panel">
-            <div class="faq-content">
-              <p>
-                Wichtig sind festes, idealerweise knöchelhohes Schuhwerk (Wanderschuhe oder griffige Trailrunner), eine winddichte Jacke und eine lange Hose. Eine Sonnenbrille ist angenehm, Handschuhe empfehle ich an kühleren Tagen. Helm und Gurtzeug stelle ich dir komplett zur Verfügung.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-trigger" aria-expanded="false">
-            <span>Was passiert bei schlechtem Wetter oder falschem Wind?</span>
-            <span class="faq-icon" aria-hidden="true"></span>
-          </button>
-          <div class="faq-panel">
-            <div class="faq-content">
-              <p>
-                Sicherheit geht immer vor. Ich beobachte den Wetterbericht laufend und melde mich spätestens am Vorabend bei dir. Sollte ein sicherer Flug nicht möglich sein, verschieben wir deinen Termin völlig kostenlos und unkompliziert auf einen neuen Wunschtag.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-trigger" aria-expanded="false">
-            <span>Ist das Ticket für die Kampenwandbahn im Preis enthalten?</span>
-            <span class="faq-icon" aria-hidden="true"></span>
-          </button>
-          <div class="faq-panel">
-            <div class="faq-content">
-              <p>
-                Die Bergfahrt mit der Kampenwandbahn wird direkt an der Talstation separat bezahlt (einfache Bergfahrt für Passagiere). So bleibst du flexibel, falls du z. B. eine Saisonkarte oder Ermäßigung hast.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-trigger" aria-expanded="false">
-            <span>Bekomme ich Fotos und Videos von meinem Flug?</span>
-            <span class="faq-icon" aria-hidden="true"></span>
-          </button>
-          <div class="faq-panel">
-            <div class="faq-content">
-              <p>
-                Ja! Ich habe während des gesamten Fluges eine hochauflösende Action-Cam am Teleskopstick dabei – genau wie auf dem Foto oben. Direkt nach der Landung kannst du die Aufnahmen als optionales Foto- &amp; Videopaket dazubuchen und bekommst sie unkompliziert aufs Smartphone.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- BUCHUNG / ANFRAGE -->
-  <section class="content-section" id="buchen">
-    <div class="booking-box">
-      <div>
-        <div class="section-kicker">Bereit zum Abheben?</div>
-        <h2 class="section-title">Unverbindlich anfragen</h2>
-        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
-          Schreib mir deinen Wunschtermin oder ob du einen Gutschein verschenken möchtest. Ich melde mich kurzfristig mit einer persönlichen Wetter- und Termineinschätzung.
-        </p>
-        <p style="font-size: 0.9rem; color: #c8d5e2;">
-          <strong>Startgebiet:</strong> Kampenwandbahn, Aschau im Chiemgau<br />
-          <strong>Mitbringen:</strong> Knöchelhohe Schuhe, winddichte Jacke & Vorfreude
-        </p>
-      </div>
-
-      <form class="booking-form" id="bookingForm">
-        <div class="form-row">
-          <input type="text" placeholder="Dein Name" required />
-          <input type="email" placeholder="Deine E-Mail" required />
-        </div>
-        <div class="form-row">
-          <select required>
-            <option value="">Flugpaket wählen…</option>
-            <option>Panorama-Flug (169 €)</option>
-            <option>Thermik-Flug (219 €)</option>
-            <option>Geschenkgutschein</option>
-          </select>
-          <input type="date" aria-label="Wunschdatum" />
-        </div>
-        <textarea rows="3" placeholder="Nachricht (z. B. Personenanzahl, Foto-Paket gewünscht, Fragen…)"></textarea>
-        <button type="submit" class="btn-primary" style="justify-content: center;">Anfrage absenden</button>
-        <div class="form-status" id="formStatus">Vielen Dank! Deine Fluganfrage wurde lokal erfasst – verbinde das Formular einfach mit deinem Mail-Backend (z. B. Formspree).</div>
-      </form>
-    </div>
-  </section>
-
-  <footer>
-    <span>© 2026 New Horizon Paragliding · Kampenwand / Aschau im Chiemgau</span>
-    <span>Impressum · Datenschutz · Wetter- & Flugbedingungen</span>
-  </footer>
-
-  <!-- SCROLL-ZOOM & FAQ-LOGIK -->
-  <script>
-    const navbar = document.getElementById('navbar');
-    const track = document.getElementById('ablauf');
-    const mountainStage = document.getElementById('mountainStage');
-    const layerFar = document.getElementById('layerFar');
-    const layerMid = document.getElementById('layerMid');
-    const layerFront = document.getElementById('layerFront');
-    const heroIntro = document.getElementById('heroIntro');
-    const stepCards = document.querySelectorAll('.step-card');
-    const altitudeHud = document.getElementById('altitudeHud');
-    const hudFill = document.getElementById('hudFill');
-    const hudAltText = document.getElementById('hudAltText');
-    const flightPath = document.getElementById('flightPath');
-    const gliderIcon = document.getElementById('gliderIcon');
-
-    const pathLength = flightPath.getTotalLength();
-    const altitudes = ['1.467 M', '1.467 M', '1.669 M', '615 M'];
-
-    function updateScrollScene() {
-      const scrollY = window.scrollY;
-      navbar.classList.toggle('scrolled', scrollY > 40);
-
-      const rect = track.getBoundingClientRect();
-      const scrollable = track.offsetHeight - window.innerHeight;
-      const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
-
-      const zoomScale = 1 + progress * 1.35;
-      const translateY = progress * 4;
-      mountainStage.style.transform = `scale(${zoomScale.toFixed(4)}) translateY(${translateY.toFixed(2)}%)`;
-
-      layerFar.style.transform = `translateY(${(progress * -22).toFixed(1)}px)`;
-      layerMid.style.transform = `translateY(${(progress * 38).toFixed(1)}px)`;
-      layerFront.style.transform = `translateY(${(progress * 95).toFixed(1)}px) scale(${(1 + progress * 0.18).toFixed(3)})`;
-
-      const heroOpacity = Math.max(1 - progress / 0.16, 0);
-      heroIntro.style.opacity = heroOpacity.toFixed(3);
-      heroIntro.style.transform = `translateY(${(-progress * 140).toFixed(1)}px)`;
-      heroIntro.style.pointerEvents = heroOpacity > 0.15 ? 'auto' : 'none';
-
-      const flightProgress = Math.min(Math.max((progress - 0.18) / 0.82, 0), 1);
-      const pt = flightPath.getPointAtLength(flightProgress * pathLength);
-      gliderIcon.setAttribute('transform', `translate(${pt.x.toFixed(1)}, ${pt.y.toFixed(1)})`);
-
-      const hudVisible = progress > 0.16 && progress < 0.99;
-      altitudeHud.classList.toggle('visible', hudVisible);
-      hudFill.style.height = `${(flightProgress * 100).toFixed(1)}%`;
-
-      let activeIndex = -1;
-      if (progress >= 0.18 && progress < 0.38) activeIndex = 0;
-      else if (progress >= 0.38 && progress < 0.58) activeIndex = 1;
-      else if (progress >= 0.58 && progress < 0.78) activeIndex = 2;
-      else if (progress >= 0.78 && progress <= 1.0) activeIndex = 3;
-
-      stepCards.forEach((card, idx) => {
-        card.classList.toggle('is-active', idx === activeIndex);
-      });
-
-      if (activeIndex >= 0) {
-        hudAltText.textContent = altitudes[activeIndex];
-      }
-    }
-
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          updateScrollScene();
-          ticking = false;
-        });
-        ticking = true;
-      }
-    }, { passive: true });
-
-    updateScrollScene();
-
-    // FAQ Akkordeon (immer eine Frage sauber geöffnet)
-    const faqItems = document.querySelectorAll('.faq-item');
-    faqItems.forEach((item) => {
-      const btn = item.querySelector('.faq-trigger');
-      btn.addEventListener('click', () => {
-        const isOpen = item.classList.contains('open');
-        faqItems.forEach((other) => {
-          other.classList.remove('open');
-          other.querySelector('.faq-trigger').setAttribute('aria-expanded', 'false');
-        });
-        if (!isOpen) {
-          item.classList.add('open');
-          btn.setAttribute('aria-expanded', 'true');
-        }
-      });
-    });
-
-    // Formular-Feedback
-    document.getElementById('bookingForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      document.getElementById('formStatus').style.display = 'block';
-      e.target.reset();
-    });
-  </script>
-</body>
-</html>
+          <h3>Couple- & Gruppenflüge</h3>
+          <p class="package-desc">Gemeinsam abheben als Paar, mit Freunden oder als Team – wir koordinieren zusätzliche Tandempiloten.</p>
+          <div class="package-price">140 € / 180 € <span>/ Person</span></div>
+          <ul class="package-
