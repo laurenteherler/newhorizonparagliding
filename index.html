@@ -4,143 +4,214 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>New Horizon Paragliding – Tandemfliegen im Chiemgau</title>
+  <meta name="description" content="Tandemfliegen über Kampenwand, Hochfelln und Hochries im Chiemgau. Persönlich, DHV-zertifiziert und im schönsten Licht der bayerischen Alpen." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" async></script>
   <style>
-    /* ================= TAG- & NACHTMODUS VARIABLEN ================= */
+    /* ==========================================================================
+       NEW HORIZON PARAGLIDING — ALPINE SUNDOWNER DESIGN SYSTEM
+       Tag- & Nachtmodus (automatisch nach Chiemgau-Sonnenzeiten + manueller Switch)
+       ========================================================================== */
     :root {
-      --accent-blue: #1d63ed;
-      --accent-orange: #ff5a1f;
-      --font-display: 'Barlow Condensed', sans-serif;
-      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-display: 'Outfit', sans-serif;
+      --font-serif: 'Instrument Serif', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-      /* TAGMODUS (Sonnenauf- bis Sonnenuntergang) */
-      --bg-deep: #f3f6fa;
+      /* Phi-Cobalt Flügelblau & Sundowner-Abendgold */
+      --wing-blue: #1e62d0;
+      --wing-blue-bright: #3c82f6;
+      --wing-blue-soft: rgba(30, 98, 208, 0.12);
+      --sundowner-gold: #c96a2b;
+      --sundowner-amber: #e28743;
+      --sundowner-glow: rgba(201, 106, 43, 0.18);
+
+      /* TAGMODUS — Warmes alpines Kalkstein-Alabaster */
+      --bg-deep: #f6f2ea;
       --bg-surface: #ffffff;
-      --bg-elevated: #e9eff7;
-      --bg-nav: rgba(243, 246, 250, 0.92);
-      --border-subtle: rgba(15, 28, 46, 0.12);
-      --text-main: #0f1c2e;
-      --text-muted: #4e6278;
-      --card-shadow: 0 18px 44px rgba(15, 28, 46, 0.08);
-      --input-bg: #f8fafd;
-      --hero-fade-bottom: #f3f6fa;
-      --hero-img-filter: brightness(0.96) contrast(1.06) saturate(1.12);
-      --hero-tint: linear-gradient(180deg, rgba(14, 30, 52, 0.36) 0%, rgba(14, 30, 52, 0.08) 38%, rgba(14, 30, 52, 0.18) 76%, #f3f6fa 100%);
-      --step-bg: rgba(255, 255, 255, 0.9);
-      --step-border: rgba(15, 28, 46, 0.12);
-      --step-text: #0f1c2e;
-      --step-muted: #42556b;
+      --bg-elevated: #ede6d9;
+      --bg-card-tint: linear-gradient(155deg, rgba(226, 135, 67, 0.08) 0%, rgba(255, 255, 255, 0.96) 55%, rgba(30, 98, 208, 0.05) 100%);
+      --bg-nav: rgba(246, 242, 234, 0.94);
+      --border-subtle: rgba(22, 29, 42, 0.11);
+      --border-strong: rgba(22, 29, 42, 0.2);
+      --text-main: #151a24;
+      --text-muted: #545e6e;
+      --text-soft: #758094;
+      --card-shadow: 0 22px 54px rgba(24, 28, 38, 0.07), 0 2px 8px rgba(24, 28, 38, 0.04);
+      --input-bg: #faf8f3;
+      --hero-img-filter: brightness(0.98) contrast(1.04) saturate(1.08);
+      --hero-scrim:
+        linear-gradient(180deg, rgba(16, 22, 34, 0.42) 0%, rgba(16, 22, 34, 0.06) 28%, rgba(16, 22, 34, 0.08) 54%, rgba(18, 20, 26, 0.72) 88%, #f6f2ea 100%),
+        linear-gradient(90deg, rgba(14, 18, 28, 0.56) 0%, rgba(14, 18, 28, 0.16) 48%, transparent 78%);
+      --ablauf-scrim:
+        linear-gradient(90deg, rgba(13, 17, 26, 0.74) 0%, rgba(13, 17, 26, 0.34) 44%, rgba(13, 17, 26, 0.05) 75%),
+        linear-gradient(180deg, rgba(13, 17, 26, 0.42) 0%, transparent 22%, transparent 76%, rgba(13, 17, 26, 0.62) 100%);
+      --step-bg: rgba(16, 21, 32, 0.74);
+      --step-border: rgba(244, 194, 140, 0.24);
+      --step-text: #f7f3ec;
+      --step-muted: #d5dbe6;
     }
 
     html[data-theme="dark"] {
-      /* NACHTMODUS (Sonnenunter- bis Sonnenaufgang) */
-      --bg-deep: #070d12;
-      --bg-surface: #0e1720;
-      --bg-elevated: #152330;
-      --bg-nav: rgba(7, 13, 18, 0.9);
-      --border-subtle: rgba(255, 255, 255, 0.12);
-      --text-main: #f3f7fa;
-      --text-muted: #98a9ba;
-      --card-shadow: 0 24px 56px rgba(0, 0, 0, 0.55);
-      --input-bg: rgba(7, 13, 18, 0.78);
-      --hero-fade-bottom: #070d12;
-      --hero-img-filter: brightness(0.58) contrast(1.14) saturate(0.95) hue-rotate(-6deg);
-      --hero-tint: linear-gradient(180deg, rgba(5, 11, 20, 0.68) 0%, rgba(10, 22, 38, 0.28) 40%, rgba(7, 13, 18, 0.45) 75%, #070d12 100%);
-      --step-bg: rgba(9, 16, 24, 0.84);
-      --step-border: rgba(255, 255, 255, 0.16);
-      --step-text: #f3f7fa;
-      --step-muted: #c8d5e2;
+      /* NACHTMODUS — Tiefes alpines Sundowner-Abendblau */
+      --wing-blue: #3b82f6;
+      --wing-blue-bright: #6aa8ff;
+      --wing-blue-soft: rgba(59, 130, 246, 0.16);
+      --sundowner-gold: #e89654;
+      --sundowner-amber: #f5ba7d;
+      --sundowner-glow: rgba(232, 150, 84, 0.22);
+
+      --bg-deep: #0a0e16;
+      --bg-surface: #121824;
+      --bg-elevated: #1a2233;
+      --bg-card-tint: linear-gradient(155deg, rgba(232, 150, 84, 0.11) 0%, rgba(18, 24, 36, 0.96) 54%, rgba(59, 130, 246, 0.09) 100%);
+      --bg-nav: rgba(10, 14, 22, 0.92);
+      --border-subtle: rgba(245, 236, 224, 0.11);
+      --border-strong: rgba(245, 236, 224, 0.22);
+      --text-main: #f4efe6;
+      --text-muted: #a6b0c2;
+      --text-soft: #7f8b9e;
+      --card-shadow: 0 28px 68px rgba(0, 0, 0, 0.52), 0 1px 0 rgba(255, 255, 255, 0.04) inset;
+      --input-bg: rgba(10, 14, 22, 0.72);
+      --hero-img-filter: brightness(0.9) contrast(1.07) saturate(1.06);
+      --hero-scrim:
+        linear-gradient(180deg, rgba(8, 12, 20, 0.52) 0%, rgba(8, 12, 20, 0.08) 28%, rgba(8, 12, 20, 0.14) 55%, rgba(10, 14, 22, 0.84) 90%, #0a0e16 100%),
+        linear-gradient(90deg, rgba(8, 12, 20, 0.66) 0%, rgba(8, 12, 20, 0.2) 48%, transparent 78%);
+      --ablauf-scrim:
+        linear-gradient(90deg, rgba(8, 12, 20, 0.8) 0%, rgba(8, 12, 20, 0.36) 44%, rgba(8, 12, 20, 0.06) 75%),
+        linear-gradient(180deg, rgba(8, 12, 20, 0.55) 0%, transparent 22%, transparent 76%, rgba(8, 12, 20, 0.72) 100%);
+      --step-bg: rgba(11, 16, 26, 0.76);
+      --step-border: rgba(245, 186, 125, 0.24);
+      --step-text: #f6f2ea;
+      --step-muted: #cad2e0;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     html {
       scroll-behavior: smooth;
       background-color: var(--bg-deep);
       color: var(--text-main);
       font-family: var(--font-body);
-      transition: background-color 0.35s ease, color 0.35s ease;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.4s ease, color 0.4s ease;
     }
 
     body {
-      overflow-x: clip;
-      line-height: 1.6;
+      line-height: 1.65;
+      background-color: var(--bg-deep);
     }
 
-    /* ================= NAVIGATION ================= */
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    ::selection {
+      background: var(--sundowner-gold);
+      color: #fff;
+    }
+
+    /* ==========================================================================
+       NAVIGATION — SCHWEBENDE ALPINE GLASLEISTE
+       ========================================================================== */
     .navbar {
       position: fixed;
       top: 0;
       left: 0;
       width: 100%;
       z-index: 1000;
-      padding: 0.95rem 5vw;
+      padding: 1.05rem clamp(1.25rem, 4.5vw, 4.5rem);
       display: flex;
       justify-content: space-between;
       align-items: center;
-      transition: background 0.3s ease, border-color 0.3s ease;
+      transition: background 0.35s ease, border-color 0.35s ease, padding 0.35s ease, box-shadow 0.35s ease;
       border-bottom: 1px solid transparent;
     }
 
     .navbar.scrolled {
+      padding-top: 0.78rem;
+      padding-bottom: 0.78rem;
       background: var(--bg-nav);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(18px) saturate(1.25);
+      -webkit-backdrop-filter: blur(18px) saturate(1.25);
       border-bottom-color: var(--border-subtle);
+      box-shadow: 0 10px 34px rgba(0, 0, 0, 0.12);
     }
 
     .navbar:not(.scrolled) .brand,
     .navbar:not(.scrolled) .nav-links a:not(.btn-primary),
     .navbar:not(.scrolled) .menu-btn {
-      color: #ffffff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+      color: #faf6f0;
+      text-shadow: 0 2px 14px rgba(8, 12, 20, 0.55);
     }
 
     .navbar:not(.scrolled) .brand-text span {
-      color: rgba(255, 255, 255, 0.85);
+      color: rgba(250, 246, 240, 0.8);
     }
 
     .brand {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      gap: 0.7rem;
+      gap: 0.8rem;
       text-decoration: none;
       color: var(--text-main);
+      transition: color 0.3s ease;
     }
 
     .brand-mark {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
-      background: linear-gradient(135deg, var(--accent-blue), #0f3b9c);
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, #2772e8 0%, #113a86 68%, #0c224d 100%);
+      border: 1px solid rgba(245, 186, 125, 0.42);
       color: #fff;
       display: grid;
       place-items: center;
-      font-family: var(--font-display);
-      font-weight: 800;
-      font-size: 1.15rem;
-      box-shadow: 0 4px 14px rgba(29, 99, 237, 0.35);
+      box-shadow: 0 8px 22px rgba(24, 88, 204, 0.34);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .brand-mark::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 80% 15%, rgba(245, 186, 125, 0.45), transparent 58%);
+      pointer-events: none;
+    }
+
+    .brand-mark svg {
+      width: 24px;
+      height: 24px;
+      position: relative;
+      z-index: 1;
     }
 
     .brand-text {
       display: flex;
       flex-direction: column;
-      line-height: 1.05;
+      line-height: 1.08;
     }
 
     .brand-text strong {
       font-family: var(--font-display);
-      font-size: 1.35rem;
-      letter-spacing: 0.08em;
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
     .brand-text span {
-      font-size: 0.68rem;
-      letter-spacing: 0.2em;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--text-muted);
     }
@@ -148,40 +219,62 @@
     .nav-right {
       display: flex;
       align-items: center;
-      gap: 1.1rem;
+      gap: 0.9rem;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 1.4rem;
+      gap: 1.55rem;
       list-style: none;
     }
 
     .nav-links a {
       color: var(--text-muted);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
-      transition: color 0.2s ease;
+      letter-spacing: 0.01em;
+      position: relative;
+      transition: color 0.25s ease;
     }
 
-    .nav-links a:hover { color: var(--accent-orange); }
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -5px;
+      width: 100%;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--sundowner-amber), var(--wing-blue-bright));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.28s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--sundowner-gold);
+    }
+
+    .nav-links a:hover::after {
+      transform: scaleX(1);
+    }
 
     .theme-toggle {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.45rem 0.9rem;
+      gap: 0.42rem;
+      padding: 0.48rem 0.92rem;
       border-radius: 999px;
-      background: rgba(15, 28, 46, 0.32);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 600;
+      background: rgba(14, 19, 30, 0.42);
+      border: 1px solid rgba(250, 246, 240, 0.28);
+      color: #faf6f0;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 500;
       cursor: pointer;
-      backdrop-filter: blur(8px);
-      transition: transform 0.2s ease, background 0.2s ease;
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, background 0.25s ease, border-color 0.25s ease;
     }
 
     .navbar.scrolled .theme-toggle {
@@ -190,21 +283,26 @@
       color: var(--text-main);
     }
 
-    .theme-toggle:hover { transform: scale(1.04); }
+    .theme-toggle:hover {
+      transform: translateY(-1px);
+      border-color: var(--sundowner-gold);
+    }
 
     .menu-btn {
       display: none;
-      background: none;
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      border-radius: 10px;
-      color: var(--text-main);
-      width: 40px;
-      height: 40px;
-      font-size: 1.3rem;
+      background: rgba(14, 19, 30, 0.4);
+      border: 1px solid rgba(250, 246, 240, 0.3);
+      border-radius: 12px;
+      color: #faf6f0;
+      width: 42px;
+      height: 42px;
+      font-size: 1.25rem;
       cursor: pointer;
+      backdrop-filter: blur(8px);
     }
 
     .navbar.scrolled .menu-btn {
+      background: var(--bg-elevated);
       border-color: var(--border-subtle);
       color: var(--text-main);
     }
@@ -212,17 +310,17 @@
     /* Mobiles Menü */
     .mobile-drawer {
       position: fixed;
-      top: 66px;
+      top: 68px;
       left: 0;
       width: 100%;
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-subtle);
-      padding: 1.4rem 6vw 1.8rem;
+      padding: 1.5rem 6vw 2rem;
       display: none;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.9rem;
       z-index: 999;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      box-shadow: 0 28px 60px rgba(0, 0, 0, 0.35);
     }
 
     .mobile-drawer.open { display: flex; }
@@ -232,472 +330,571 @@
       text-decoration: none;
       font-weight: 600;
       font-size: 1.05rem;
-      padding: 0.35rem 0;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid var(--border-subtle);
     }
 
+    /* Buttons */
     .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      padding: 0.78rem 1.45rem;
-      background: var(--accent-orange);
-      color: #fff !important;
+      gap: 0.55rem;
+      padding: 0.84rem 1.65rem;
+      background: linear-gradient(135deg, #e58742 0%, #c96223 100%);
+      color: #ffffff !important;
+      font-family: var(--font-body);
       font-weight: 600;
       font-size: 0.9rem;
       border-radius: 999px;
       text-decoration: none;
-      border: none;
+      border: 1px solid rgba(255, 224, 188, 0.32);
       cursor: pointer;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
-      box-shadow: 0 8px 22px rgba(255, 90, 31, 0.3);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, filter 0.25s ease;
+      box-shadow: 0 10px 28px rgba(201, 98, 35, 0.34);
     }
 
     .btn-primary:hover {
       transform: translateY(-2px);
-      background: #ff6e3a;
-      box-shadow: 0 12px 26px rgba(255, 90, 31, 0.45);
+      filter: brightness(1.06);
+      box-shadow: 0 16px 34px rgba(201, 98, 35, 0.46);
     }
 
     .btn-ghost {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.5rem;
-      padding: 0.78rem 1.45rem;
+      gap: 0.55rem;
+      padding: 0.84rem 1.6rem;
       background: transparent;
       color: var(--text-main);
+      font-family: var(--font-body);
       font-weight: 600;
       font-size: 0.9rem;
       border-radius: 999px;
       text-decoration: none;
-      border: 1px solid var(--border-subtle);
+      border: 1px solid var(--border-strong);
       cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease;
+      transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
     }
 
     .btn-ghost:hover {
-      background: rgba(29, 99, 237, 0.08);
-      border-color: var(--accent-blue);
+      background: var(--wing-blue-soft);
+      border-color: var(--wing-blue);
+      transform: translateY(-2px);
     }
 
-    /* ================= 1. FOTOREALISTISCHER KAMPENWAND SOMMER-ZOOM ================= */
-    .kampenwand-track {
+    .navbar .btn-primary {
+      padding: 0.62rem 1.25rem;
+      font-size: 0.84rem;
+    }
+
+    /* ==========================================================================
+       1. SUNDOWNER HERO — KAMPENWAND AUS TAL-PERSPEKTIVE + ANIMIERTE WOLKEN
+       ========================================================================== */
+    .hero-section {
       position: relative;
-      height: 270vh;
-      width: 100%;
-    }
-
-    .kampenwand-sticky {
-      position: sticky;
-      top: 0;
-      height: 100vh;
+      min-height: 100svh;
       width: 100%;
       overflow: hidden;
-      background: #0d1b2a;
+      display: flex;
+      align-items: flex-end;
+      background: #101520;
     }
 
-    .photo-stage {
+    .hero-media {
       position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+      inset: -2.5%;
+      width: 105%;
+      height: 105%;
+      z-index: 1;
       will-change: transform;
-      transform-origin: 52% 34%;
+      transition: transform 0.25s ease-out;
     }
 
-    .photo-stage img {
+    .hero-media img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 62%;
-      display: block;
+      object-position: 54% 48%;
       filter: var(--hero-img-filter);
       transition: filter 0.5s ease;
     }
 
-    .stage-vignette {
+    /* Live Wolken- & Sundowner-Lichteffekte Canvas */
+    .atmosphere-canvas {
       position: absolute;
       inset: 0;
-      background: var(--hero-tint);
+      width: 100%;
+      height: 100%;
+      z-index: 2;
       pointer-events: none;
+    }
+
+    /* Subtiler harmonischer Alpenglow-Schimmer über dem rechten Horizont */
+    .sundowner-glow-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 64% 48% at 86% 48%, rgba(255, 178, 102, 0.24) 0%, rgba(242, 134, 88, 0.08) 45%, transparent 74%),
+        radial-gradient(ellipse 32% 24% at 61% 30%, rgba(124, 182, 255, 0.12) 0%, transparent 70%);
+      mix-blend-mode: screen;
+      animation: sundownerBreathe 11s ease-in-out infinite alternate;
+    }
+
+    @keyframes sundownerBreathe {
+      0% { opacity: 0.72; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+      100% { opacity: 0.82; transform: scale(0.99); }
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
       z-index: 4;
+      background: var(--hero-scrim);
+      pointer-events: none;
       transition: background 0.5s ease;
     }
 
-    /* Hero Intro */
-    .hero-intro {
-      position: absolute;
-      inset: 0;
-      z-index: 10;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 0 6vw;
-      color: #ffffff;
-      will-change: opacity, transform;
+    .hero-content {
+      position: relative;
+      z-index: 6;
+      width: 100%;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 7.5rem clamp(1.25rem, 5vw, 4.5rem) clamp(2.8rem, 6vh, 4.6rem);
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+      gap: 2.5rem;
+      align-items: end;
     }
 
-    .hero-badge {
+    .hero-copy {
+      color: #faf6f0;
+    }
+
+    .hero-eyebrow {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      padding: 0.42rem 1.05rem;
+      gap: 0.65rem;
+      padding: 0.44rem 1rem;
       border-radius: 999px;
-      background: rgba(10, 20, 32, 0.58);
-      border: 1px solid rgba(255, 255, 255, 0.32);
-      color: #f0f7ff;
-      font-size: 0.78rem;
-      font-weight: 600;
+      background: rgba(12, 16, 26, 0.54);
+      border: 1px solid rgba(245, 186, 125, 0.34);
+      color: #f7dfc3;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      margin-bottom: 1rem;
-      backdrop-filter: blur(10px);
+      margin-bottom: 1.35rem;
+      backdrop-filter: blur(12px);
     }
 
-    .hero-intro h1 {
+    .hero-eyebrow-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--sundowner-amber);
+      box-shadow: 0 0 12px var(--sundowner-amber);
+    }
+
+    .hero-copy h1 {
       font-family: var(--font-display);
-      font-size: clamp(3.3rem, 9vw, 7.2rem);
-      font-weight: 800;
-      line-height: 0.92;
-      text-transform: uppercase;
-      max-width: 15ch;
-      text-shadow: 0 12px 36px rgba(0, 0, 0, 0.55);
+      font-size: clamp(3rem, 7.2vw, 6.2rem);
+      font-weight: 700;
+      line-height: 0.94;
+      letter-spacing: -0.025em;
+      color: #fcf9f3;
+      text-shadow: 0 14px 44px rgba(6, 10, 18, 0.55);
     }
 
-    .hero-intro h1 span {
+    .hero-copy h1 em {
+      display: block;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.08em;
+      letter-spacing: -0.01em;
+      background: linear-gradient(95deg, #fff4e3 0%, #f7be82 52%, #a6ceff 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
       color: transparent;
-      -webkit-text-stroke: 1.6px rgba(255, 255, 255, 0.95);
+      filter: drop-shadow(0 8px 24px rgba(8, 12, 20, 0.45));
     }
 
-    .hero-intro p {
-      margin-top: 1.1rem;
-      max-width: 560px;
-      color: #f3f7fa;
-      font-size: clamp(1rem, 1.35vw, 1.12rem);
-      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.55);
+    .hero-copy p {
+      margin-top: 1.25rem;
+      max-width: 540px;
+      color: rgba(247, 242, 234, 0.92);
+      font-size: clamp(0.98rem, 1.3vw, 1.12rem);
+      line-height: 1.7;
+      text-shadow: 0 2px 18px rgba(6, 10, 18, 0.65);
     }
 
     .hero-actions {
-      margin-top: 1.8rem;
+      margin-top: 1.9rem;
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.9rem;
+      align-items: center;
+      gap: 0.85rem;
     }
 
     .hero-actions .btn-ghost {
-      color: #fff;
-      border-color: rgba(255, 255, 255, 0.45);
-      background: rgba(10, 20, 32, 0.42);
-      backdrop-filter: blur(8px);
+      color: #faf6f0;
+      border-color: rgba(250, 246, 240, 0.36);
+      background: rgba(12, 16, 26, 0.44);
+      backdrop-filter: blur(12px);
     }
 
-    .scroll-cue {
-      position: absolute;
-      bottom: 2rem;
-      left: 50%;
-      transform: translateX(-50%);
+    .hero-actions .btn-ghost:hover {
+      background: rgba(250, 246, 240, 0.14);
+      border-color: #f5ba7d;
+    }
+
+    /* Rechte Hero-Telemetrie-Karte */
+    .hero-aside {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.74rem;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      color: #fff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
-      animation: floatCue 2s ease-in-out infinite;
+      align-items: flex-end;
+      gap: 1.1rem;
     }
 
-    @keyframes floatCue {
-      0%, 100% { transform: translate(-50%, 0); opacity: 0.8; }
-      50% { transform: translate(-50%, 7px); opacity: 1; }
-    }
-
-    /* 4 Vorbereitungsschritte auf dem Weg zum Gipfel */
-    .steps-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 12;
-      pointer-events: none;
-      display: flex;
-      align-items: center;
-      padding: 0 6vw;
-    }
-
-    .step-card {
-      position: absolute;
-      max-width: 440px;
-      padding: 1.85rem 2.05rem;
+    .hero-flight-card {
+      width: 100%;
+      max-width: 340px;
+      padding: 1.25rem 1.4rem;
       border-radius: 20px;
-      background: var(--step-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--step-border);
-      color: var(--step-text);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
-      opacity: 0;
-      transform: translateY(24px) scale(0.97);
-      transition: opacity 0.35s ease, transform 0.35s ease;
-      pointer-events: none;
+      background: rgba(12, 17, 27, 0.56);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(245, 224, 198, 0.22);
+      color: #f7f3ec;
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.35);
     }
 
-    .step-card.is-active {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
-
-    .step-card.align-right { right: 6vw; }
-    .step-card.align-left { left: 6vw; }
-
-    .step-meta {
+    .hero-flight-card-head {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-bottom: 0.8rem;
+      align-items: center;
+      margin-bottom: 0.9rem;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f5ba7d;
     }
 
-    .step-num {
+    .hero-flight-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .hero-flight-metrics div strong {
+      display: block;
       font-family: var(--font-display);
-      font-size: 1rem;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.15;
+    }
+
+    .hero-flight-metrics div span {
+      font-size: 0.72rem;
+      color: rgba(235, 240, 248, 0.76);
+    }
+
+    .hero-scroll-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: rgba(250, 246, 240, 0.88);
+      text-decoration: none;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
       letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--accent-orange);
-      font-weight: 700;
+      padding: 0.45rem 0.2rem;
+      transition: color 0.25s ease;
     }
 
-    .step-alt {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--accent-blue);
-      background: rgba(29, 99, 237, 0.14);
-      padding: 0.22rem 0.65rem;
-      border-radius: 999px;
+    .hero-scroll-link:hover { color: #f5ba7d; }
+
+    .hero-scroll-link svg {
+      animation: gentleBounce 2.2s ease-in-out infinite;
     }
 
-    .step-card h2 {
-      font-family: var(--font-display);
-      font-size: clamp(1.8rem, 2.8vw, 2.35rem);
-      line-height: 1.05;
-      text-transform: uppercase;
-      margin-bottom: 0.6rem;
+    @keyframes gentleBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
     }
 
-    .step-card p {
-      color: var(--step-muted);
-      font-size: 0.94rem;
-    }
-
-    .altitude-hud {
-      position: absolute;
-      right: 2rem;
-      top: 50%;
-      transform: translateY(-50%);
-      z-index: 15;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.7rem;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.3s ease;
-    }
-
-    .altitude-hud.visible { opacity: 1; }
-
-    .hud-value {
-      font-family: var(--font-display);
-      font-size: 1.15rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: #fff;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-    }
-
-    .hud-bar {
-      width: 4px;
-      height: 130px;
-      background: rgba(255, 255, 255, 0.3);
-      border-radius: 4px;
-      overflow: hidden;
+    /* ==========================================================================
+       ALLGEMEINE SEKTIONEN & EDITORIAL TYPOGRAFIE
+       ========================================================================== */
+    section.content-section {
+      padding: clamp(4.5rem, 8vw, 7.2rem) clamp(1.25rem, 5vw, 4.5rem);
+      max-width: 1360px;
+      margin: 0 auto;
+      scroll-margin-top: 80px;
       position: relative;
     }
 
-    .hud-fill {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      height: 0%;
-      background: linear-gradient(180deg, var(--accent-orange), var(--accent-blue));
-    }
-
-    /* ================= ALLGEMEINE SEKTIONEN ================= */
-    section.content-section {
-      padding: 5.5rem 6vw;
-      max-width: 1320px;
-      margin: 0 auto;
-      scroll-margin-top: 76px;
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.6rem;
     }
 
     .section-kicker {
-      font-size: 0.8rem;
-      font-weight: 700;
-      letter-spacing: 0.18em;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--accent-orange);
-      margin-bottom: 0.6rem;
+      color: var(--sundowner-gold);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-kicker::before {
+      content: "";
+      width: 24px;
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--sundowner-gold), var(--wing-blue));
+      border-radius: 2px;
     }
 
     .section-title {
       font-family: var(--font-display);
-      font-size: clamp(2.3rem, 4.8vw, 3.8rem);
-      line-height: 0.98;
-      text-transform: uppercase;
-      margin-bottom: 1rem;
+      font-size: clamp(2.15rem, 4.5vw, 3.55rem);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.9rem;
+    }
+
+    .section-title em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.1em;
+      color: var(--sundowner-gold);
     }
 
     .section-lead {
       color: var(--text-muted);
-      max-width: 660px;
+      max-width: 630px;
       font-size: 1.02rem;
     }
 
-    /* ================= 3 FLUGBERGE ================= */
+    /* Sanfte Einblend-Animationen: Standardmäßig immer sichtbar (kein schwarzer Bildschirm in Previews ohne JS!) */
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html.js-anim .reveal:not(.is-visible) {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       2. DIE 3 FLUGBERGE & FLUGPAKETE (#fluege)
+       ========================================================================== */
     .mountains-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 1.25rem;
-      margin-top: 2rem;
-      margin-bottom: 3.5rem;
+      gap: 1.3rem;
+      margin-bottom: 4.8rem;
     }
 
     .mountain-pill-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 1.4rem 1.5rem;
+      border-radius: 22px;
+      padding: 1.7rem 1.8rem;
       box-shadow: var(--card-shadow);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+
+    .mountain-pill-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--wing-blue), var(--sundowner-amber));
+      opacity: 0.75;
+    }
+
+    .mountain-pill-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
     }
 
     .mountain-pill-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 0.4rem;
+      margin-bottom: 0.65rem;
     }
 
     .mountain-pill-card h3 {
       font-family: var(--font-display);
-      font-size: 1.55rem;
-      text-transform: uppercase;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
     }
 
     .mountain-height {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--accent-blue);
-      background: rgba(29, 99, 237, 0.12);
-      padding: 0.22rem 0.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--wing-blue);
+      background: var(--wing-blue-soft);
+      padding: 0.28rem 0.72rem;
       border-radius: 999px;
     }
 
-    .mountain-pill-card p { font-size: 0.88rem; color: var(--text-muted); }
+    .mountain-pill-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
 
-    /* ================= FLUGPAKETE ================= */
     .packages-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.6rem;
-      margin-top: 2.2rem;
+      margin-top: 2rem;
     }
 
     .package-card {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 22px;
-      padding: 2.1rem;
+      border-radius: 26px;
+      padding: 2.3rem 2.1rem;
       box-shadow: var(--card-shadow);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.25s ease, border-color 0.25s ease;
+      position: relative;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
     }
 
     .package-card:hover {
-      transform: translateY(-5px);
-      border-color: var(--accent-blue);
+      transform: translateY(-6px);
+      border-color: var(--wing-blue);
     }
 
     .package-card.featured {
-      border-color: var(--accent-blue);
-      position: relative;
-      background: linear-gradient(160deg, rgba(29, 99, 237, 0.1), var(--bg-surface) 58%);
+      border-color: var(--sundowner-gold);
+      background: var(--bg-card-tint);
+      box-shadow: 0 28px 66px rgba(201, 106, 43, 0.14), var(--card-shadow);
     }
 
     .featured-badge {
       position: absolute;
-      top: -12px;
-      right: 1.5rem;
-      background: var(--accent-blue);
+      top: -13px;
+      right: 1.8rem;
+      background: linear-gradient(135deg, #e58742, #c96223);
       color: #fff;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      padding: 0.3rem 0.85rem;
+      padding: 0.36rem 0.95rem;
       border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(201, 98, 35, 0.32);
+    }
+
+    .package-tag {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 0.5rem;
+      display: block;
     }
 
     .package-card h3 {
       font-family: var(--font-display);
-      font-size: 1.95rem;
-      text-transform: uppercase;
-      margin-bottom: 0.35rem;
+      font-size: 1.85rem;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.5rem;
     }
 
-    .package-desc { color: var(--text-muted); font-size: 0.92rem; }
+    .package-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      min-height: 3.1em;
+    }
 
     .package-price {
       font-family: var(--font-display);
       font-size: 2.85rem;
       font-weight: 800;
-      margin: 1rem 0 0.6rem;
+      letter-spacing: -0.03em;
+      margin: 1.25rem 0 0.75rem;
       line-height: 1;
+      color: var(--text-main);
     }
 
     .package-price span {
       font-family: var(--font-body);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       font-weight: 500;
+      letter-spacing: 0;
       color: var(--text-muted);
     }
 
     .package-features {
       list-style: none;
-      margin: 1.1rem 0 1.4rem;
+      margin: 1.2rem 0 1.6rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border-subtle);
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
+      gap: 0.65rem;
     }
 
     .package-features li {
       font-size: 0.91rem;
       color: var(--text-muted);
       display: flex;
-      align-items: center;
-      gap: 0.55rem;
+      align-items: flex-start;
+      gap: 0.65rem;
     }
 
     .package-features li::before {
-      content: "✓";
-      color: var(--accent-orange);
-      font-weight: 800;
+      content: "✦";
+      color: var(--sundowner-gold);
+      font-size: 0.8rem;
+      margin-top: 0.15rem;
+      flex-shrink: 0;
     }
 
     .addon-toggle {
@@ -705,43 +902,179 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding: 0.8rem 1rem;
-      margin-bottom: 1.4rem;
-      border-radius: 12px;
+      padding: 0.85rem 1.05rem;
+      margin-bottom: 1.5rem;
+      border-radius: 14px;
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
       cursor: pointer;
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       font-weight: 600;
       user-select: none;
+      transition: border-color 0.25s ease;
+    }
+
+    .addon-toggle:hover {
+      border-color: var(--sundowner-gold);
+    }
+
+    .addon-toggle span:first-child {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
     }
 
     .addon-toggle input {
-      accent-color: var(--accent-orange);
+      accent-color: var(--sundowner-gold);
       width: 17px;
       height: 17px;
       cursor: pointer;
     }
 
-    .addon-price { color: var(--accent-orange); font-weight: 700; }
+    .addon-price {
+      font-family: var(--font-mono);
+      color: var(--sundowner-gold);
+      font-weight: 600;
+      font-size: 0.84rem;
+    }
 
-    /* ================= GUTSCHEIN GENERATOR (PDF) ================= */
+    .package-card .btn-primary,
+    .package-card .btn-ghost {
+      width: 100%;
+    }
+
+    /* ==========================================================================
+       3. GUTSCHEIN-ATELIER (SOFORT ALS PDF) (#gutschein)
+       ========================================================================== */
     .voucher-box {
-      background: linear-gradient(135deg, rgba(29, 99, 237, 0.08), var(--bg-surface) 58%);
+      background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 28px;
-      padding: 3.2rem;
+      border-radius: 32px;
+      padding: clamp(1.8rem, 4vw, 3.5rem);
       box-shadow: var(--card-shadow);
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 3.2rem;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(2rem, 4vw, 3.6rem);
       align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .voucher-box::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      right: -120px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--sundowner-glow), transparent 70%);
+      pointer-events: none;
+    }
+
+    /* Edle Sundowner-Boardingpass Gutscheinvorschau */
+    .voucher-preview {
+      background: linear-gradient(138deg, #0d1626 0%, #162946 52%, #2b2334 100%);
+      color: #f8f4ed;
+      border-radius: 22px;
+      padding: 2.15rem;
+      border: 1px solid rgba(245, 186, 125, 0.34);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 26px 60px rgba(10, 14, 22, 0.32);
+    }
+
+    .voucher-preview::before {
+      content: "";
+      position: absolute;
+      top: -60px;
+      right: -40px;
+      width: 230px;
+      height: 230px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(245, 168, 92, 0.42), rgba(59, 130, 246, 0.14) 52%, transparent 72%);
+      pointer-events: none;
+    }
+
+    .voucher-preview::after {
+      content: "";
+      position: absolute;
+      bottom: -55px;
+      left: -30px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(46, 124, 246, 0.25), transparent 70%);
+      pointer-events: none;
+    }
+
+    .voucher-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #f5ba7d;
+    }
+
+    .voucher-preview h3 {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.06;
+      margin-bottom: 0.55rem;
+    }
+
+    .voucher-recipient {
+      position: relative;
+      z-index: 1;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.38rem;
+      color: #f9d8b3;
+      margin-bottom: 0.85rem;
+    }
+
+    .voucher-msg-preview {
+      position: relative;
+      z-index: 1;
+      font-size: 0.9rem;
+      color: rgba(236, 240, 247, 0.84);
+      min-height: 2.6em;
+    }
+
+    .voucher-meta {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 1.25rem;
+      margin-top: 1.4rem;
+      border-top: 1px dashed rgba(245, 224, 198, 0.28);
+      font-size: 0.82rem;
+      color: rgba(226, 232, 242, 0.82);
+    }
+
+    .voucher-price-tag {
+      font-family: var(--font-display);
+      font-size: 2.25rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1;
     }
 
     .voucher-mode-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 0.6rem;
+      gap: 0.45rem;
       background: var(--bg-elevated);
       padding: 0.35rem;
       border-radius: 14px;
@@ -754,87 +1087,25 @@
       color: var(--text-muted);
       font-family: var(--font-body);
       font-weight: 600;
-      font-size: 0.88rem;
-      padding: 0.65rem;
+      font-size: 0.86rem;
+      padding: 0.7rem;
       border-radius: 10px;
       cursor: pointer;
+      transition: background 0.25s ease, color 0.25s ease;
     }
 
     .voucher-tab.active {
-      background: var(--accent-blue);
+      background: var(--wing-blue);
       color: #fff;
+      box-shadow: 0 6px 18px rgba(30, 98, 208, 0.28);
     }
 
-    .voucher-preview {
-      background: linear-gradient(135deg, #0b1622 0%, #152b44 100%);
-      color: #f3f7fa;
-      border-radius: 20px;
-      padding: 2rem;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.28);
-    }
-
-    .voucher-preview::before {
-      content: "";
-      position: absolute;
-      top: -40px;
-      right: -40px;
-      width: 160px;
-      height: 160px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(255, 90, 31, 0.38), transparent 70%);
-    }
-
-    .voucher-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 1.4rem;
-      font-size: 0.78rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #93c5fd;
-    }
-
-    .voucher-preview h3 {
-      font-family: var(--font-display);
-      font-size: 2.25rem;
-      text-transform: uppercase;
-      line-height: 1;
-      margin-bottom: 0.5rem;
-    }
-
-    .voucher-recipient {
-      font-size: 1.05rem;
-      color: #ffd7c7;
-      font-weight: 600;
-      margin-bottom: 0.8rem;
-    }
-
-    .voucher-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      padding-top: 1.2rem;
-      margin-top: 1.2rem;
-      border-top: 1px dashed rgba(255, 255, 255, 0.22);
-      font-size: 0.84rem;
-      color: #cbd5e1;
-    }
-
-    .voucher-price-tag {
-      font-family: var(--font-display);
-      font-size: 2.1rem;
-      font-weight: 800;
-      color: #fff;
-      line-height: 1;
-    }
-
-    .voucher-form, .modal-form {
+    .voucher-form,
+    .modal-form {
       display: grid;
-      gap: 0.9rem;
+      gap: 0.95rem;
+      position: relative;
+      z-index: 1;
     }
 
     input[type="text"],
@@ -843,56 +1114,75 @@
     select,
     textarea {
       width: 100%;
-      padding: 0.88rem 1.05rem;
-      border-radius: 12px;
+      padding: 0.9rem 1.08rem;
+      border-radius: 14px;
       border: 1px solid var(--border-subtle);
       background: var(--input-bg);
       color: var(--text-main);
       font-family: var(--font-body);
       font-size: 0.92rem;
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
-    input:focus, select:focus, textarea:focus { border-color: var(--accent-blue); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--wing-blue);
+      box-shadow: 0 0 0 3px var(--wing-blue-soft);
+    }
 
-    .quick-amounts { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+    .quick-amounts {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
 
     .quick-amt-btn {
-      padding: 0.45rem 0.9rem;
+      padding: 0.48rem 0.95rem;
       border-radius: 999px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-elevated);
       color: var(--text-main);
-      font-size: 0.84rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
     }
 
-    .quick-amt-btn:hover { border-color: var(--accent-orange); color: var(--accent-orange); }
+    .quick-amt-btn:hover {
+      border-color: var(--sundowner-gold);
+      color: var(--sundowner-gold);
+    }
 
     .form-status {
       font-size: 0.9rem;
       color: #16a34a;
       font-weight: 600;
       display: none;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      background: rgba(22, 163, 74, 0.12);
+      border: 1px solid rgba(22, 163, 74, 0.28);
     }
 
-    /* ================= ÜBER MICH & FOTO ================= */
+    /* ==========================================================================
+       4. ÜBER MICH ALS PILOT (#pilot) — VOR DEM ABLAUF!
+       ========================================================================== */
     .experience-grid {
       display: grid;
-      grid-template-columns: 1.02fr 0.98fr;
-      gap: 4rem;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2.2rem, 5vw, 4.8rem);
       align-items: center;
     }
 
     .photo-showcase {
       position: relative;
-      border-radius: 26px;
+      border-radius: 28px;
       overflow: hidden;
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
       box-shadow: var(--card-shadow);
-      aspect-ratio: 4 / 4.2;
+      aspect-ratio: 4 / 4.35;
     }
 
     .photo-showcase img {
@@ -900,88 +1190,379 @@
       height: 100%;
       object-fit: cover;
       object-position: center 42%;
-      filter: contrast(1.06) saturate(1.14);
-      transition: transform 0.6s ease;
+      filter: contrast(1.04) saturate(1.1);
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .photo-showcase:hover img { transform: scale(1.03); }
+    .photo-showcase:hover img {
+      transform: scale(1.035);
+    }
 
     .photo-showcase::after {
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, transparent 58%, rgba(7, 13, 18, 0.84) 100%);
+      background: linear-gradient(180deg, transparent 56%, rgba(10, 14, 22, 0.86) 100%);
       pointer-events: none;
     }
 
     .photo-caption-bar {
       position: absolute;
-      bottom: 1.3rem;
-      left: 1.3rem;
-      right: 1.3rem;
+      bottom: 1.35rem;
+      left: 1.35rem;
+      right: 1.35rem;
       z-index: 3;
       display: flex;
       justify-content: space-between;
       align-items: flex-end;
       gap: 1rem;
-      color: #f3f7fa;
+      color: #f7f3ec;
     }
 
     .photo-tag {
-      background: rgba(7, 13, 18, 0.72);
-      backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 0.65rem 0.95rem;
-      border-radius: 14px;
+      background: rgba(10, 14, 22, 0.68);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(245, 224, 198, 0.22);
+      padding: 0.72rem 1rem;
+      border-radius: 16px;
     }
 
-    .photo-tag strong { display: block; font-size: 0.9rem; }
-    .photo-tag span { font-size: 0.76rem; color: #cbd5e1; }
+    .photo-tag strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    .photo-tag span {
+      font-size: 0.76rem;
+      color: #cbd5e1;
+    }
 
     .live-pill {
-      padding: 0.42rem 0.85rem;
+      padding: 0.46rem 0.92rem;
       border-radius: 999px;
-      background: var(--accent-orange);
+      background: linear-gradient(135deg, #2772e8, #1648a8);
+      border: 1px solid rgba(255, 255, 255, 0.26);
       color: #fff;
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
+      white-space: nowrap;
     }
 
-    .experience-copy p { color: var(--text-muted); margin-bottom: 1.2rem; }
+    .experience-copy p {
+      color: var(--text-muted);
+      margin-bottom: 1.15rem;
+      font-size: 1rem;
+    }
 
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.2rem;
-      margin: 1.8rem 0 2rem;
-      padding-top: 1.6rem;
+      margin: 2rem 0 2.2rem;
+      padding: 1.5rem 0;
       border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
     }
 
-    .stat-item strong { display: block; font-family: var(--font-display); font-size: 2.2rem; line-height: 1; }
-    .stat-item span { font-size: 0.82rem; color: var(--text-muted); }
+    .stat-item strong {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 2.15rem;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--text-main);
+    }
 
-    /* ================= FAQs ================= */
+    .stat-item span {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .pilot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    /* ==========================================================================
+       5. ABLAUF EINES TANDEMFLUGS (#ablauf) — HINTER „ÜBER MICH“
+       STÜCKWEISE ZOOM-IN ANIMATION NÄHER AN DEN BLAUEN GLEITSCHIRM IN DER FERNE
+       ========================================================================== */
+    .ablauf-intro-band {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: clamp(3rem, 6vw, 4.5rem) clamp(1.25rem, 5vw, 4.5rem) 2.2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .ablauf-intro-note {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .ablauf-track {
+      position: relative;
+      height: 100vh;
+      width: 100%;
+      scroll-margin-top: 0;
+    }
+
+    html.js-ready .ablauf-track {
+      height: 480vh;
+    }
+
+    .ablauf-sticky {
+      position: -webkit-sticky;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+      background: #0b0f18;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    /* 5-stufige hochauflösende QHD Tele-Zoom-Bühne (2560x1440, maximale Retina-Schärfe ohne Textur-Downgrade) */
+    .zoom-photo-stage {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .zoom-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform-origin: 50% 50%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    .zoom-layer + .zoom-layer {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .zoom-layer img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 50%;
+      image-rendering: -webkit-optimize-contrast;
+      filter: brightness(0.96) contrast(1.04) saturate(1.05);
+    }
+
+    .ablauf-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: var(--ablauf-scrim);
+      pointer-events: none;
+    }
+
+    /* 4 Schritt-Karten links positioniert, damit Kampenwand-Gipfelkreuz & Gleitschirm rechts frei sichtbar bleiben */
+    .steps-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 9;
+      display: flex;
+      align-items: center;
+      padding: 0 clamp(1.25rem, 4vw, 3.6rem);
+      pointer-events: none;
+    }
+
+    .step-card {
+      position: absolute;
+      left: clamp(1.25rem, 3.8vw, 3.4rem);
+      width: min(396px, calc(100vw - 2.5rem));
+      padding: 1.85rem 1.95rem;
+      border-radius: 24px;
+      background: var(--step-bg);
+      backdrop-filter: blur(20px) saturate(1.2);
+      -webkit-backdrop-filter: blur(20px) saturate(1.2);
+      border: 1px solid var(--step-border);
+      color: var(--step-text);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(20px) scale(0.98);
+      transition: opacity 0.2s ease, transform 0.26s ease;
+      pointer-events: none;
+    }
+
+    .step-card.is-active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      transition: opacity 0.36s ease 0.08s, transform 0.38s cubic-bezier(0.22, 1, 0.36, 1) 0.08s;
+      pointer-events: auto;
+    }
+
+    .step-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+
+    .step-num {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f5ba7d;
+      font-weight: 600;
+    }
+
+    .step-alt {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #93c5fd;
+      background: rgba(59, 130, 246, 0.18);
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .step-card h3 {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 2.7vw, 2.25rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      margin-bottom: 0.75rem;
+    }
+
+    .step-card p {
+      color: var(--step-muted);
+      font-size: 0.95rem;
+      line-height: 1.65;
+    }
+
+    .step-zoom-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.15rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: rgba(245, 224, 198, 0.85);
+      padding-top: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      width: 100%;
+      justify-content: space-between;
+    }
+
+    .step-zoom-badge span:last-child {
+      white-space: nowrap;
+      flex-shrink: 0;
+      color: #f5ba7d;
+    }
+
+    .step-cta-wrap {
+      margin-top: 1.25rem;
+    }
+
+    /* Untere interaktive Schritt-Navigation im Zoom-Theater */
+    .ablauf-step-nav {
+      position: absolute;
+      bottom: 1.8rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 12;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem;
+      border-radius: 999px;
+      background: rgba(11, 16, 26, 0.68);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(245, 224, 198, 0.22);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.36);
+    }
+
+    .ablauf-nav-btn {
+      border: none;
+      background: transparent;
+      color: rgba(235, 240, 248, 0.75);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 0.5rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+
+    .ablauf-nav-btn:hover {
+      color: #fff;
+    }
+
+    .ablauf-nav-btn.is-active {
+      background: linear-gradient(135deg, #e58742, #c96223);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    /* ==========================================================================
+       6. FAQs (#faq)
+       ========================================================================== */
     .faq-layout {
       display: grid;
       grid-template-columns: 0.85fr 1.15fr;
-      gap: 3.5rem;
+      gap: clamp(2rem, 5vw, 4.2rem);
       align-items: start;
     }
 
-    .faq-list { display: flex; flex-direction: column; gap: 0.85rem; }
+    .faq-intro {
+      position: sticky;
+      top: 110px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
 
     .faq-item {
       background: var(--bg-surface);
       border: 1px solid var(--border-subtle);
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
-      transition: border-color 0.25s ease;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.04);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .faq-item.open { border-color: var(--accent-blue); }
+    .faq-item.open {
+      border-color: var(--sundowner-gold);
+    }
 
     .faq-trigger {
       width: 100%;
@@ -992,7 +1573,7 @@
       font-size: 1rem;
       font-weight: 600;
       text-align: left;
-      padding: 1.25rem 1.4rem;
+      padding: 1.35rem 1.5rem;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -1001,8 +1582,8 @@
     }
 
     .faq-icon {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
@@ -1010,6 +1591,7 @@
       place-items: center;
       flex-shrink: 0;
       position: relative;
+      transition: background 0.25s ease, border-color 0.25s ease;
     }
 
     .faq-icon::before,
@@ -1024,22 +1606,42 @@
     .faq-icon::before { width: 11px; height: 2px; }
     .faq-icon::after { width: 2px; height: 11px; }
 
-    .faq-item.open .faq-icon { background: var(--accent-orange); border-color: var(--accent-orange); }
+    .faq-item.open .faq-icon {
+      background: var(--sundowner-gold);
+      border-color: var(--sundowner-gold);
+    }
+
     .faq-item.open .faq-icon::before { background: #fff; }
     .faq-item.open .faq-icon::after { transform: rotate(90deg); opacity: 0; }
 
-    .faq-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 0.28s ease; }
-    .faq-item.open .faq-panel { grid-template-rows: 1fr; }
-    .faq-content { overflow: hidden; }
-    .faq-content p { padding: 0 1.4rem 1.3rem; color: var(--text-muted); font-size: 0.94rem; }
+    .faq-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.3s ease;
+    }
 
-    /* ================= BUCHUNGS-KALENDER MODAL (3 WUNSCHTERMINE) ================= */
+    .faq-item.open .faq-panel {
+      grid-template-rows: 1fr;
+    }
+
+    .faq-content { overflow: hidden; }
+
+    .faq-content p {
+      padding: 0 1.5rem 1.4rem;
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      line-height: 1.68;
+    }
+
+    /* ==========================================================================
+       BUCHUNGS-KALENDER MODAL (3 WUNSCHTERMINE)
+       ========================================================================== */
     .modal-backdrop {
       position: fixed;
       inset: 0;
       z-index: 2000;
-      background: rgba(5, 10, 16, 0.78);
-      backdrop-filter: blur(8px);
+      background: rgba(6, 9, 16, 0.78);
+      backdrop-filter: blur(10px);
       display: none;
       align-items: center;
       justify-content: center;
@@ -1050,43 +1652,51 @@
 
     .modal-dialog {
       background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 24px;
+      border: 1px solid var(--border-strong);
+      border-radius: 28px;
       width: 100%;
-      max-width: 880px;
+      max-width: 900px;
       max-height: 92vh;
       overflow-y: auto;
-      padding: 2.2rem;
-      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+      box-shadow: 0 36px 90px rgba(0, 0, 0, 0.55);
       position: relative;
     }
 
     .modal-close {
       position: absolute;
-      top: 1.2rem;
-      right: 1.2rem;
-      width: 36px;
-      height: 36px;
+      top: 1.3rem;
+      right: 1.3rem;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
       border: 1px solid var(--border-subtle);
       background: var(--bg-elevated);
       color: var(--text-main);
       font-size: 1.3rem;
       cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .modal-close:hover {
+      border-color: var(--sundowner-gold);
+      transform: rotate(90deg);
     }
 
     .modal-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 2rem;
-      margin-top: 1.4rem;
+      margin-top: 1.5rem;
     }
 
     .calendar-widget {
       background: var(--bg-elevated);
       border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 1.2rem;
+      border-radius: 20px;
+      padding: 1.3rem;
     }
 
     .cal-header {
@@ -1098,20 +1708,23 @@
 
     .cal-header strong {
       font-family: var(--font-display);
-      font-size: 1.35rem;
-      text-transform: uppercase;
+      font-size: 1.25rem;
+      font-weight: 700;
     }
 
     .cal-nav-btn {
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
       border: 1px solid var(--border-subtle);
       background: var(--bg-surface);
       color: var(--text-main);
       cursor: pointer;
       font-weight: 700;
+      transition: border-color 0.2s ease;
     }
+
+    .cal-nav-btn:hover { border-color: var(--sundowner-gold); }
 
     .cal-weekdays, .cal-days {
       display: grid;
@@ -1121,10 +1734,11 @@
     }
 
     .cal-weekdays span {
-      font-size: 0.74rem;
-      font-weight: 700;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 600;
       color: var(--text-muted);
-      padding-bottom: 0.4rem;
+      padding-bottom: 0.45rem;
     }
 
     .cal-day {
@@ -1138,15 +1752,17 @@
       cursor: pointer;
       display: grid;
       place-items: center;
+      transition: border-color 0.2s ease, background 0.2s ease;
     }
 
-    .cal-day:hover:not(:disabled) { border-color: var(--accent-blue); }
-    .cal-day:disabled { opacity: 0.3; cursor: not-allowed; background: transparent; }
+    .cal-day:hover:not(:disabled) { border-color: var(--wing-blue); }
+    .cal-day:disabled { opacity: 0.28; cursor: not-allowed; background: transparent; }
 
     .cal-day.selected {
-      background: var(--accent-orange);
+      background: linear-gradient(135deg, #e58742, #c96223);
       color: #fff;
-      border-color: var(--accent-orange);
+      border-color: transparent;
+      box-shadow: 0 6px 14px rgba(201, 98, 35, 0.34);
     }
 
     .selected-dates-box {
@@ -1159,13 +1775,14 @@
     .date-chip {
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      padding: 0.35rem 0.75rem;
+      gap: 0.45rem;
+      padding: 0.38rem 0.8rem;
       border-radius: 999px;
-      background: rgba(29, 99, 237, 0.14);
-      color: var(--accent-blue);
-      font-size: 0.8rem;
-      font-weight: 700;
+      background: var(--wing-blue-soft);
+      color: var(--wing-blue);
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      font-weight: 600;
     }
 
     .date-chip button {
@@ -1174,24 +1791,52 @@
       color: inherit;
       cursor: pointer;
       font-weight: 800;
+      font-size: 0.95rem;
+      line-height: 1;
     }
 
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
     footer {
       border-top: 1px solid var(--border-subtle);
-      padding: 2.5rem 6vw;
+      padding: 2.8rem clamp(1.25rem, 5vw, 4.5rem);
+      max-width: 1360px;
+      margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 1rem;
+      gap: 1.2rem;
       color: var(--text-muted);
-      font-size: 0.85rem;
+      font-size: 0.86rem;
     }
 
-    /* ================= RESPONSIVE ================= */
-    @media (max-width: 960px) {
+    .footer-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE ANPASSUNGEN
+       ========================================================================== */
+    @media (max-width: 1024px) {
       .nav-links { display: none; }
       .menu-btn { display: grid; place-items: center; }
+
+      .hero-content {
+        grid-template-columns: 1fr;
+        gap: 1.6rem;
+        padding-bottom: 3rem;
+      }
+
+      .hero-aside {
+        align-items: flex-start;
+      }
+
       .mountains-grid,
       .packages-grid,
       .voucher-box,
@@ -1200,35 +1845,175 @@
       .modal-grid {
         grid-template-columns: 1fr;
       }
-      .step-card.align-left,
-      .step-card.align-right {
-        left: 5vw;
-        right: 5vw;
-        max-width: none;
-        bottom: 5vh;
+
+      .faq-intro {
+        position: static;
       }
-      .altitude-hud { right: 0.9rem; }
-      .voucher-box { padding: 1.8rem; }
+    }
+
+    @media (max-width: 768px) {
+      .navbar {
+        padding: 0.8rem 1rem;
+      }
+
+      .brand {
+        gap: 0.55rem;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+      }
+
+      .brand-mark svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .brand-text strong {
+        font-size: 1rem;
+        letter-spacing: 0.04em;
+      }
+
+      .brand-text span {
+        font-size: 0.56rem;
+        letter-spacing: 0.1em;
+      }
+
+      .nav-right {
+        gap: 0.45rem;
+      }
+
+      .theme-toggle {
+        padding: 0.38rem 0.65rem;
+        font-size: 0.66rem;
+      }
+
+      .menu-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+      }
+
+      .hero-media img {
+        object-position: 56% 36%;
+      }
+
+      .hero-content {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 15.5rem 1.15rem 2.4rem;
+        gap: 1.3rem;
+      }
+
+      .hero-eyebrow {
+        max-width: 100%;
+        flex-wrap: wrap;
+        font-size: 0.62rem;
+        letter-spacing: 0.09em;
+        padding: 0.38rem 0.78rem;
+        margin-bottom: 0.9rem;
+      }
+
+      .hero-copy h1 {
+        font-size: clamp(2.5rem, 11vw, 3.2rem);
+      }
+
+      .hero-copy p {
+        font-size: 0.94rem;
+        margin-top: 0.9rem;
+      }
+
+      .hero-actions {
+        margin-top: 1.35rem;
+        gap: 0.65rem;
+      }
+
+      .hero-actions .btn-primary,
+      .hero-actions .btn-ghost {
+        padding: 0.72rem 1.2rem;
+        font-size: 0.84rem;
+      }
+
+      .hero-flight-card {
+        max-width: 100%;
+        padding: 1.05rem 1.15rem;
+      }
+
+      .zoom-layer img {
+        object-position: 60% 42%;
+      }
+
+      .steps-stage {
+        align-items: flex-end;
+        padding-bottom: 5rem;
+      }
+
+      .step-card {
+        left: 0.9rem;
+        right: 0.9rem;
+        width: auto;
+        padding: 1.3rem 1.35rem;
+      }
+
+      .step-card h3 {
+        font-size: 1.4rem;
+      }
+
+      .step-card p {
+        font-size: 0.88rem;
+      }
+
+      .ablauf-step-nav {
+        bottom: 1rem;
+        max-width: calc(100vw - 1.2rem);
+        overflow-x: auto;
+      }
+
+      .ablauf-nav-btn {
+        padding: 0.44rem 0.68rem;
+        font-size: 0.66rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .sundowner-glow-layer,
+      .hero-scroll-link svg {
+        animation: none !important;
+      }
+      .reveal {
+        opacity: 1 !important;
+        transform: none !important;
+      }
     }
   </style>
 </head>
 <body>
 
-  <!-- NAVIGATION -->
+  <!-- ========================================================================
+       NAVIGATION
+       ======================================================================== -->
   <header class="navbar" id="navbar">
-    <a href="#" class="brand">
-      <div class="brand-mark">NH</div>
+    <a href="#hero" class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 13.5C6.5 6.8 21.5 6.8 24.5 13.5" />
+          <path d="M6.8 12.6L14 21.5L21.2 12.6" stroke-width="1.35" opacity="0.82" />
+          <circle cx="14" cy="22.3" r="1.4" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
       <div class="brand-text">
         <strong>New Horizon</strong>
         <span>Paragliding · Chiemgau</span>
       </div>
     </a>
+
     <div class="nav-right">
       <ul class="nav-links">
-        <li><a href="#ablauf">Ablauf</a></li>
         <li><a href="#fluege">Flüge &amp; Preise</a></li>
         <li><a href="#gutschein">Gutschein</a></li>
         <li><a href="#pilot">Über mich</a></li>
+        <li><a href="#ablauf">Ablauf</a></li>
         <li><a href="#faq">FAQ</a></li>
         <li><button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Termin anfragen</button></li>
       </ul>
@@ -1238,145 +2023,138 @@
   </header>
 
   <!-- MOBILES MENÜ -->
-  <nav class="mobile-drawer" id="mobileDrawer">
-    <a href="#ablauf" onclick="closeMobileMenu()">Ablauf</a>
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
     <a href="#fluege" onclick="closeMobileMenu()">Flüge &amp; Preise</a>
     <a href="#gutschein" onclick="closeMobileMenu()">Gutschein</a>
     <a href="#pilot" onclick="closeMobileMenu()">Über mich</a>
+    <a href="#ablauf" onclick="closeMobileMenu()">Ablauf</a>
     <a href="#faq" onclick="closeMobileMenu()">FAQ</a>
     <button type="button" class="btn-primary" onclick="closeMobileMenu(); openBookingModal('Thermikflug (180 €)', null)">Termin anfragen</button>
   </nav>
 
-  <!-- 1. FOTOREALISTISCHER SOMMER-ZOOM IN DIE KAMPENWAND -->
-  <div class="kampenwand-track" id="ablauf">
-    <div class="kampenwand-sticky">
-      <div class="photo-stage" id="mountainStage">
-        <!-- Nutzt zuerst lokales 'kampenwand.jpg' falls vorhanden, sonst fotorealistisches Sommer-Alpenmotiv (ohne Schnee) -->
-        <img
-          id="heroMountainImg"
-          src="kampenwand.jpg"
-          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=2400&q=85';"
-          alt="Fotorealistisches Sommer-Alpenmassiv der Kampenwand im Chiemgau"
-        />
-      </div>
+  <!-- ========================================================================
+       1. EINSTIEGSBILD — KAMPENWAND IM SUNDOWNER-LICHT + WOLKEN- & LICHTEFFEKTE
+       ======================================================================== -->
+  <section class="hero-section" id="hero" aria-label="New Horizon Paragliding – Kampenwand im Sundowner-Licht">
+    <div class="hero-media" id="heroMedia">
+      <img
+        src="kampenwand-stage1-wide.jpg"
+        alt="Blick vom Haindorfer Berg über das Priental auf die Kampenwand im abendlichen Sundowner-Licht mit kleinem Gleitschirm-Punkt hoch am Himmel"
+      />
+    </div>
 
-      <div class="stage-vignette"></div>
+    <!-- Sanft ziehende Abendwolken & harmonische Sundowner-Lichtstrahlen -->
+    <canvas class="atmosphere-canvas" id="heroAtmosphere" aria-hidden="true"></canvas>
+    <div class="sundowner-glow-layer" aria-hidden="true"></div>
+    <div class="hero-scrim" aria-hidden="true"></div>
 
-      <!-- HERO INTRO -->
-      <div class="hero-intro" id="heroIntro">
-        <div class="hero-badge">Kampenwand · Hochfelln · Hochries</div>
-        <h1>New Horizon <span>Paragliding</span></h1>
+    <div class="hero-content">
+      <div class="hero-copy">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+          <span>Kampenwand · Hochfelln · Hochries · Chiemgau</span>
+        </div>
+        <h1>
+          New Horizon
+          <em>Paragliding</em>
+        </h1>
         <p>
-          Vom grünen Chiemgauer Tal bis über die Gipfel. Scrolle nach unten und begleite deinen Tandemflug Schritt für Schritt bis zum Startplatz.
+          Vom grünen Chiemgauer Tal hinauf über die markanten Gipfel der Kampenwand. Erlebe pures Schweben im warmen Alpenlicht – persönlich, sicher und mit echter Leidenschaft.
         </p>
         <div class="hero-actions">
           <button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Wunschtermine wählen</button>
           <a href="#fluege" class="btn-ghost">Flüge &amp; Preise</a>
+          <a href="#ablauf" class="btn-ghost">Zum Flugablauf</a>
         </div>
-        <div class="scroll-cue">
-          <span>Scrollen · Zoom zum Gipfel</span>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 5v14M5 12l7 7 7-7"/>
+      </div>
+
+      <div class="hero-aside">
+        <div class="hero-flight-card">
+          <div class="hero-flight-card-head">
+            <span>Chiemgauer Alpen</span>
+            <span>47°45'N · 12°21'E</span>
+          </div>
+          <p style="font-size: 0.85rem; color: rgba(242, 245, 250, 0.86); line-height: 1.55;">
+            Startklar an drei der schönsten Flugberge Oberbayerns – immer dort, wo Wind und Thermik perfekt passen.
+          </p>
+          <div class="hero-flight-metrics">
+            <div>
+              <strong>1.669 m</strong>
+              <span>Kampenwand</span>
+            </div>
+            <div>
+              <strong>10–30'</strong>
+              <span>Flugzeit</span>
+            </div>
+            <div>
+              <strong>DHV</strong>
+              <span>Zertifiziert</span>
+            </div>
+          </div>
+        </div>
+
+        <a href="#fluege" class="hero-scroll-link">
+          <span>Entdecken</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M12 5v14M5 12l7 7 7-7" />
           </svg>
-        </div>
-      </div>
-
-      <!-- 4 SCHRITTE AUF DEM WEG VOM TAL ZUM GIPFEL -->
-      <div class="steps-overlay">
-        <article class="step-card align-left" data-step="0">
-          <div class="step-meta">
-            <span class="step-num">Schritt 01 / 04 · Im Tal</span>
-            <span class="step-alt">615 m · Talstation</span>
-          </div>
-          <h2>Treffpunkt &amp; Wettercheck</h2>
-          <p>
-            Wir treffen uns entspannt an der Talstation (Kampenwand, Hochfelln oder Hochries). Du brauchst nur feste Schuhe und eine winddichte Jacke – den Rest bringe ich mit.
-          </p>
-        </article>
-
-        <article class="step-card align-right" data-step="1">
-          <div class="step-meta">
-            <span class="step-num">Schritt 02 / 04 · Auffahrt</span>
-            <span class="step-alt">1.050 m · Bergbahn</span>
-          </div>
-          <h2>Gemeinsame Bergfahrt</h2>
-          <p>
-            Während wir mit der Bergbahn nach oben schweben, lernen wir uns in Ruhe kennen, schauen uns die Landewiese von oben an und besprechen deine Wünsche für den Flug.
-          </p>
-        </article>
-
-        <article class="step-card align-left" data-step="2">
-          <div class="step-meta">
-            <span class="step-num">Schritt 03 / 04 · Vorbereitung</span>
-            <span class="step-alt">1.467 m · Startplatz</span>
-          </div>
-          <h2>Briefing &amp; Ausrüstung anlegen</h2>
-          <p>
-            Oben am Startplatz lege ich dir dein komfortables Gurtzeug und den Helm an. Ich erkläre dir die wenigen Handgriffe und wir machen einen kurzen, sicheren Partnercheck.
-          </p>
-        </article>
-
-        <article class="step-card align-right" data-step="3">
-          <div class="step-meta">
-            <span class="step-num">Schritt 04 / 04 · Take-Off</span>
-            <span class="step-alt">1.669 m · Abheben</span>
-          </div>
-          <h2>Wenige Schritte – und wir fliegen</h2>
-          <p>
-            Ein paar lockere Schritte bergab gegen den Wind, der Schirm trägt uns sanft in die Luft. Kein Sprung, kein freier Fall – einfach pures Schweben über dem Chiemgau!
-          </p>
-        </article>
-      </div>
-
-      <!-- HÖHENMESSER HUD -->
-      <div class="altitude-hud" id="altitudeHud">
-        <span class="hud-value" id="hudAltText">615 M</span>
-        <div class="hud-bar">
-          <div class="hud-fill" id="hudFill"></div>
-        </div>
+        </a>
       </div>
     </div>
-  </div>
+  </section>
 
-  <!-- 2. FLUGBERGE & FLÜGE ZUM BUCHEN -->
+  <!-- ========================================================================
+       2. FLUGBERGE & FLUGPAKETE (#fluege)
+       ======================================================================== -->
   <section class="content-section" id="fluege">
-    <div class="section-kicker">Unsere 3 Flugberge im Chiemgau</div>
-    <h2 class="section-title">Kampenwand, Hochfelln &amp; Hochries</h2>
-    <p class="section-lead">
-      Alle drei Chiemgauer Klassiker sind gleichwertig im Programm. Wir wählen immer den Berg, an dem Wind und Thermik am Flugtag die besten Bedingungen bieten.
-    </p>
+    <div class="section-header-row reveal">
+      <div>
+        <div class="section-kicker">Unsere 3 Flugberge im Chiemgau</div>
+        <h2 class="section-title">Kampenwand, Hochfelln <em>&amp; Hochries</em></h2>
+        <p class="section-lead">
+          Alle drei Chiemgauer Klassiker sind gleichwertig im Programm. Wir wählen immer den Berg, an dem Wind und Thermik am Flugtag die besten Bedingungen bieten.
+        </p>
+      </div>
+    </div>
 
     <div class="mountains-grid">
-      <div class="mountain-pill-card">
+      <article class="mountain-pill-card reveal">
         <div class="mountain-pill-top">
           <h3>Kampenwand</h3>
           <span class="mountain-height">1.669 m</span>
         </div>
         <p>Aschau im Chiemgau · Markante Felskante mit weitem Blick über das Priental bis zum Chiemsee.</p>
-      </div>
-      <div class="mountain-pill-card">
+      </article>
+
+      <article class="mountain-pill-card reveal">
         <div class="mountain-pill-top">
           <h3>Hochfelln</h3>
           <span class="mountain-height">1.674 m</span>
         </div>
         <p>Bergen im Chiemgau · Die „Aussichtsterrasse des Chiemgaus“ mit 360°-Alpenpanorama und toller Thermik.</p>
-      </div>
-      <div class="mountain-pill-card">
+      </article>
+
+      <article class="mountain-pill-card reveal">
         <div class="mountain-pill-top">
           <h3>Hochries</h3>
           <span class="mountain-height">1.569 m</span>
         </div>
         <p>Samerberg · Eines der beliebtesten Fluggebiete Oberbayerns mit idealem Startplatz und großer Landewiese.</p>
+      </article>
+    </div>
+
+    <div class="section-header-row reveal" style="margin-bottom: 1.5rem;">
+      <div>
+        <div class="section-kicker">Tandemflüge &amp; Preise</div>
+        <h2 class="section-title">Wähle deinen <em>Flug</em></h2>
       </div>
     </div>
 
-    <div class="section-kicker">Tandemflüge &amp; Preise</div>
-    <h2 class="section-title">Wähle deinen Flug</h2>
-
     <div class="packages-grid">
       <!-- GLEITFLUG -->
-      <div class="package-card">
+      <article class="package-card reveal">
         <div>
+          <span class="package-tag">01 · Klassiker</span>
           <h3>Gleitflug</h3>
           <p class="package-desc">Der entspannte Einstieg: ruhig ins Tal schweben und das Bergpanorama genießen.</p>
           <div class="package-price" id="priceGleit">140 € <span>/ Person</span></div>
@@ -1391,12 +2169,13 @@
           </label>
         </div>
         <button type="button" class="btn-ghost" onclick="openBookingModal('Gleitflug (140 €)', 'addonGleit')">Gleitflug &amp; Termine wählen</button>
-      </div>
+      </article>
 
       <!-- THERMIKFLUG -->
-      <div class="package-card featured">
+      <article class="package-card featured reveal">
         <span class="featured-badge">Beliebteste Wahl</span>
         <div>
+          <span class="package-tag">02 · Mehr Höhe &amp; Zeit</span>
           <h3>Thermikflug</h3>
           <p class="package-desc">Wir nutzen die Aufwinde der Berge für deutlich mehr Flugzeit und Höhe.</p>
           <div class="package-price" id="priceThermik">180 € <span>/ Person</span></div>
@@ -1411,11 +2190,12 @@
           </label>
         </div>
         <button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', 'addonThermik')">Thermikflug &amp; Termine wählen</button>
-      </div>
+      </article>
 
       <!-- COUPLE- & GRUPPENFLÜGE -->
-      <div class="package-card">
+      <article class="package-card reveal">
         <div>
+          <span class="package-tag">03 · Gemeinsam fliegen</span>
           <h3>Couple- &amp; Gruppenflüge</h3>
           <p class="package-desc">Gemeinsam abheben als Paar, mit Freunden oder als Team – wir koordinieren weitere Tandempiloten.</p>
           <div class="package-price">140 € / 180 € <span>/ Person</span></div>
@@ -1427,17 +2207,19 @@
           </ul>
         </div>
         <button type="button" class="btn-ghost" onclick="openBookingModal('Couple- / Gruppenflug (auf Anfrage)', null)">Individuell anfragen</button>
-      </div>
+      </article>
     </div>
   </section>
 
-  <!-- 3. GUTSCHEIN (KOMPLETTER FLUG ODER INDIVIDUELLER BETRAG ALS PDF) -->
+  <!-- ========================================================================
+       3. GUTSCHEIN GENERATOR (SOFORT ALS PDF) (#gutschein)
+       ======================================================================== -->
   <section class="content-section" id="gutschein">
-    <div class="voucher-box">
+    <div class="voucher-box reveal">
       <div>
         <div class="section-kicker">Geschenkgutschein · Sofort als PDF</div>
-        <h2 class="section-title">Freiheit verschenken</h2>
-        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+        <h2 class="section-title">Freiheit <em>verschenken</em></h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.7rem;">
           Verschenke entweder einen kompletten Tandemflug oder einen individuellen Wertgutschein – direkt als druckfertiges PDF zum Herunterladen.
         </p>
 
@@ -1448,7 +2230,7 @@
           </div>
           <h3 id="vPrevTitle">Thermikflug</h3>
           <div class="voucher-recipient">Für: <span id="vPrevName">Lieblingsmensch</span></div>
-          <p id="vPrevMsg" style="font-size: 0.88rem; color: #cbd5e1;">
+          <p id="vPrevMsg" class="voucher-msg-preview">
             Ein unvergesslicher Tandemflug über den Chiemgauer Alpen!
           </p>
           <div class="voucher-meta">
@@ -1467,7 +2249,7 @@
         </div>
 
         <div id="voucherFlightFields" style="display: grid; gap: 0.9rem;">
-          <select id="vType" onchange="updateVoucherPreview()">
+          <select id="vType" onchange="updateVoucherPreview()" aria-label="Flugpaket wählen">
             <option value="Gleitflug|140">Gleitflug (ca. 10–15 Min.) – 140 €</option>
             <option value="Thermikflug|180" selected>Thermikflug (ca. 20–30 Min.) – 180 €</option>
           </select>
@@ -1477,14 +2259,14 @@
           </label>
         </div>
 
-        <div id="voucherAmountFields" style="display: none; gap: 0.8rem;">
+        <div id="voucherAmountFields" style="display: none; gap: 0.85rem;">
           <div class="quick-amounts">
             <button type="button" class="quick-amt-btn" onclick="setCustomAmount(50)">50 €</button>
             <button type="button" class="quick-amt-btn" onclick="setCustomAmount(100)">100 €</button>
             <button type="button" class="quick-amt-btn" onclick="setCustomAmount(150)">150 €</button>
             <button type="button" class="quick-amt-btn" onclick="setCustomAmount(200)">200 €</button>
           </div>
-          <input type="number" id="vCustomAmount" min="25" max="1000" step="5" value="100" placeholder="Wunschbetrag in €" oninput="updateVoucherPreview()" />
+          <input type="number" id="vCustomAmount" min="25" max="1000" step="5" value="100" placeholder="Wunschbetrag in €" oninput="updateVoucherPreview()" aria-label="Wunschbetrag in Euro" />
         </div>
 
         <input type="text" id="vRecipient" placeholder="Name des Beschenkten" oninput="updateVoucherPreview()" required />
@@ -1497,14 +2279,16 @@
     </div>
   </section>
 
-  <!-- 4. ÜBER MICH ALS PILOT -->
+  <!-- ========================================================================
+       4. ÜBER MICH ALS PILOT (#pilot) — VOR DEM ABLAUF!
+       ======================================================================== -->
   <section class="content-section" id="pilot">
     <div class="experience-grid">
-      <div class="photo-showcase">
+      <div class="photo-showcase reveal">
         <img
-          src="tandemflug.jpg"
-          onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1503220317375-aaad61436b1b?auto=format&fit=crop&w=1200&q=80';"
-          alt="Tandemflug mit New Horizon Paragliding über dem Chiemgau"
+          src="tandemflug.JPG"
+          onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='tandemflug.jpg';}else{this.onerror=null;this.src='kampenwand-sundowner.jpg';}"
+          alt="Tandemflug mit New Horizon Paragliding unter dem blauen Gleitschirm über dem Chiemgau"
         />
         <div class="photo-caption-bar">
           <div class="photo-tag">
@@ -1515,9 +2299,9 @@
         </div>
       </div>
 
-      <div class="experience-copy">
+      <div class="experience-copy reveal">
         <div class="section-kicker">Über mich als Pilot</div>
-        <h2 class="section-title">Persönlich, sicher &amp; mit Leidenschaft in der Luft.</h2>
+        <h2 class="section-title">Persönlich, sicher <em>&amp; mit Leidenschaft</em> in der Luft.</h2>
         <p>
           Bei <strong>New Horizon Paragliding</strong> bist du keine Nummer in der Massenabfertigung. Ich nehme mir für jeden Flug die Zeit, die du brauchst – vom entspannten Kennenlernen im Tal bis zum Grinsen nach der Landung.
         </p>
@@ -1540,25 +2324,149 @@
           </div>
         </div>
 
-        <button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Jetzt Wunschtermine auswählen</button>
+        <div class="pilot-actions">
+          <button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Jetzt Wunschtermine auswählen</button>
+          <a href="#ablauf" class="btn-ghost">Ablauf ansehen ↓</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 5. FAQs -->
+  <!-- ========================================================================
+       5. ABLAUF EINES TANDEMFLUGS (#ablauf) — DIREKT HINTER „ÜBER MICH“
+       STÜCKWEISE ZOOM-IN ANIMATION NÄHER AN DEN GLEITSCHIRMFLIEGER IN DER FERNE
+       ======================================================================== -->
+  <div id="ablauf" style="scroll-margin-top: 72px;">
+    <div class="ablauf-intro-band reveal">
+      <div>
+        <div class="section-kicker">Ablauf eines Tandemflugs</div>
+        <h2 class="section-title">Stück für Stück <em>näher in die Luft</em></h2>
+        <p class="section-lead">
+          Scrolle weiter nach unten und nähere dich Etappe für Etappe dem Gleitschirm über der Kampenwand – vom ersten Treffpunkt im Tal bis zum sanften Abheben.
+        </p>
+      </div>
+      <div class="ablauf-intro-note">
+        <span>Scrollen oder Etappe wählen</span>
+      </div>
+    </div>
+
+    <div class="ablauf-track" id="ablaufTrack">
+      <div class="ablauf-sticky">
+        <!-- 5-stufige hochauflösende QHD Tele-Zoom-Bühne (2560x1440 pro Brennweiten-Stufe) -->
+        <div class="zoom-photo-stage" id="zoomStage">
+          <div class="zoom-layer" id="zoomLayer0" style="opacity: 1;">
+            <img
+              src="kampenwand-stage1-wide.jpg"
+              alt="Blick vom Haindorfer Berg zur Kampenwand mit kleinem Gleitschirm-Punkt am Abendhimmel"
+            />
+          </div>
+          <div class="zoom-layer" id="zoomLayer1" style="opacity: 0; visibility: hidden;">
+            <img
+              src="kampenwand-stage1b-approach.jpg"
+              alt="Annäherung über das Priental in Richtung Kampenwand und Steinlingalm"
+            />
+          </div>
+          <div class="zoom-layer" id="zoomLayer2" style="opacity: 0; visibility: hidden;">
+            <img
+              src="kampenwand-stage2-mid.jpg"
+              alt="Kampenwand-Massiv und Steinlingalm mit erkennbarem blauem Tandemschirm"
+            />
+          </div>
+          <div class="zoom-layer" id="zoomLayer3" style="opacity: 0; visibility: hidden;">
+            <img
+              src="kampenwand-stage3-close.jpg"
+              alt="Kampenwand-Gipfelkreuz und Felsgrat mit dem blauen Phi-Tandem-Gleitschirm"
+            />
+          </div>
+          <div class="zoom-layer" id="zoomLayer4" style="opacity: 0; visibility: hidden;">
+            <img
+              src="kampenwand-stage4-glider.jpg"
+              alt="Nahaufnahme des blauen Phi-Tandem-Gleitschirms im Sundowner-Licht über dem Kampenwand-Gipfelkreuz"
+            />
+          </div>
+        </div>
+
+        <!-- Synchronisierte Wolken & Sundowner-Lichtstrahlen während des Zooms -->
+        <canvas class="atmosphere-canvas" id="ablaufAtmosphere" aria-hidden="true"></canvas>
+        <div class="ablauf-scrim" aria-hidden="true"></div>
+
+        <!-- 4 Schritte (ohne Höhenleiste rechts und ohne Zoom-/Distanz-/Höhenangaben) -->
+        <div class="steps-stage">
+          <article class="step-card is-active" data-step="0">
+            <div class="step-meta">
+              <span class="step-num">Schritt 01 / 04 · Im Tal</span>
+              <span class="step-alt">Talstation</span>
+            </div>
+            <h3>Treffpunkt &amp; Wettercheck</h3>
+            <p>
+              Wir treffen uns entspannt an der Talstation (Kampenwand, Hochfelln oder Hochries). Du brauchst nur feste Schuhe und eine winddichte Jacke – den Rest bringe ich mit.
+            </p>
+          </article>
+
+          <article class="step-card" data-step="1">
+            <div class="step-meta">
+              <span class="step-num">Schritt 02 / 04 · Auffahrt</span>
+              <span class="step-alt">Bergbahn</span>
+            </div>
+            <h3>Gemeinsame Bergfahrt</h3>
+            <p>
+              Während wir mit der Bergbahn nach oben schweben, lernen wir uns in Ruhe kennen, schauen uns die Landewiese von oben an und besprechen deine Wünsche für den Flug.
+            </p>
+          </article>
+
+          <article class="step-card" data-step="2">
+            <div class="step-meta">
+              <span class="step-num">Schritt 03 / 04 · Vorbereitung</span>
+              <span class="step-alt">Startplatz</span>
+            </div>
+            <h3>Briefing &amp; Ausrüstung anlegen</h3>
+            <p>
+              Oben am Startplatz lege ich dir dein komfortables Gurtzeug und den Helm an. Ich erkläre dir die wenigen Handgriffe und wir machen einen kurzen, sicheren Partnercheck.
+            </p>
+          </article>
+
+          <article class="step-card" data-step="3">
+            <div class="step-meta">
+              <span class="step-num">Schritt 04 / 04 · Take-Off</span>
+              <span class="step-alt">Abheben</span>
+            </div>
+            <h3>Wenige Schritte – und wir fliegen</h3>
+            <p>
+              Ein paar lockere Schritte bergab gegen den Wind, der blaue Tandemschirm trägt uns sanft in die Luft. Kein Sprung, kein freier Fall – einfach pures Schweben über dem Chiemgau!
+            </p>
+            <div class="step-cta-wrap">
+              <button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Deinen Flug anfragen</button>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interaktive 4-Etappen-Navigation unten -->
+        <div class="ablauf-step-nav" role="tablist" aria-label="Flugablauf-Etappen">
+          <button type="button" class="ablauf-nav-btn is-active" data-jump="0" onclick="jumpToAblaufStep(0)">01 · Tal</button>
+          <button type="button" class="ablauf-nav-btn" data-jump="1" onclick="jumpToAblaufStep(1)">02 · Auffahrt</button>
+          <button type="button" class="ablauf-nav-btn" data-jump="2" onclick="jumpToAblaufStep(2)">03 · Briefing</button>
+          <button type="button" class="ablauf-nav-btn" data-jump="3" onclick="jumpToAblaufStep(3)">04 · Abheben</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       6. FAQs (#faq)
+       ======================================================================== -->
   <section class="content-section" id="faq">
     <div class="faq-layout">
-      <div class="faq-intro">
+      <div class="faq-intro reveal">
         <div class="section-kicker">Häufige Fragen</div>
-        <h2 class="section-title">Gut zu wissen vor dem Start</h2>
-        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+        <h2 class="section-title">Gut zu wissen <em>vor dem Start</em></h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.7rem;">
           Hier findest du die Antworten auf die wichtigsten Fragen rund um deinen Tandemflug an Kampenwand, Hochfelln und Hochries.
         </p>
         <button type="button" class="btn-ghost" onclick="openBookingModal('Thermikflug (180 €)', null)">Direkt anfragen</button>
       </div>
 
       <div class="faq-list" id="faqList">
-        <div class="faq-item open">
+        <div class="faq-item open reveal">
           <button type="button" class="faq-trigger" aria-expanded="true">
             <span>An welchem Berg fliegen wir genau?</span>
             <span class="faq-icon" aria-hidden="true"></span>
@@ -1572,7 +2480,7 @@
           </div>
         </div>
 
-        <div class="faq-item">
+        <div class="faq-item reveal">
           <button type="button" class="faq-trigger" aria-expanded="false">
             <span>Brauche ich Vorkenntnisse oder besondere Fitness?</span>
             <span class="faq-icon" aria-hidden="true"></span>
@@ -1586,7 +2494,7 @@
           </div>
         </div>
 
-        <div class="faq-item">
+        <div class="faq-item reveal">
           <button type="button" class="faq-trigger" aria-expanded="false">
             <span>Was ist, wenn ich Höhenangst habe?</span>
             <span class="faq-icon" aria-hidden="true"></span>
@@ -1600,7 +2508,7 @@
           </div>
         </div>
 
-        <div class="faq-item">
+        <div class="faq-item reveal">
           <button type="button" class="faq-trigger" aria-expanded="false">
             <span>Wie funktioniert das Foto- und Videopaket (+40 €)?</span>
             <span class="faq-icon" aria-hidden="true"></span>
@@ -1614,7 +2522,7 @@
           </div>
         </div>
 
-        <div class="faq-item">
+        <div class="faq-item reveal">
           <button type="button" class="faq-trigger" aria-expanded="false">
             <span>Können wir zu zweit oder als Gruppe gleichzeitig fliegen?</span>
             <span class="faq-icon" aria-hidden="true"></span>
@@ -1628,7 +2536,7 @@
           </div>
         </div>
 
-        <div class="faq-item">
+        <div class="faq-item reveal">
           <button type="button" class="faq-trigger" aria-expanded="false">
             <span>Was muss ich mitbringen und was passiert bei schlechtem Wetter?</span>
             <span class="faq-icon" aria-hidden="true"></span>
@@ -1645,17 +2553,22 @@
     </div>
   </section>
 
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
   <footer>
-    <span>© 2026 New Horizon Paragliding · Kampenwand · Hochfelln · Hochries</span>
+    <span class="footer-brand">© 2026 New Horizon Paragliding · Kampenwand · Hochfelln · Hochries</span>
     <span>Impressum · Datenschutz · Flugbedingungen</span>
   </footer>
 
-  <!-- INTERAKTIVES BUCHUNGS-MODAL MIT KALENDER (3 WUNSCHTERMINE) -->
+  <!-- ========================================================================
+       INTERAKTIVES BUCHUNGS-MODAL MIT KALENDER (3 WUNSCHTERMINE)
+       ======================================================================== -->
   <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
-    <div class="modal-dialog" role="dialog" aria-labelledby="modalTitle">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button type="button" class="modal-close" onclick="closeBookingModal()" aria-label="Schließen">×</button>
       <div class="section-kicker">Terminwunsch · Bis zu 3 Termine wählbar</div>
-      <h2 class="section-title" id="modalTitle" style="font-size: 2.3rem; margin-bottom: 0.3rem;">Wähle deine 3 Wunschtermine</h2>
+      <h2 class="section-title" id="modalTitle" style="font-size: clamp(1.8rem, 3vw, 2.35rem); margin-bottom: 0.35rem;">Wähle deine <em>3 Wunschtermine</em></h2>
       <p style="color: var(--text-muted); font-size: 0.92rem;">
         Klicke im Kalender bis zu <strong>3 passende Tage</strong> an – so finden wir wetter- und zeitabhängig garantiert den perfekten Flugtermin.
       </p>
@@ -1664,9 +2577,9 @@
         <div>
           <div class="calendar-widget">
             <div class="cal-header">
-              <button type="button" class="cal-nav-btn" onclick="changeMonth(-1)">‹</button>
+              <button type="button" class="cal-nav-btn" onclick="changeMonth(-1)" aria-label="Vorheriger Monat">‹</button>
               <strong id="calMonthLabel">Monat Jahr</strong>
-              <button type="button" class="cal-nav-btn" onclick="changeMonth(1)">›</button>
+              <button type="button" class="cal-nav-btn" onclick="changeMonth(1)" aria-label="Nächster Monat">›</button>
             </div>
             <div class="cal-weekdays">
               <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
@@ -1680,7 +2593,7 @@
         </div>
 
         <form class="modal-form" id="modalBookingForm">
-          <select id="modalPackage" required>
+          <select id="modalPackage" required aria-label="Flugpaket">
             <option value="Gleitflug (140 €)">Gleitflug (140 €)</option>
             <option value="Gleitflug + Foto/Video (180 €)">Gleitflug + Foto-/Videopaket (180 €)</option>
             <option value="Thermikflug (180 €)">Thermikflug (180 €)</option>
@@ -1688,7 +2601,7 @@
             <option value="Couple- / Gruppenflug (auf Anfrage)">Couple- / Gruppenflug (auf Anfrage)</option>
           </select>
 
-          <select id="modalMountain">
+          <select id="modalMountain" aria-label="Wunschberg">
             <option value="Flexibel (bester Wind)">Wunschberg: Flexibel (bester Wind)</option>
             <option value="Kampenwand">Kampenwand (Aschau)</option>
             <option value="Hochfelln">Hochfelln (Bergen)</option>
@@ -1708,7 +2621,9 @@
   </div>
 
   <script>
-    /* ================= 1. UHRZEITGESTEUERTER TAG-/NACHTMODUS ================= */
+    /* ========================================================================
+       1. UHRZEITGESTEUERTER TAG-/NACHTMODUS (CHIEMGAU SONNENZEITEN)
+       ======================================================================== */
     const sunTimesChiemgau = [
       [8.0, 16.8], [7.3, 17.5], [6.4, 18.3], [6.4, 20.1],
       [5.5, 20.8], [5.2, 21.3], [5.5, 21.1], [6.2, 20.3],
@@ -1732,13 +2647,17 @@
       setTheme(isDaytime ? 'light' : 'dark', true);
     }
 
-    /* ================= 2. MOBILES MENÜ ================= */
+    /* ========================================================================
+       2. MOBILES MENÜ
+       ======================================================================== */
     window.closeMobileMenu = function () {
       const drawer = document.getElementById('mobileDrawer');
       if (drawer) drawer.classList.remove('open');
     };
 
-    /* ================= 3. FLUGPREISE (+40 € FOTO/VIDEO) ================= */
+    /* ========================================================================
+       3. FLUGPREISE (+40 € FOTO-/VIDEOPAKET)
+       ======================================================================== */
     window.updateFlightPrices = function () {
       const gleitEl = document.getElementById('addonGleit');
       const thermikEl = document.getElementById('addonThermik');
@@ -1748,7 +2667,9 @@
       document.getElementById('priceThermik').innerHTML = `${thermik} € <span>/ Person</span>`;
     };
 
-    /* ================= 4. BUCHUNGS-KALENDER (3 WUNSCHTERMINE) ================= */
+    /* ========================================================================
+       4. BUCHUNGS-KALENDER (BIS ZU 3 WUNSCHTERMINE)
+       ======================================================================== */
     const monthNames = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
     let calDate = new Date();
     calDate.setDate(1);
@@ -1767,7 +2688,7 @@
         return;
       }
       box.innerHTML = selectedDates.map((iso, i) =>
-        `<span class="date-chip">Wunsch ${i + 1}: ${formatGermanDate(iso)} <button type="button" onclick="toggleDate('${iso}')">×</button></span>`
+        `<span class="date-chip">Wunsch ${i + 1}: ${formatGermanDate(iso)} <button type="button" onclick="toggleDate('${iso}')" aria-label="Datum entfernen">×</button></span>`
       ).join('');
     }
 
@@ -1858,7 +2779,9 @@
       }
     };
 
-    /* ================= 5. GUTSCHEIN (FLUG ODER INDIVIDUELLER BETRAG) ================= */
+    /* ========================================================================
+       5. GUTSCHEIN GENERATOR (FLUG ODER WERTGUTSCHEIN ALS PDF)
+       ======================================================================== */
     let voucherMode = 'flight';
 
     window.setVoucherMode = function (mode) {
@@ -1900,9 +2823,307 @@
       document.getElementById('vPrevPrice').textContent = `${data.total} €`;
     };
 
-    /* ================= 6. INITIALISIERUNG NACH DEM LADEN ================= */
-    document.addEventListener('DOMContentLoaded', () => {
-      // Tag-/Nachtmodus nach Uhrzeit aktivieren
+    /* ========================================================================
+       6. SANFT BEWEGTE WOLKEN & HARMONISCHE SUNDOWNER-LICHTEFFEKTE (CANVAS)
+       ======================================================================== */
+    function createCloudSprite(seed, variant) {
+      const w = 680;
+      const h = 290;
+      const off = document.createElement('canvas');
+      off.width = w;
+      off.height = h;
+      const c = off.getContext('2d');
+
+      // Deterministischer Pseudo-Zufall für plastische, abendlich beleuchtete Alpenwolken
+      let s = seed * 9301 + 49297;
+      const rand = () => {
+        s = (s * 9301 + 49297) % 233280;
+        return s / 233280;
+      };
+
+      const puffs = variant === 'cirrus' ? 16 : 22;
+      const centers = [];
+      for (let i = 0; i < puffs; i++) {
+        const t = i / (puffs - 1);
+        const arch = Math.sin(t * Math.PI);
+        centers.push({
+          cx: w * (0.21 + t * 0.58 + (rand() - 0.5) * 0.08),
+          cy: h * (0.54 - arch * (variant === 'cirrus' ? 0.08 : 0.15) + (rand() - 0.5) * 0.09),
+          rx: (variant === 'cirrus' ? 60 : 54) + rand() * (variant === 'cirrus' ? 72 : 58) * (0.55 + arch * 0.6)
+        });
+      }
+
+      // 1. Sanfter Dämmerungs-Wolkenbauch für plastische Tiefe vor dem gesamten Abendhimmel
+      centers.forEach((p) => {
+        const ry = p.rx * (variant === 'cirrus' ? 0.26 : 0.42);
+        c.save();
+        c.translate(p.cx - p.rx * 0.06, p.cy + ry * 0.12);
+        c.scale(1, ry / p.rx);
+        const belly = c.createRadialGradient(0, 0, p.rx * 0.06, 0, 0, p.rx);
+        belly.addColorStop(0, variant === 'cirrus' ? 'rgba(176, 152, 178, 0.13)' : 'rgba(162, 136, 168, 0.2)');
+        belly.addColorStop(0.55, 'rgba(184, 152, 172, 0.08)');
+        belly.addColorStop(1, 'rgba(184, 152, 172, 0)');
+        c.fillStyle = belly;
+        c.beginPath();
+        c.arc(0, 0, p.rx, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      });
+
+      // 2. Golden-aprikotfarbener Sundowner-Lichtsaum (von rechts/Westen angestrahlt)
+      centers.forEach((p) => {
+        const ry = p.rx * (variant === 'cirrus' ? 0.27 : 0.42);
+        c.save();
+        c.translate(p.cx + p.rx * 0.07, p.cy - ry * 0.08);
+        c.scale(1, ry / p.rx);
+        const grad = c.createRadialGradient(p.rx * 0.14, -p.rx * 0.1, p.rx * 0.03, 0, 0, p.rx);
+        if (variant === 'gold') {
+          grad.addColorStop(0, 'rgba(255, 232, 192, 0.36)');
+          grad.addColorStop(0.45, 'rgba(250, 182, 126, 0.2)');
+          grad.addColorStop(0.78, 'rgba(224, 162, 168, 0.06)');
+          grad.addColorStop(1, 'rgba(208, 152, 168, 0)');
+        } else if (variant === 'cirrus') {
+          grad.addColorStop(0, 'rgba(255, 240, 218, 0.28)');
+          grad.addColorStop(0.52, 'rgba(244, 198, 176, 0.13)');
+          grad.addColorStop(1, 'rgba(196, 176, 208, 0)');
+        } else {
+          grad.addColorStop(0, 'rgba(255, 226, 186, 0.32)');
+          grad.addColorStop(0.5, 'rgba(244, 174, 138, 0.16)');
+          grad.addColorStop(1, 'rgba(186, 158, 198, 0)');
+        }
+        c.fillStyle = grad;
+        c.beginPath();
+        c.arc(0, 0, p.rx, 0, Math.PI * 2);
+        c.fill();
+        c.restore();
+      });
+
+      // Weiche elliptische Rand-Maske garantiert 100% nahtlose Wolken ohne jede Kante
+      c.save();
+      c.globalCompositeOperation = 'destination-in';
+      c.translate(w * 0.5, h * 0.5);
+      c.scale(1, h / w);
+      const feather = c.createRadialGradient(0, 0, w * 0.16, 0, 0, w * 0.47);
+      feather.addColorStop(0, 'rgba(255,255,255,1)');
+      feather.addColorStop(0.68, 'rgba(255,255,255,0.86)');
+      feather.addColorStop(1, 'rgba(255,255,255,0)');
+      c.fillStyle = feather;
+      c.beginPath();
+      c.arc(0, 0, w * 0.5, 0, Math.PI * 2);
+      c.fill();
+      c.restore();
+
+      return off;
+    }
+
+    class SundownerAtmosphere {
+      constructor(canvas, options = {}) {
+        this.canvas = canvas;
+        this.ctx = canvas.getContext('2d');
+        this.active = true;
+        this.zoomFactor = 1;
+        this.intensity = options.intensity || 1;
+        this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        this.sprites = [
+          createCloudSprite(11, 'gold'),
+          createCloudSprite(27, 'cirrus'),
+          createCloudSprite(43, 'soft'),
+          createCloudSprite(71, 'gold'),
+          createCloudSprite(89, 'cirrus')
+        ];
+
+        // Geschichtete Wolkenbänder im Abendhimmel über dem Kampenwand-Grat (Y = 0.07 .. 0.28, frei über dem Wald)
+        this.clouds = [
+          { x: 0.08, y: 0.09, scale: 1.08, speed: 0.013, alpha: 0.78, sprite: 1, driftAmp: 5, phase: 0.2 },
+          { x: 0.38, y: 0.07, scale: 1.26, speed: 0.010, alpha: 0.72, sprite: 4, driftAmp: 4, phase: 1.6 },
+          { x: 0.72, y: 0.11, scale: 1.18, speed: 0.015, alpha: 0.85, sprite: 0, driftAmp: 6, phase: 2.9 },
+          { x: 0.18, y: 0.17, scale: 0.96, speed: 0.018, alpha: 0.74, sprite: 2, driftAmp: 6, phase: 0.9 },
+          { x: 0.52, y: 0.15, scale: 1.12, speed: 0.014, alpha: 0.76, sprite: 3, driftAmp: 5, phase: 3.4 },
+          { x: 0.88, y: 0.19, scale: 1.30, speed: 0.019, alpha: 0.88, sprite: 0, driftAmp: 5, phase: 4.5 },
+          { x: 0.31, y: 0.24, scale: 1.04, speed: 0.021, alpha: 0.70, sprite: 2, driftAmp: 4, phase: 2.1 },
+          { x: 0.67, y: 0.26, scale: 1.20, speed: 0.017, alpha: 0.82, sprite: 3, driftAmp: 4, phase: 5.2 },
+          { x: 0.96, y: 0.28, scale: 0.98, speed: 0.015, alpha: 0.66, sprite: 1, driftAmp: 3, phase: 3.9 },
+          { x: -0.14, y: 0.22, scale: 1.14, speed: 0.016, alpha: 0.74, sprite: 4, driftAmp: 5, phase: 1.1 }
+        ];
+
+        // Feine goldene Abendlicht-Partikel (sanfte Thermik)
+        this.motes = Array.from({ length: 20 }, (_, i) => ({
+          x: ((i * 73) % 100) / 100,
+          y: 0.14 + ((i * 37) % 58) / 100,
+          r: 1.0 + (i % 3) * 0.75,
+          vx: 0.004 + (i % 4) * 0.0022,
+          vy: -0.0018 - (i % 3) * 0.001,
+          phase: i * 0.95
+        }));
+
+        this.lastTime = performance.now();
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+
+        if ('IntersectionObserver' in window) {
+          const io = new IntersectionObserver((entries) => {
+            this.active = entries[0].isIntersecting;
+          }, { threshold: 0.01 });
+          io.observe(this.canvas);
+        }
+
+        if (!this.reducedMotion) {
+          this.loop = this.loop.bind(this);
+          requestAnimationFrame(this.loop);
+        } else {
+          this.render(0, 0);
+        }
+      }
+
+      resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+        const rect = this.canvas.getBoundingClientRect();
+        this.w = Math.max(rect.width, 320);
+        this.h = Math.max(rect.height, 320);
+        this.canvas.width = Math.round(this.w * dpr);
+        this.canvas.height = Math.round(this.h * dpr);
+        this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      setZoomFactor(z) {
+        this.zoomFactor = z;
+      }
+
+      loop(now) {
+        const dt = Math.min((now - this.lastTime) / 1000, 0.05);
+        this.lastTime = now;
+        if (this.active) {
+          this.render(now / 1000, dt);
+        }
+        requestAnimationFrame(this.loop);
+      }
+
+      render(t, dt) {
+        const ctx = this.ctx;
+        const w = this.w;
+        const h = this.h;
+        ctx.clearRect(0, 0, w, h);
+
+        // 1. Harmonische Sundowner-Lichtstrahlen vom rechten Abendhorizont
+        const sunX = w * 0.92;
+        const sunY = h * 0.46;
+        const rayPulse = 0.86 + 0.14 * Math.sin(t * 0.42);
+        const zoomBoost = 1 + (this.zoomFactor - 1) * 0.16;
+
+        ctx.save();
+        const rays = [
+          { angle: -2.62, spread: 0.16, len: 1.15, a: 0.09 },
+          { angle: -2.84, spread: 0.12, len: 1.05, a: 0.11 },
+          { angle: -3.02, spread: 0.18, len: 1.2,  a: 0.085 },
+          { angle: -2.42, spread: 0.14, len: 0.92, a: 0.07 }
+        ];
+
+        rays.forEach((ray, idx) => {
+          const sway = Math.sin(t * (0.24 + idx * 0.05) + idx * 1.4) * 0.032;
+          const ang = ray.angle + sway;
+          const length = Math.max(w, h) * ray.len;
+          const x1 = sunX + Math.cos(ang - ray.spread) * length;
+          const y1 = sunY + Math.sin(ang - ray.spread) * length;
+          const x2 = sunX + Math.cos(ang + ray.spread) * length;
+          const y2 = sunY + Math.sin(ang + ray.spread) * length;
+
+          const grad = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, length * 0.85);
+          const alpha = ray.a * rayPulse * this.intensity * zoomBoost;
+          grad.addColorStop(0, `rgba(255, 202, 134, ${alpha.toFixed(3)})`);
+          grad.addColorStop(0.42, `rgba(246, 158, 104, ${(alpha * 0.5).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(246, 158, 104, 0)');
+
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(sunX, sunY);
+          ctx.lineTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.closePath();
+          ctx.fill();
+        });
+        ctx.restore();
+
+        // 2. Sanft ziehende, plastische Sundowner-Abendwolken im Himmel über der Kampenwand
+        const cloudZoomScale = 1 + Math.min(this.zoomFactor - 1, 2.5) * 0.18;
+        this.clouds.forEach((cl) => {
+          cl.x += cl.speed * dt;
+          if (cl.x > 1.34) cl.x = -0.34;
+
+          const sprite = this.sprites[cl.sprite];
+          const cw = Math.max(w * 0.34, 280) * cl.scale * cloudZoomScale;
+          const ch = cw * (sprite.height / sprite.width);
+          const px = cl.x * w - cw * 0.5;
+          const py = cl.y * h + Math.sin(t * 0.35 + cl.phase) * cl.driftAmp - ch * 0.5;
+
+          const sunProximity = 0.82 + 0.28 * Math.max(0, 1 - Math.abs(cl.x - 0.78));
+          ctx.save();
+          ctx.globalAlpha = Math.min(0.92, cl.alpha * sunProximity * this.intensity);
+          ctx.drawImage(sprite, px, py, cw, ch);
+          ctx.restore();
+        });
+
+        // 3. Harmonischer Sundowner-Lichtschimmer (additiv weich über Wolken & Grat gelegt)
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        const glowRadius = Math.max(w, h) * 0.44;
+        const horizonGlow = ctx.createRadialGradient(w * 0.88, h * 0.36, 0, w * 0.88, h * 0.36, glowRadius);
+        const hAlpha = (0.11 + 0.04 * Math.sin(t * 0.55)) * this.intensity;
+        horizonGlow.addColorStop(0, `rgba(255, 204, 142, ${hAlpha.toFixed(3)})`);
+        horizonGlow.addColorStop(0.5, `rgba(240, 148, 96, ${(hAlpha * 0.34).toFixed(3)})`);
+        horizonGlow.addColorStop(1, 'rgba(240, 148, 96, 0)');
+        ctx.fillStyle = horizonGlow;
+        ctx.fillRect(0, 0, w, h);
+        ctx.restore();
+
+        // 4. Feine goldene Lichtpartikel in der Abendthermik
+        this.motes.forEach((m) => {
+          m.x += m.vx * dt;
+          m.y += m.vy * dt;
+          if (m.x > 1.05) m.x = -0.05;
+          if (m.y < 0.05) m.y = 0.72;
+
+          const twinkle = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 1.15 + m.phase));
+          const mx = m.x * w;
+          const my = m.y * h;
+          const rad = m.r * (1.8 + 0.6 * twinkle);
+          const mg = ctx.createRadialGradient(mx, my, 0, mx, my, rad * 3);
+          mg.addColorStop(0, `rgba(255, 224, 174, ${(0.42 * twinkle * this.intensity).toFixed(3)})`);
+          mg.addColorStop(1, 'rgba(255, 200, 132, 0)');
+          ctx.fillStyle = mg;
+          ctx.beginPath();
+          ctx.arc(mx, my, rad * 3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+    }
+
+    /* ========================================================================
+       7. HOCHAUFLÖSENDE 5-STUFIGE ZOOM-IN ANIMATION IM ABLAUF (#ablauf)
+       ======================================================================== */
+    function smoothstep(edge0, edge1, x) {
+      const t = Math.min(Math.max((x - edge0) / (edge1 - edge0), 0), 1);
+      return t * t * (3 - 2 * t);
+    }
+
+    window.jumpToAblaufStep = function (stepIndex) {
+      const track = document.getElementById('ablaufTrack');
+      if (!track) return;
+      const targets = [0.02, 0.38, 0.67, 0.96];
+      const scrollable = Math.max(track.offsetHeight - window.innerHeight, 1);
+      const trackTop = track.getBoundingClientRect().top + window.scrollY;
+      const targetY = trackTop + scrollable * targets[stepIndex];
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+    };
+
+    /* ========================================================================
+       8. INITIALISIERUNG (SOFORT + OHNE BLOCKIERUNG DURCH EXTERNE SKRIPTE)
+       ======================================================================== */
+    document.documentElement.classList.add('js-ready');
+
+    function initNewHorizonApp() {
+      if (window.__nhInitialized) return;
+      window.__nhInitialized = true;
+      // Tag-/Nachtmodus nach Chiemgau-Sonnenzeiten
       applyAutoSolarTheme();
 
       const themeToggle = document.getElementById('themeToggle');
@@ -1920,13 +3141,16 @@
         menuBtn.addEventListener('click', () => mobileDrawer.classList.toggle('open'));
       }
 
-      // Modal schließen bei Klick auf Hintergrund
+      // Modal schließen bei Klick auf Hintergrund oder ESC
       const bookingModal = document.getElementById('bookingModal');
       if (bookingModal) {
         bookingModal.addEventListener('click', (e) => {
           if (e.target === bookingModal) window.closeBookingModal();
         });
       }
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') window.closeBookingModal();
+      });
 
       // Buchungsformular absenden
       const modalForm = document.getElementById('modalBookingForm');
@@ -1944,7 +3168,7 @@
         });
       }
 
-      // PDF-Gutschein erzeugen
+      // PDF-Gutschein erzeugen (im neuen Sundowner- & Kobaltblau-Design)
       const voucherForm = document.getElementById('voucherForm');
       if (voucherForm) {
         voucherForm.addEventListener('submit', (e) => {
@@ -1958,25 +3182,29 @@
           const data = getVoucherData();
           const code = 'NH-' + Math.floor(100000 + Math.random() * 900000);
 
-          doc.setFillColor(11, 22, 34);
+          doc.setFillColor(13, 22, 38);
           doc.rect(0, 0, 210, 148, 'F');
-          doc.setDrawColor(29, 99, 237);
-          doc.setLineWidth(1.2);
+          doc.setDrawColor(232, 150, 84);
+          doc.setLineWidth(1.1);
           doc.rect(10, 10, 190, 128);
 
-          doc.setTextColor(147, 197, 253);
-          doc.setFontSize(11);
-          doc.text('NEW HORIZON PARAGLIDING  |  CHIEMGAU', 20, 25);
+          doc.setDrawColor(59, 130, 246);
+          doc.setLineWidth(0.35);
+          doc.rect(13, 13, 184, 122);
 
-          doc.setTextColor(255, 255, 255);
+          doc.setTextColor(245, 186, 125);
+          doc.setFontSize(10.5);
+          doc.text('NEW HORIZON PARAGLIDING  |  CHIEMGAUER ALPEN', 20, 26);
+
+          doc.setTextColor(250, 246, 240);
           doc.setFontSize(28);
           doc.text('FLUGGUTSCHEIN', 20, 44);
 
-          doc.setTextColor(255, 90, 31);
+          doc.setTextColor(232, 150, 84);
           doc.setFontSize(18);
           doc.text(data.title, 20, 56);
 
-          doc.setTextColor(243, 247, 250);
+          doc.setTextColor(245, 240, 232);
           doc.setFontSize(14);
           doc.text(`Für: ${data.recipient}`, 20, 74);
 
@@ -1984,11 +3212,12 @@
           doc.setFontSize(11);
           doc.text(doc.splitTextToSize(data.message, 170), 20, 86);
 
-          doc.setDrawColor(255, 255, 255);
-          doc.setLineWidth(0.2);
+          doc.setDrawColor(245, 186, 125);
+          doc.setLineWidth(0.25);
           doc.line(20, 110, 190, 110);
 
           doc.setFontSize(10);
+          doc.setTextColor(220, 228, 238);
           doc.text('Fluggebiete: Kampenwand · Hochfelln · Hochries', 20, 120);
           doc.text(`Gutschein-Code: ${code}  |  Wert: ${data.total} EUR  |  3 Jahre gültig`, 20, 128);
 
@@ -2016,66 +3245,235 @@
         });
       });
 
-      // Scroll-Zoom-Animation (fotorealistisch vom Tal zum Gipfel)
-      const navbar = document.getElementById('navbar');
-      const track = document.getElementById('ablauf');
-      const mountainStage = document.getElementById('mountainStage');
-      const heroIntro = document.getElementById('heroIntro');
-      const stepCards = document.querySelectorAll('.step-card');
-      const altitudeHud = document.getElementById('altitudeHud');
-      const hudFill = document.getElementById('hudFill');
-      const hudAltText = document.getElementById('hudAltText');
-      const altitudes = ['615 M', '1.050 M', '1.467 M', '1.669 M'];
+      // Sanfte Scroll-Reveals für Sektionen (progressiv aktiviert, damit ohne JS nie ein schwarzer Bildschirm entsteht)
+      const reveals = document.querySelectorAll('.reveal');
+      function revealVisibleNow() {
+        const vh = window.innerHeight || 900;
+        reveals.forEach((el) => {
+          if (el.classList.contains('is-visible')) return;
+          const r = el.getBoundingClientRect();
+          if (r.top < vh + 140) el.classList.add('is-visible');
+        });
+      }
+      revealVisibleNow();
+      document.documentElement.classList.add('js-anim');
+      if ('IntersectionObserver' in window) {
+        const revealIo = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              revealIo.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.04, rootMargin: '120px 0px' });
+        reveals.forEach((el) => revealIo.observe(el));
+      } else {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+      }
+      window.addEventListener('scroll', revealVisibleNow, { passive: true });
+      window.addEventListener('hashchange', () => setTimeout(revealVisibleNow, 150));
 
-      function updateScrollScene() {
-        if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 40);
-        if (!track || !mountainStage) return;
+      // Wolken- & Sundowner-Licht-Engine starten (Hero + Ablauf)
+      const heroCanvas = document.getElementById('heroAtmosphere');
+      const ablaufCanvas = document.getElementById('ablaufAtmosphere');
+      if (heroCanvas) new SundownerAtmosphere(heroCanvas, { intensity: 1.05 });
+      const ablaufAtmo = ablaufCanvas ? new SundownerAtmosphere(ablaufCanvas, { intensity: 0.92 }) : null;
 
-        const rect = track.getBoundingClientRect();
-        const scrollable = Math.max(track.offsetHeight - window.innerHeight, 1);
-        const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
-
-        // Sanfter Zoom-In vom grünen Tal hoch zum Gipfel
-        const zoomScale = 1 + progress * 0.65;
-        const translateY = -4 + progress * 10;
-        mountainStage.style.transform = `scale(${zoomScale.toFixed(4)}) translateY(${translateY.toFixed(2)}%)`;
-
-        // Hero-Intro ausblenden (0% bis 16%)
-        if (heroIntro) {
-          const heroOpacity = Math.max(1 - progress / 0.16, 0);
-          heroIntro.style.opacity = heroOpacity.toFixed(3);
-          heroIntro.style.transform = `translateY(${(-progress * 90).toFixed(1)}px)`;
-          heroIntro.style.pointerEvents = heroOpacity > 0.15 ? 'auto' : 'none';
-        }
-
-        // Höhenmesser & 4 Schritte
-        const stepProgress = Math.min(Math.max((progress - 0.16) / 0.84, 0), 1);
-        if (altitudeHud) altitudeHud.classList.toggle('visible', progress > 0.15 && progress < 0.99);
-        if (hudFill) hudFill.style.height = `${(stepProgress * 100).toFixed(1)}%`;
-
-        let activeIndex = -1;
-        if (progress >= 0.16 && progress < 0.37) activeIndex = 0;
-        else if (progress >= 0.37 && progress < 0.58) activeIndex = 1;
-        else if (progress >= 0.58 && progress < 0.79) activeIndex = 2;
-        else if (progress >= 0.79 && progress <= 1.0) activeIndex = 3;
-
-        stepCards.forEach((card, idx) => card.classList.toggle('is-active', idx === activeIndex));
-        if (activeIndex >= 0 && hudAltText) hudAltText.textContent = altitudes[activeIndex];
+      // Dezente Maus-Parallaxe im Hero-Einstiegsbild
+      const heroSection = document.getElementById('hero');
+      const heroMedia = document.getElementById('heroMedia');
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (heroSection && heroMedia && !prefersReduced) {
+        heroSection.addEventListener('mousemove', (e) => {
+          const rect = heroSection.getBoundingClientRect();
+          const nx = (e.clientX - rect.left) / rect.width - 0.5;
+          const ny = (e.clientY - rect.top) / rect.height - 0.5;
+          heroMedia.style.transform = `translate3d(${(-nx * 14).toFixed(1)}px, ${(-ny * 10).toFixed(1)}px, 0)`;
+        }, { passive: true });
+        heroSection.addEventListener('mouseleave', () => {
+          heroMedia.style.transform = 'translate3d(0, 0, 0)';
+        });
       }
 
-      let ticking = false;
-      window.addEventListener('scroll', () => {
-        if (!ticking) {
-          window.requestAnimationFrame(() => {
-            updateScrollScene();
-            ticking = false;
-          });
-          ticking = true;
-        }
-      }, { passive: true });
+      // Scroll-Controller: Navbar + hochauflösender 5-stufiger QHD-Zoom (2560x1440) mit 60fps-Glättung
+      //   Layer 0: kampenwand-stage1-wide.jpg      (28mm Haindorfer Berg Weitwinkel, Schirm als kaum sichtbarer Punkt)
+      //   Layer 1: kampenwand-stage1b-approach.jpg (50mm Zwischenstufe über Priental & Sulten)
+      //   Layer 2: kampenwand-stage2-mid.jpg       (90mm Kampenwand-Massiv & Steinlingalm, blauer Schirm erkennbar)
+      //   Layer 3: kampenwand-stage3-close.jpg     (180mm Gipfelkreuz & Kaisersäle)
+      //   Layer 4: kampenwand-stage4-glider.jpg    (320mm native QHD-Nahaufnahme des blauen Phi-Tandemschirms)
+      const navbar = document.getElementById('navbar');
+      const ablaufTrack = document.getElementById('ablaufTrack');
+      const zoomStage = document.getElementById('zoomStage');
+      const zoomLayers = [
+        document.getElementById('zoomLayer0'),
+        document.getElementById('zoomLayer1'),
+        document.getElementById('zoomLayer2'),
+        document.getElementById('zoomLayer3'),
+        document.getElementById('zoomLayer4')
+      ];
+      const stepCards = document.querySelectorAll('#ablauf .step-card');
+      const navBtns = document.querySelectorAll('.ablauf-nav-btn');
 
-      updateScrollScene();
-    });
+      const IMG_NAT_W = 2560;
+      const IMG_NAT_H = 1440;
+
+      // Exakt gemessene Gleitschirm-Koordinaten über alle 5 QHD-Brennweiten (2560x1440)
+      const STAGE_SPECS = [
+        { u: 0.5755, v: 0.1971, nextScale: 1.74 },
+        { u: 0.6265, v: 0.1561, nextScale: 1.78 },
+        { u: 0.5707, v: 0.1700, nextScale: 1.88 },
+        { u: 0.6034, v: 0.2553, nextScale: 1.90 },
+        { u: 0.6436, v: 0.4153, nextScale: 1.08 }
+      ];
+
+      function projectAnchor(spec, cw, ch, isMobile) {
+        const posX = isMobile ? 0.60 : 0.5;
+        const posY = isMobile ? 0.42 : 0.5;
+        const coverScale = Math.max(cw / IMG_NAT_W, ch / IMG_NAT_H);
+        const renderW = IMG_NAT_W * coverScale;
+        const renderH = IMG_NAT_H * coverScale;
+        const offsetX = (cw - renderW) * posX;
+        const offsetY = (ch - renderH) * posY;
+        return {
+          gx: offsetX + spec.u * renderW,
+          gy: offsetY + spec.v * renderH
+        };
+      }
+
+      function applyCrispLayer(el, originX, originY, screenTargetX, screenTargetY, scale, opacity, cw, ch) {
+        if (!el) return;
+        if (opacity <= 0.002) {
+          el.style.opacity = '0';
+          el.style.visibility = 'hidden';
+          return;
+        }
+        el.style.visibility = 'visible';
+        el.style.opacity = opacity.toFixed(4);
+        const tx = screenTargetX - originX;
+        const ty = screenTargetY - originY;
+        const minSX = tx >= 0 ? 1 + tx / Math.max(originX, 1) : 1 - tx / Math.max(cw - originX, 1);
+        const minSY = ty >= 0 ? 1 + ty / Math.max(originY, 1) : 1 - ty / Math.max(ch - originY, 1);
+        const safeScale = Math.max(scale, minSX * 1.004, minSY * 1.004);
+        el.style.transformOrigin = `${originX.toFixed(1)}px ${originY.toFixed(1)}px`;
+        el.style.transform = `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) scale(${safeScale.toFixed(4)})`;
+      }
+
+      function lerp(a, b, t) {
+        return a + (b - a) * t;
+      }
+
+      function mapProgressToZoomStage(p) {
+        if (p <= 0.38) {
+          const u = p / 0.38;
+          const eased = 0.25 * u + 0.75 * smoothstep(0.04, 0.96, u);
+          return eased * 2.0;
+        }
+        if (p <= 0.67) {
+          const u = (p - 0.38) / (0.67 - 0.38);
+          const eased = 0.22 * u + 0.78 * smoothstep(0.06, 0.94, u);
+          return 2.0 + eased * 1.0;
+        }
+        const u = Math.min((p - 0.67) / (0.96 - 0.67), 1);
+        const eased = 0.22 * u + 0.78 * smoothstep(0.06, 0.94, u);
+        const extra = p > 0.96 ? ((p - 0.96) / 0.04) * 0.08 : 0;
+        return 3.0 + eased * 1.0 + extra;
+      }
+
+      let targetProgress = 0;
+      let currentProgress = 0;
+      let animFrameId = null;
+
+      function renderZoomAtProgress(p) {
+        if (!zoomStage) return;
+        const cw = zoomStage.clientWidth || window.innerWidth;
+        const ch = zoomStage.clientHeight || window.innerHeight;
+        const isMobile = cw <= 768;
+
+        const anchors = STAGE_SPECS.map((sp) => projectAnchor(sp, cw, ch, isMobile));
+        const z = mapProgressToZoomStage(p);
+
+        const segIdx = Math.min(Math.floor(z), 3);
+        const frac = z - segIdx;
+
+        for (let i = 0; i < zoomLayers.length; i++) {
+          if (i !== segIdx && i !== segIdx + 1) {
+            applyCrispLayer(zoomLayers[i], 0, 0, 0, 0, 1, 0, cw, ch);
+          }
+        }
+
+        if (z <= 4.0) {
+          const a0 = anchors[segIdx];
+          const a1 = anchors[segIdx + 1];
+          const panEase = smoothstep(0.0, 1.0, frac);
+          const curX = lerp(a0.gx, a1.gx, panEase);
+          const curY = lerp(a0.gy, a1.gy, panEase);
+
+          const ratio = STAGE_SPECS[segIdx].nextScale;
+          const outScale = Math.pow(ratio, frac);
+          const inAlpha = smoothstep(0.24, 0.86, frac);
+
+          applyCrispLayer(zoomLayers[segIdx], a0.gx, a0.gy, curX, curY, outScale, 1, cw, ch);
+          applyCrispLayer(zoomLayers[segIdx + 1], a1.gx, a1.gy, curX, curY, 1.0, inAlpha, cw, ch);
+        } else {
+          const a4 = anchors[4];
+          const extraScale = 1 + (z - 4.0);
+          applyCrispLayer(zoomLayers[3], 0, 0, 0, 0, 1, 0, cw, ch);
+          applyCrispLayer(zoomLayers[4], a4.gx, a4.gy, a4.gx, a4.gy, extraScale, 1, cw, ch);
+        }
+
+        if (ablaufAtmo) ablaufAtmo.setZoomFactor(1 + (Math.min(z, 4) / 4) * 1.6);
+
+        let activeIdx = 0;
+        if (p >= 0.79) activeIdx = 3;
+        else if (p >= 0.52) activeIdx = 2;
+        else if (p >= 0.23) activeIdx = 1;
+
+        stepCards.forEach((card, idx) => card.classList.toggle('is-active', idx === activeIdx));
+        navBtns.forEach((btn, idx) => btn.classList.toggle('is-active', idx === activeIdx));
+      }
+
+      function tickSmoothZoom() {
+        const diff = targetProgress - currentProgress;
+        if (Math.abs(diff) > 0.00025 && !prefersReduced) {
+          currentProgress += diff * 0.18;
+          renderZoomAtProgress(currentProgress);
+          animFrameId = window.requestAnimationFrame(tickSmoothZoom);
+        } else {
+          currentProgress = targetProgress;
+          renderZoomAtProgress(currentProgress);
+          animFrameId = null;
+        }
+      }
+
+      function updateScrollScene(instant) {
+        if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 44);
+        if (!ablaufTrack || !zoomStage) return;
+
+        const rect = ablaufTrack.getBoundingClientRect();
+        const scrollable = Math.max(ablaufTrack.offsetHeight - window.innerHeight, 1);
+        targetProgress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
+
+        if (instant === true || prefersReduced) {
+          currentProgress = targetProgress;
+          renderZoomAtProgress(currentProgress);
+          return;
+        }
+        if (!animFrameId) {
+          animFrameId = window.requestAnimationFrame(tickSmoothZoom);
+        }
+      }
+
+      window.addEventListener('scroll', () => updateScrollScene(false), { passive: true });
+      window.addEventListener('resize', () => updateScrollScene(true), { passive: true });
+
+      updateScrollScene(true);
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initNewHorizonApp);
+    } else {
+      initNewHorizonApp();
+    }
   </script>
 </body>
 </html>
