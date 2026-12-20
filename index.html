@@ -1198,14 +1198,6 @@
       transform: scale(1.035);
     }
 
-    .photo-showcase::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, transparent 56%, rgba(10, 14, 22, 0.86) 100%);
-      pointer-events: none;
-    }
-
     .photo-caption-bar {
       position: absolute;
       bottom: 1.35rem;
@@ -1634,7 +1626,7 @@
     }
 
     /* ==========================================================================
-       BUCHUNGS-KALENDER MODAL (3 WUNSCHTERMINE)
+       CAL.COM BUCHUNGS-MODAL (LAZY-LOADED EMBED)
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -1645,7 +1637,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 1.2rem;
+      padding: 1.1rem;
     }
 
     .modal-backdrop.open { display: flex; }
@@ -1653,20 +1645,22 @@
     .modal-dialog {
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
-      border-radius: 28px;
+      border-radius: 26px;
       width: 100%;
-      max-width: 900px;
-      max-height: 92vh;
-      overflow-y: auto;
-      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+      max-width: 1020px;
+      max-height: 94vh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: clamp(1.2rem, 2.5vw, 1.8rem);
       box-shadow: 0 36px 90px rgba(0, 0, 0, 0.55);
       position: relative;
     }
 
     .modal-close {
       position: absolute;
-      top: 1.3rem;
-      right: 1.3rem;
+      top: 1.15rem;
+      right: 1.15rem;
       width: 38px;
       height: 38px;
       border-radius: 50%;
@@ -1677,6 +1671,7 @@
       cursor: pointer;
       display: grid;
       place-items: center;
+      z-index: 5;
       transition: border-color 0.2s ease, transform 0.2s ease;
     }
 
@@ -1685,114 +1680,113 @@
       transform: rotate(90deg);
     }
 
-    .modal-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2rem;
-      margin-top: 1.5rem;
-    }
-
-    .calendar-widget {
-      background: var(--bg-elevated);
-      border: 1px solid var(--border-subtle);
-      border-radius: 20px;
-      padding: 1.3rem;
-    }
-
-    .cal-header {
+    .cal-modal-header {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-end;
+      gap: 0.9rem;
+      padding-right: 3rem;
       margin-bottom: 1rem;
     }
 
-    .cal-header strong {
-      font-family: var(--font-display);
-      font-size: 1.25rem;
-      font-weight: 700;
-    }
-
-    .cal-nav-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      color: var(--text-main);
-      cursor: pointer;
-      font-weight: 700;
-      transition: border-color 0.2s ease;
-    }
-
-    .cal-nav-btn:hover { border-color: var(--sundowner-gold); }
-
-    .cal-weekdays, .cal-days {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 0.35rem;
-      text-align: center;
-    }
-
-    .cal-weekdays span {
-      font-family: var(--font-mono);
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      padding-bottom: 0.45rem;
-    }
-
-    .cal-day {
-      aspect-ratio: 1;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      background: var(--bg-surface);
-      color: var(--text-main);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: border-color 0.2s ease, background 0.2s ease;
-    }
-
-    .cal-day:hover:not(:disabled) { border-color: var(--wing-blue); }
-    .cal-day:disabled { opacity: 0.28; cursor: not-allowed; background: transparent; }
-
-    .cal-day.selected {
-      background: linear-gradient(135deg, #e58742, #c96223);
-      color: #fff;
-      border-color: transparent;
-      box-shadow: 0 6px 14px rgba(201, 98, 35, 0.34);
-    }
-
-    .selected-dates-box {
-      margin-top: 1rem;
+    .cal-modal-toolbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.45rem;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 0.95rem;
     }
 
-    .date-chip {
+    .cal-type-tabs {
       display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      background: var(--bg-elevated);
+      padding: 0.3rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .cal-type-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    .cal-type-tab.active {
+      background: linear-gradient(135deg, #e58742, #c96223);
+      color: #fff;
+    }
+
+    .cal-external-link {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.42rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+
+    .cal-external-link:hover {
+      border-color: var(--sundowner-gold);
+      color: var(--sundowner-gold);
+    }
+
+    .cal-addon-pill {
+      display: none;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.38rem 0.8rem;
+      padding: 0.36rem 0.82rem;
       border-radius: 999px;
       background: var(--wing-blue-soft);
       color: var(--wing-blue);
       font-family: var(--font-mono);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
     }
 
-    .date-chip button {
-      border: none;
-      background: none;
-      color: inherit;
-      cursor: pointer;
-      font-weight: 800;
-      font-size: 0.95rem;
-      line-height: 1;
+    .cal-addon-pill.visible { display: inline-flex; }
+
+    .cal-frame-wrap {
+      position: relative;
+      width: 100%;
+      height: min(640px, 68vh);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+    }
+
+    .cal-frame-loading {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .cal-frame-wrap iframe {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
     }
 
     /* ==========================================================================
@@ -1903,16 +1897,7 @@
       .hero-content {
         grid-template-columns: minmax(0, 1fr);
         padding: 15.5rem 1.15rem 2.4rem;
-        gap: 1.3rem;
-      }
-
-      .hero-eyebrow {
-        max-width: 100%;
-        flex-wrap: wrap;
-        font-size: 0.62rem;
-        letter-spacing: 0.09em;
-        padding: 0.38rem 0.78rem;
-        margin-bottom: 0.9rem;
+        gap: 1.1rem;
       }
 
       .hero-copy h1 {
@@ -1935,44 +1920,87 @@
         font-size: 0.84rem;
       }
 
-      .hero-flight-card {
-        max-width: 100%;
-        padding: 1.05rem 1.15rem;
+      /* Smartphone-Optimierung für #ablauf: keine Zoom-In-Animation, ruhiges Kampenwand-Hintergrundbild & sauber gestapelte Schritte */
+      .ablauf-intro-band {
+        padding-bottom: 1.4rem;
       }
 
-      .zoom-layer img {
-        object-position: 60% 42%;
+      .ablauf-intro-note {
+        display: none;
+      }
+
+      .ablauf-track,
+      html.js-ready .ablauf-track {
+        height: auto !important;
+      }
+
+      .ablauf-sticky {
+        position: relative;
+        height: auto;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      .zoom-photo-stage {
+        position: absolute;
+        inset: 0;
+      }
+
+      .zoom-layer {
+        opacity: 0 !important;
+        visibility: hidden !important;
+        transform: none !important;
+      }
+
+      #zoomLayer2 {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: none !important;
+      }
+
+      #zoomLayer2 img {
+        object-position: 57% 12%;
+      }
+
+      .ablauf-scrim {
+        background: linear-gradient(180deg, rgba(10, 14, 22, 0.1) 0%, rgba(10, 14, 22, 0.34) 26%, rgba(10, 14, 22, 0.76) 46%, rgba(10, 14, 22, 0.9) 100%);
       }
 
       .steps-stage {
-        align-items: flex-end;
-        padding-bottom: 5rem;
+        position: relative;
+        inset: auto;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1rem;
+        padding: 18rem 1rem 2.4rem;
+        pointer-events: auto;
       }
 
-      .step-card {
-        left: 0.9rem;
-        right: 0.9rem;
-        width: auto;
-        padding: 1.3rem 1.35rem;
+      .step-card,
+      .step-card.is-active {
+        position: relative;
+        left: auto;
+        right: auto;
+        width: 100%;
+        padding: 1.35rem 1.4rem;
+        border-radius: 20px;
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+        pointer-events: auto;
       }
 
       .step-card h3 {
-        font-size: 1.4rem;
+        font-size: 1.38rem;
       }
 
       .step-card p {
-        font-size: 0.88rem;
+        font-size: 0.9rem;
       }
 
       .ablauf-step-nav {
-        bottom: 1rem;
-        max-width: calc(100vw - 1.2rem);
-        overflow-x: auto;
-      }
-
-      .ablauf-nav-btn {
-        padding: 0.44rem 0.68rem;
-        font-size: 0.66rem;
+        display: none;
       }
     }
 
@@ -2050,10 +2078,6 @@
 
     <div class="hero-content">
       <div class="hero-copy">
-        <div class="hero-eyebrow">
-          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
-          <span>Kampenwand · Hochfelln · Hochries · Chiemgau</span>
-        </div>
         <h1>
           New Horizon
           <em>Paragliding</em>
@@ -2069,30 +2093,6 @@
       </div>
 
       <div class="hero-aside">
-        <div class="hero-flight-card">
-          <div class="hero-flight-card-head">
-            <span>Chiemgauer Alpen</span>
-            <span>47°45'N · 12°21'E</span>
-          </div>
-          <p style="font-size: 0.85rem; color: rgba(242, 245, 250, 0.86); line-height: 1.55;">
-            Startklar an drei der schönsten Flugberge Oberbayerns – immer dort, wo Wind und Thermik perfekt passen.
-          </p>
-          <div class="hero-flight-metrics">
-            <div>
-              <strong>1.669 m</strong>
-              <span>Kampenwand</span>
-            </div>
-            <div>
-              <strong>10–30'</strong>
-              <span>Flugzeit</span>
-            </div>
-            <div>
-              <strong>DHV</strong>
-              <span>Zertifiziert</span>
-            </div>
-          </div>
-        </div>
-
         <a href="#fluege" class="hero-scroll-link">
           <span>Entdecken</span>
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -2104,45 +2104,9 @@
   </section>
 
   <!-- ========================================================================
-       2. FLUGBERGE & FLUGPAKETE (#fluege)
+       2. FLUGPAKETE (#fluege)
        ======================================================================== -->
   <section class="content-section" id="fluege">
-    <div class="section-header-row reveal">
-      <div>
-        <div class="section-kicker">Unsere 3 Flugberge im Chiemgau</div>
-        <h2 class="section-title">Kampenwand, Hochfelln <em>&amp; Hochries</em></h2>
-        <p class="section-lead">
-          Alle drei Chiemgauer Klassiker sind gleichwertig im Programm. Wir wählen immer den Berg, an dem Wind und Thermik am Flugtag die besten Bedingungen bieten.
-        </p>
-      </div>
-    </div>
-
-    <div class="mountains-grid">
-      <article class="mountain-pill-card reveal">
-        <div class="mountain-pill-top">
-          <h3>Kampenwand</h3>
-          <span class="mountain-height">1.669 m</span>
-        </div>
-        <p>Aschau im Chiemgau · Markante Felskante mit weitem Blick über das Priental bis zum Chiemsee.</p>
-      </article>
-
-      <article class="mountain-pill-card reveal">
-        <div class="mountain-pill-top">
-          <h3>Hochfelln</h3>
-          <span class="mountain-height">1.674 m</span>
-        </div>
-        <p>Bergen im Chiemgau · Die „Aussichtsterrasse des Chiemgaus“ mit 360°-Alpenpanorama und toller Thermik.</p>
-      </article>
-
-      <article class="mountain-pill-card reveal">
-        <div class="mountain-pill-top">
-          <h3>Hochries</h3>
-          <span class="mountain-height">1.569 m</span>
-        </div>
-        <p>Samerberg · Eines der beliebtesten Fluggebiete Oberbayerns mit idealem Startplatz und großer Landewiese.</p>
-      </article>
-    </div>
-
     <div class="section-header-row reveal" style="margin-bottom: 1.5rem;">
       <div>
         <div class="section-kicker">Tandemflüge &amp; Preise</div>
@@ -2290,13 +2254,6 @@
           onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='tandemflug.jpg';}else{this.onerror=null;this.src='kampenwand-sundowner.jpg';}"
           alt="Tandemflug mit New Horizon Paragliding unter dem blauen Gleitschirm über dem Chiemgau"
         />
-        <div class="photo-caption-bar">
-          <div class="photo-tag">
-            <strong>Echtes Chiemgau-Panorama</strong>
-            <span>Blick bis zum Chiemsee · Foto- &amp; Videopaket (+40 €)</span>
-          </div>
-          <span class="live-pill">DHV Zertifiziert</span>
-        </div>
       </div>
 
       <div class="experience-copy reveal">
@@ -2562,60 +2519,38 @@
   </footer>
 
   <!-- ========================================================================
-       INTERAKTIVES BUCHUNGS-MODAL MIT KALENDER (3 WUNSCHTERMINE)
+       CAL.COM BUCHUNGS-MODAL (NEW-HORIZON-PARAGLIDING)
        ======================================================================== -->
   <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button type="button" class="modal-close" onclick="closeBookingModal()" aria-label="Schließen">×</button>
-      <div class="section-kicker">Terminwunsch · Bis zu 3 Termine wählbar</div>
-      <h2 class="section-title" id="modalTitle" style="font-size: clamp(1.8rem, 3vw, 2.35rem); margin-bottom: 0.35rem;">Wähle deine <em>3 Wunschtermine</em></h2>
-      <p style="color: var(--text-muted); font-size: 0.92rem;">
-        Klicke im Kalender bis zu <strong>3 passende Tage</strong> an – so finden wir wetter- und zeitabhängig garantiert den perfekten Flugtermin.
-      </p>
 
-      <div class="modal-grid">
+      <div class="cal-modal-header">
         <div>
-          <div class="calendar-widget">
-            <div class="cal-header">
-              <button type="button" class="cal-nav-btn" onclick="changeMonth(-1)" aria-label="Vorheriger Monat">‹</button>
-              <strong id="calMonthLabel">Monat Jahr</strong>
-              <button type="button" class="cal-nav-btn" onclick="changeMonth(1)" aria-label="Nächster Monat">›</button>
-            </div>
-            <div class="cal-weekdays">
-              <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
-            </div>
-            <div class="cal-days" id="calDays"></div>
-          </div>
-
-          <div class="selected-dates-box" id="selectedDatesBox">
-            <span style="font-size: 0.82rem; color: var(--text-muted);">Noch keine Termine ausgewählt (max. 3)</span>
-          </div>
+          <div class="section-kicker" style="margin-bottom: 0.35rem;">Online-Terminbuchung · Cal.com</div>
+          <h2 class="section-title" id="modalTitle" style="font-size: clamp(1.55rem, 2.6vw, 2.05rem); margin-bottom: 0;">Wähle deinen <em>Flugtermin</em></h2>
         </div>
+        <span class="cal-addon-pill" id="calAddonPill">✦ Inkl. Foto- &amp; Videopaket (+40 €)</span>
+      </div>
 
-        <form class="modal-form" id="modalBookingForm">
-          <select id="modalPackage" required aria-label="Flugpaket">
-            <option value="Gleitflug (140 €)">Gleitflug (140 €)</option>
-            <option value="Gleitflug + Foto/Video (180 €)">Gleitflug + Foto-/Videopaket (180 €)</option>
-            <option value="Thermikflug (180 €)">Thermikflug (180 €)</option>
-            <option value="Thermikflug + Foto/Video (220 €)">Thermikflug + Foto-/Videopaket (220 €)</option>
-            <option value="Couple- / Gruppenflug (auf Anfrage)">Couple- / Gruppenflug (auf Anfrage)</option>
-          </select>
+      <div class="cal-modal-toolbar">
+        <div class="cal-type-tabs" role="tablist" aria-label="Flugpaket im Kalender">
+          <button type="button" class="cal-type-tab active" data-cal-slug="" onclick="switchCalEvent('')">Alle Flüge</button>
+          <button type="button" class="cal-type-tab" data-cal-slug="gleitflug" onclick="switchCalEvent('gleitflug')">Gleitflug</button>
+          <button type="button" class="cal-type-tab" data-cal-slug="thermikflug" onclick="switchCalEvent('thermikflug')">Thermikflug</button>
+        </div>
+        <a href="https://cal.com/new-horizon-paragliding" id="calExternalLink" class="cal-external-link" target="_blank" rel="noopener noreferrer">
+          Direkt bei Cal.com öffnen ↗
+        </a>
+      </div>
 
-          <select id="modalMountain" aria-label="Wunschberg">
-            <option value="Flexibel (bester Wind)">Wunschberg: Flexibel (bester Wind)</option>
-            <option value="Kampenwand">Kampenwand (Aschau)</option>
-            <option value="Hochfelln">Hochfelln (Bergen)</option>
-            <option value="Hochries">Hochries (Samerberg)</option>
-          </select>
-
-          <input type="text" id="modalName" placeholder="Dein Name" required />
-          <input type="email" id="modalEmail" placeholder="Deine E-Mail" required />
-          <input type="number" id="modalPersons" min="1" max="12" value="1" placeholder="Anzahl Personen" />
-          <textarea rows="2" id="modalNote" placeholder="Nachricht (z. B. bevorzugte Uhrzeit, Fragen…)"></textarea>
-
-          <button type="submit" class="btn-primary">Anfrage mit Wunschterminen absenden</button>
-          <div class="form-status" id="modalStatus"></div>
-        </form>
+      <div class="cal-frame-wrap">
+        <div class="cal-frame-loading">Cal.com Kalender wird geladen…</div>
+        <iframe
+          id="calBookingFrame"
+          title="Terminbuchung New Horizon Paragliding (Cal.com)"
+          allow="payment"
+        ></iframe>
       </div>
     </div>
   </div>
@@ -2668,103 +2603,71 @@
     };
 
     /* ========================================================================
-       4. BUCHUNGS-KALENDER (BIS ZU 3 WUNSCHTERMINE)
+       4. CAL.COM KALENDER-INTEGRATION (https://cal.com/new-horizon-paragliding)
        ======================================================================== */
-    const monthNames = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
-    let calDate = new Date();
-    calDate.setDate(1);
-    let selectedDates = [];
+    const CAL_BASE_URL = 'https://cal.com/new-horizon-paragliding';
+    let activeCalSlug = '';
+    let activeCalPhotoAddon = false;
 
-    function formatGermanDate(iso) {
-      const [y, m, d] = iso.split('-');
-      return `${d}.${m}.${y}`;
+    function buildCalUrl(slug, hasPhotoAddon, forEmbed) {
+      const base = slug ? `${CAL_BASE_URL}/${slug}` : CAL_BASE_URL;
+      const target = forEmbed ? `${base}/embed` : base;
+      const params = new URLSearchParams();
+      if (forEmbed) {
+        params.set('embed', 'true');
+        params.set('layout', 'month_view');
+        const currentTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+        params.set('theme', currentTheme);
+      }
+      if (hasPhotoAddon) {
+        params.set('notes', 'Foto- & Videopaket (+40 €) gewünscht');
+      }
+      const qs = params.toString();
+      return qs ? `${target}?${qs}` : target;
     }
 
-    function renderSelectedChips() {
-      const box = document.getElementById('selectedDatesBox');
-      if (!box) return;
-      if (selectedDates.length === 0) {
-        box.innerHTML = '<span style="font-size:0.82rem;color:var(--text-muted);">Noch keine Termine ausgewählt (max. 3)</span>';
-        return;
+    function loadCalEmbed() {
+      const frame = document.getElementById('calBookingFrame');
+      const extLink = document.getElementById('calExternalLink');
+      const addonPill = document.getElementById('calAddonPill');
+      const tabs = document.querySelectorAll('.cal-type-tab');
+
+      tabs.forEach((btn) => {
+        btn.classList.toggle('active', (btn.dataset.calSlug || '') === activeCalSlug);
+      });
+      if (addonPill) {
+        addonPill.classList.toggle('visible', activeCalPhotoAddon);
       }
-      box.innerHTML = selectedDates.map((iso, i) =>
-        `<span class="date-chip">Wunsch ${i + 1}: ${formatGermanDate(iso)} <button type="button" onclick="toggleDate('${iso}')" aria-label="Datum entfernen">×</button></span>`
-      ).join('');
-    }
-
-    window.toggleDate = function (iso) {
-      if (selectedDates.includes(iso)) {
-        selectedDates = selectedDates.filter((d) => d !== iso);
-      } else if (selectedDates.length < 3) {
-        selectedDates.push(iso);
-        selectedDates.sort();
+      if (extLink) {
+        extLink.href = buildCalUrl(activeCalSlug, activeCalPhotoAddon, false);
       }
-      renderCalendar();
-    };
-
-    function renderCalendar() {
-      const calMonthLabel = document.getElementById('calMonthLabel');
-      const calDaysEl = document.getElementById('calDays');
-      if (!calMonthLabel || !calDaysEl) return;
-
-      const year = calDate.getFullYear();
-      const month = calDate.getMonth();
-      calMonthLabel.textContent = `${monthNames[month]} ${year}`;
-      calDaysEl.innerHTML = '';
-
-      const firstDay = new Date(year, month, 1).getDay();
-      const offset = firstDay === 0 ? 6 : firstDay - 1;
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
-      const today = new Date();
-      today.setHours(0, 0, 0, 0);
-
-      for (let i = 0; i < offset; i++) {
-        calDaysEl.appendChild(document.createElement('div'));
-      }
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const cellDate = new Date(year, month, d);
-        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'cal-day';
-        btn.textContent = d;
-
-        if (cellDate < today) {
-          btn.disabled = true;
-        } else {
-          if (selectedDates.includes(iso)) btn.classList.add('selected');
-          btn.addEventListener('click', () => window.toggleDate(iso));
+      if (frame) {
+        const nextUrl = buildCalUrl(activeCalSlug, activeCalPhotoAddon, true);
+        if (frame.getAttribute('src') !== nextUrl) {
+          frame.setAttribute('src', nextUrl);
         }
-        calDaysEl.appendChild(btn);
       }
-      renderSelectedChips();
     }
 
-    window.changeMonth = function (delta) {
-      calDate.setMonth(calDate.getMonth() + delta);
-      renderCalendar();
+    window.switchCalEvent = function (slug) {
+      activeCalSlug = slug || '';
+      loadCalEmbed();
     };
 
     window.openBookingModal = function (basePkg, addonId) {
       const modal = document.getElementById('bookingModal');
-      const select = document.getElementById('modalPackage');
       const addonEl = addonId ? document.getElementById(addonId) : null;
-      const hasAddon = addonEl ? addonEl.checked : false;
+      activeCalPhotoAddon = addonEl ? addonEl.checked : false;
 
-      if (select) {
-        if (basePkg.startsWith('Gleitflug')) {
-          select.value = hasAddon ? 'Gleitflug + Foto/Video (180 €)' : 'Gleitflug (140 €)';
-        } else if (basePkg.startsWith('Thermikflug')) {
-          select.value = hasAddon ? 'Thermikflug + Foto/Video (220 €)' : 'Thermikflug (180 €)';
-        } else {
-          select.value = 'Couple- / Gruppenflug (auf Anfrage)';
-        }
+      if (basePkg && basePkg.startsWith('Gleitflug')) {
+        activeCalSlug = 'gleitflug';
+      } else if (basePkg && basePkg.startsWith('Thermikflug') && addonId) {
+        activeCalSlug = 'thermikflug';
+      } else {
+        activeCalSlug = '';
       }
 
-      const status = document.getElementById('modalStatus');
-      if (status) status.style.display = 'none';
-      renderCalendar();
+      loadCalEmbed();
       if (modal) {
         modal.classList.add('open');
         modal.setAttribute('aria-hidden', 'false');
@@ -3152,22 +3055,6 @@
         if (e.key === 'Escape') window.closeBookingModal();
       });
 
-      // Buchungsformular absenden
-      const modalForm = document.getElementById('modalBookingForm');
-      if (modalForm) {
-        modalForm.addEventListener('submit', (e) => {
-          e.preventDefault();
-          if (selectedDates.length === 0) {
-            alert('Bitte wähle mindestens einen Wunschtermin im Kalender aus (am besten 3 Termine).');
-            return;
-          }
-          const formatted = selectedDates.map(formatGermanDate).join(', ');
-          const status = document.getElementById('modalStatus');
-          status.textContent = `Vielen Dank! Deine Anfrage für ${formatted} wurde erfasst – ich melde mich kurzfristig bei dir.`;
-          status.style.display = 'block';
-        });
-      }
-
       // PDF-Gutschein erzeugen (im neuen Sundowner- & Kobaltblau-Design)
       const voucherForm = document.getElementById('voucherForm');
       if (voucherForm) {
@@ -3387,9 +3274,23 @@
         if (!zoomStage) return;
         const cw = zoomStage.clientWidth || window.innerWidth;
         const ch = zoomStage.clientHeight || window.innerHeight;
-        const isMobile = cw <= 768;
+        const isMobile = window.innerWidth <= 768;
 
-        const anchors = STAGE_SPECS.map((sp) => projectAnchor(sp, cw, ch, isMobile));
+        // Auf Smartphones keine Zoom-In-Animation: Hintergrundbild statisch & alle Schritte direkt lesbar
+        if (isMobile) {
+          zoomLayers.forEach((el) => {
+            if (!el) return;
+            el.style.transform = '';
+            el.style.transformOrigin = '';
+            el.style.opacity = '';
+            el.style.visibility = '';
+          });
+          if (ablaufAtmo) ablaufAtmo.setZoomFactor(1);
+          stepCards.forEach((card) => card.classList.add('is-active'));
+          return;
+        }
+
+        const anchors = STAGE_SPECS.map((sp) => projectAnchor(sp, cw, ch, false));
         const z = mapProgressToZoomStage(p);
 
         const segIdx = Math.min(Math.floor(z), 3);
@@ -3448,6 +3349,15 @@
       function updateScrollScene(instant) {
         if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 44);
         if (!ablaufTrack || !zoomStage) return;
+
+        if (window.innerWidth <= 768) {
+          if (animFrameId) {
+            window.cancelAnimationFrame(animFrameId);
+            animFrameId = null;
+          }
+          renderZoomAtProgress(0);
+          return;
+        }
 
         const rect = ablaufTrack.getBoundingClientRect();
         const scrollable = Math.max(ablaufTrack.offsetHeight - window.innerHeight, 1);
