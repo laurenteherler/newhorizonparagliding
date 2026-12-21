@@ -7,7 +7,7 @@
   <meta name="description" content="Tandemfliegen über Kampenwand, Hochfelln und Hochries im Chiemgau. Persönlich, DHV-zertifiziert und im schönsten Licht der bayerischen Alpen." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" async></script>
 </head>
@@ -103,126 +103,65 @@
         <div>
           <span class="package-tag">01 · Klassiker</span>
           <h3>Gleitflug</h3>
-          <p class="package-desc">Der entspannte Einstieg: ruhig ins Tal schweben und das Bergpanorama genießen.</p>
+          <p class="package-desc">Der entspannte Einstieg: ruhig ins Tal schweben und das Bergpanorama genießen (ca. 10–15 Min. Flugzeit).</p>
           <div class="package-price" id="priceGleit">140 € <span>/ Person</span></div>
-          <ul class="package-features">
-            <li>Ca. 10–15 Min. Flugzeit</li>
-            <li>Kampenwand, Hochfelln oder Hochries</li>
-            <li>Komplette Leihausrüstung inklusive</li>
-          </ul>
           <label class="addon-toggle">
             <span><input type="checkbox" id="addonGleit" onchange="updateFlightPrices()" /> Foto- &amp; Videopaket</span>
             <span class="addon-price">+40 €</span>
           </label>
         </div>
-        <button type="button" class="btn-ghost" onclick="openBookingModal('Gleitflug (140 €)', 'addonGleit')">Gleitflug &amp; Termine wählen</button>
+        <div class="package-actions">
+          <button type="button" class="btn-primary" onclick="openBookingModal('Gleitflug (140 €)', 'addonGleit')">Termine wählen</button>
+          <button type="button" class="btn-ghost" onclick="openVoucherModal('Gleitflug|140', 'addonGleit')">Als Gutschein verschenken</button>
+        </div>
       </article>
 
-      <article class="package-card featured reveal">
-        <span class="featured-badge">Beliebteste Wahl</span>
+      <article class="package-card reveal">
         <div>
           <span class="package-tag">02 · Mehr Höhe &amp; Zeit</span>
           <h3>Thermikflug</h3>
-          <p class="package-desc">Wir nutzen die Aufwinde der Berge für deutlich mehr Flugzeit und Höhe.</p>
+          <p class="package-desc">Wir nutzen den Aufwind und überhöhen den Gipfel – ein unbeschreibliches Gefühl (ca. 20–30 Min. Flugzeit).</p>
           <div class="package-price" id="priceThermik">180 € <span>/ Person</span></div>
-          <ul class="package-features">
-            <li>Ca. 20–30 Min. Flugzeit (je nach Wetter &amp; Stimmung)</li>
-            <li>Kampenwand, Hochfelln oder Hochries</li>
-            <li>Auf Wunsch selbst steuern in ruhiger Luft</li>
-          </ul>
           <label class="addon-toggle">
             <span><input type="checkbox" id="addonThermik" onchange="updateFlightPrices()" /> Foto- &amp; Videopaket</span>
             <span class="addon-price">+40 €</span>
           </label>
         </div>
-        <button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', 'addonThermik')">Thermikflug &amp; Termine wählen</button>
+        <div class="package-actions">
+          <button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', 'addonThermik')">Termine wählen</button>
+          <button type="button" class="btn-ghost" onclick="openVoucherModal('Thermikflug|180', 'addonThermik')">Als Gutschein verschenken</button>
+        </div>
       </article>
 
       <article class="package-card reveal">
         <div>
           <span class="package-tag">03 · Gemeinsam fliegen</span>
-          <h3>Couple- &amp; Gruppenflüge</h3>
+          <h3>Gruppenflüge</h3>
           <p class="package-desc">Gemeinsam abheben als Paar, mit Freunden oder als Team – wir koordinieren weitere Tandempiloten.</p>
-          <div class="package-price">140 € / 180 € <span>/ Person</span></div>
-          <ul class="package-features">
-            <li>Gleicher Preis wie beim Einzelflug</li>
-            <li>Gleitflug (140 €) oder Thermikflug (180 €)</li>
-            <li>Optional Foto- &amp; Videopaket (+40 € p. P.)</li>
-            <li>Individuelle Termin- &amp; Bergabstimmung</li>
-          </ul>
+          <div class="package-price is-text">auf Anfrage</div>
         </div>
-        <button type="button" class="btn-ghost" onclick="openBookingModal('Couple- / Gruppenflug (auf Anfrage)', null)">Individuell anfragen</button>
+        <div class="package-actions">
+          <button type="button" class="btn-primary" onclick="openBookingModal('Gruppenflug (auf Anfrage)', null)">Termine wählen</button>
+          <button type="button" class="btn-ghost" onclick="openVoucherModal('amount', null)">Als Gutschein verschenken</button>
+        </div>
+      </article>
+
+      <article class="package-card reveal">
+        <div>
+          <span class="package-tag">04 · Bergsteigen &amp; Fliegen</span>
+          <h3>Hike &amp; Fly Tandem</h3>
+          <p class="package-desc">Der Traum eines jeden Bergsteigers – nicht mehr runterlaufen zu müssen. Wir teilen die Ausrüstung auf und wandern gemeinsam auf einen geeigneten Berg, ganz ohne den touristischen Trubel der bebauten Gipfel.</p>
+          <div class="package-price">ab 300 € <span>auf Anfrage</span></div>
+        </div>
+        <div class="package-actions">
+          <button type="button" class="btn-primary" onclick="openBookingModal('Hike & Fly Tandem (ab 300 €)', null)">Termine wählen</button>
+          <button type="button" class="btn-ghost" onclick="openVoucherModal('Hike & Fly Tandem|300', null)">Als Gutschein verschenken</button>
+        </div>
       </article>
     </div>
   </section>
 
-  <!-- 3. GUTSCHEIN GENERATOR (#gutschein) -->
-  <section class="content-section" id="gutschein">
-    <div class="voucher-box reveal">
-      <div>
-        <div class="section-kicker">Geschenkgutschein · Sofort als PDF</div>
-        <h2 class="section-title">Freiheit <em>verschenken</em></h2>
-        <p style="color: var(--text-muted); margin-bottom: 1.7rem;">
-          Verschenke entweder einen kompletten Tandemflug oder einen individuellen Wertgutschein – direkt als druckfertiges PDF zum Herunterladen.
-        </p>
-
-        <div class="voucher-preview">
-          <div class="voucher-top">
-            <span>New Horizon Paragliding</span>
-            <span>Chiemgau · 3 Jahre gültig</span>
-          </div>
-          <h3 id="vPrevTitle">Thermikflug</h3>
-          <div class="voucher-recipient">Für: <span id="vPrevName">Lieblingsmensch</span></div>
-          <p id="vPrevMsg" class="voucher-msg-preview">
-            Ein unvergesslicher Tandemflug über den Chiemgauer Alpen!
-          </p>
-          <div class="voucher-meta">
-            <div>
-              <strong>Fluggebiet:</strong><br />Kampenwand · Hochfelln · Hochries
-            </div>
-            <div class="voucher-price-tag" id="vPrevPrice">180 €</div>
-          </div>
-        </div>
-      </div>
-
-      <form class="voucher-form" id="voucherForm">
-        <div class="voucher-mode-tabs">
-          <button type="button" class="voucher-tab active" id="tabFlight" onclick="setVoucherMode('flight')">Kompletter Flug</button>
-          <button type="button" class="voucher-tab" id="tabAmount" onclick="setVoucherMode('amount')">Individueller Betrag</button>
-        </div>
-
-        <div id="voucherFlightFields" style="display: grid; gap: 0.9rem;">
-          <select id="vType" onchange="updateVoucherPreview()" aria-label="Flugpaket wählen">
-            <option value="Gleitflug|140">Gleitflug (ca. 10–15 Min.) – 140 €</option>
-            <option value="Thermikflug|180" selected>Thermikflug (ca. 20–30 Min.) – 180 €</option>
-          </select>
-          <label class="addon-toggle" style="margin-bottom: 0;">
-            <span><input type="checkbox" id="vPhoto" onchange="updateVoucherPreview()" /> Foto- &amp; Videopaket dazubuchen</span>
-            <span class="addon-price">+40 €</span>
-          </label>
-        </div>
-
-        <div id="voucherAmountFields" style="display: none; gap: 0.85rem;">
-          <div class="quick-amounts">
-            <button type="button" class="quick-amt-btn" onclick="setCustomAmount(50)">50 €</button>
-            <button type="button" class="quick-amt-btn" onclick="setCustomAmount(100)">100 €</button>
-            <button type="button" class="quick-amt-btn" onclick="setCustomAmount(150)">150 €</button>
-            <button type="button" class="quick-amt-btn" onclick="setCustomAmount(200)">200 €</button>
-          </div>
-          <input type="number" id="vCustomAmount" min="25" max="1000" step="5" value="100" placeholder="Wunschbetrag in €" oninput="updateVoucherPreview()" aria-label="Wunschbetrag in Euro" />
-        </div>
-
-        <input type="text" id="vRecipient" placeholder="Name des Beschenkten" oninput="updateVoucherPreview()" required />
-        <input type="text" id="vMessage" placeholder="Persönliche Grußbotschaft (optional)" oninput="updateVoucherPreview()" />
-        <input type="email" id="vEmail" placeholder="Deine E-Mail für Rechnung &amp; Aktivierung" required />
-
-        <button type="submit" class="btn-primary">Gutschein als PDF herunterladen</button>
-        <div class="form-status" id="voucherStatus">Dein PDF-Gutschein wurde erstellt und heruntergeladen!</div>
-      </form>
-    </div>
-  </section>
-
-  <!-- 4. WEITERFÜHRENDER HINWEIS -->
+  <!-- 3. WEITERFÜHRENDER HINWEIS -->
   <section class="content-section" style="padding-top: 0;">
     <div class="cta-banner reveal">
       <div>

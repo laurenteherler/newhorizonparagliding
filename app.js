@@ -75,7 +75,8 @@
     'Gleitflug + Foto/Video (180 €)': { slug: 'gleitflug-mit-foto-und-videopaket', durationMin: 90 },
     'Thermikflug (180 €)': { slug: 'thermikflug', durationMin: 90 },
     'Thermikflug + Foto/Video (220 €)': { slug: 'thermikflug-mit-foto-und-videopaket', durationMin: 100 },
-    'Couple- / Gruppenflug (auf Anfrage)': { slug: 'thermikflug', durationMin: 90 }
+    'Gruppenflug (auf Anfrage)': { slug: 'thermikflug', durationMin: 90 },
+    'Hike & Fly Tandem (ab 300 €)': { slug: 'hike-fly-tandem', durationMin: 180 }
   };
 
   let calDate = new Date();
@@ -135,7 +136,8 @@
                   <option value="Gleitflug + Foto/Video (180 €)">Gleitflug + Foto-/Videopaket (180 €)</option>
                   <option value="Thermikflug (180 €)">Thermikflug (180 €)</option>
                   <option value="Thermikflug + Foto/Video (220 €)">Thermikflug + Foto-/Videopaket (220 €)</option>
-                  <option value="Couple- / Gruppenflug (auf Anfrage)">Couple- / Gruppenflug (auf Anfrage)</option>
+                  <option value="Gruppenflug (auf Anfrage)">Gruppenflug (auf Anfrage)</option>
+                  <option value="Hike & Fly Tandem (ab 300 €)">Hike &amp; Fly Tandem (ab 300 €)</option>
                 </select>
               </div>
 
@@ -304,9 +306,10 @@
       dayMap = await fetchMonthSlots(slug, year, month);
       if (token !== activeLoadToken) return;
       const availCount = Object.keys(dayMap).length;
+      const durText = durationMin >= 120 && durationMin % 60 === 0 ? `${durationMin / 60} Std.` : `${durationMin} Min.`;
       setCalLiveStatus(
         availCount > 0
-          ? `${availCount} freie Tage im ${monthNames[month]} · Dauer ${durationMin} Min.`
+          ? `${availCount} freie Tage im ${monthNames[month]} · Dauer ${durText}`
           : `Keine freien Termine im ${monthNames[month]} – wähle den nächsten Monat`,
         false
       );
@@ -390,8 +393,10 @@
         select.value = hasAddon ? 'Gleitflug + Foto/Video (180 €)' : 'Gleitflug (140 €)';
       } else if (basePkg && basePkg.startsWith('Thermikflug')) {
         select.value = hasAddon ? 'Thermikflug + Foto/Video (220 €)' : 'Thermikflug (180 €)';
+      } else if (basePkg && basePkg.startsWith('Hike')) {
+        select.value = 'Hike & Fly Tandem (ab 300 €)';
       } else {
-        select.value = 'Couple- / Gruppenflug (auf Anfrage)';
+        select.value = 'Gruppenflug (auf Anfrage)';
       }
     }
 
@@ -542,9 +547,177 @@
   }
 
   /* ========================================================================
-     5. GUTSCHEIN GENERATOR (FLUG ODER WERTGUTSCHEIN ALS PDF)
+     5. GUTSCHEIN-MODAL (ÖFFNET SICH ERST BEIM KLICK IN DER FLUGKACHEL)
      ======================================================================== */
   let voucherMode = 'flight';
+  let voucherEventsBound = false;
+
+  function ensureVoucherModal() {
+    if (document.getElementById('voucherModal')) return;
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = `
+      <div class="modal-backdrop" id="voucherModal" aria-hidden="true">
+        <div class="modal-dialog voucher-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="voucherModalTitle">
+          <button type="button" class="modal-close" onclick="closeVoucherModal()" aria-label="Schließen">×</button>
+          <div class="section-kicker">Geschenkgutschein · Sofort als PDF</div>
+          <h2 class="section-title" id="voucherModalTitle" style="font-size: clamp(1.75rem, 3vw, 2.3rem); margin-bottom: 0.35rem;">Freiheit <em>verschenken</em></h2>
+          <p style="color: var(--text-muted); font-size: 0.92rem;">
+            Gestalte deinen Tandemflug- oder Wertgutschein und lade ihn direkt als druckfertiges PDF herunter.
+          </p>
+
+          <div class="voucher-modal-grid">
+            <div class="voucher-preview">
+              <div class="voucher-top">
+                <span>New Horizon Paragliding</span>
+                <span>Chiemgau · 3 Jahre gültig</span>
+              </div>
+              <h3 id="vPrevTitle">Thermikflug</h3>
+              <div class="voucher-recipient">Für: <span id="vPrevName">Lieblingsmensch</span></div>
+              <p id="vPrevMsg" class="voucher-msg-preview">
+                Ein unvergesslicher Tandemflug über den Chiemgauer Alpen!
+              </p>
+              <div class="voucher-meta">
+                <div>
+                  <strong>Fluggebiet:</strong><br />Kampenwand · Hochfelln · Hochries
+                </div>
+                <div class="voucher-price-tag" id="vPrevPrice">180 €</div>
+              </div>
+            </div>
+
+            <form class="voucher-form" id="voucherForm">
+              <div class="voucher-mode-tabs">
+                <button type="button" class="voucher-tab active" id="tabFlight" onclick="setVoucherMode('flight')">Kompletter Flug</button>
+                <button type="button" class="voucher-tab" id="tabAmount" onclick="setVoucherMode('amount')">Individueller Betrag</button>
+              </div>
+
+              <div id="voucherFlightFields" style="display: grid; gap: 0.9rem;">
+                <select id="vType" onchange="updateVoucherPreview()" aria-label="Flugpaket wählen">
+                  <option value="Gleitflug|140">Gleitflug (ca. 10–15 Min.) – 140 €</option>
+                  <option value="Thermikflug|180" selected>Thermikflug (ca. 20–30 Min.) – 180 €</option>
+                  <option value="Hike & Fly Tandem|300">Hike &amp; Fly Tandem – ab 300 €</option>
+                </select>
+                <label class="addon-toggle" style="margin-bottom: 0;">
+                  <span><input type="checkbox" id="vPhoto" onchange="updateVoucherPreview()" /> Foto- &amp; Videopaket dazubuchen</span>
+                  <span class="addon-price">+40 €</span>
+                </label>
+              </div>
+
+              <div id="voucherAmountFields" style="display: none; gap: 0.85rem;">
+                <div class="quick-amounts">
+                  <button type="button" class="quick-amt-btn" onclick="setCustomAmount(50)">50 €</button>
+                  <button type="button" class="quick-amt-btn" onclick="setCustomAmount(100)">100 €</button>
+                  <button type="button" class="quick-amt-btn" onclick="setCustomAmount(150)">150 €</button>
+                  <button type="button" class="quick-amt-btn" onclick="setCustomAmount(200)">200 €</button>
+                </div>
+                <input type="number" id="vCustomAmount" min="25" max="1000" step="5" value="100" placeholder="Wunschbetrag in €" oninput="updateVoucherPreview()" aria-label="Wunschbetrag in Euro" />
+              </div>
+
+              <input type="text" id="vRecipient" placeholder="Name des Beschenkten" oninput="updateVoucherPreview()" required />
+              <input type="text" id="vMessage" placeholder="Persönliche Grußbotschaft (optional)" oninput="updateVoucherPreview()" />
+              <input type="email" id="vEmail" placeholder="Deine E-Mail für Rechnung &amp; Aktivierung" required />
+
+              <button type="submit" class="btn-primary">Gutschein als PDF herunterladen</button>
+              <div class="form-status" id="voucherStatus">Dein PDF-Gutschein wurde erstellt und heruntergeladen!</div>
+            </form>
+          </div>
+        </div>
+      </div>
+    `;
+    document.body.appendChild(wrapper.firstElementChild);
+  }
+
+  function bindVoucherModalEvents() {
+    if (voucherEventsBound) return;
+    const modal = document.getElementById('voucherModal');
+    const voucherForm = document.getElementById('voucherForm');
+    if (!modal || !voucherForm) return;
+    voucherEventsBound = true;
+
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) window.closeVoucherModal();
+    });
+
+    voucherForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!window.jspdf || !window.jspdf.jsPDF) {
+        alert('PDF-Bibliothek wird noch geladen – bitte kurz warten und erneut klicken.');
+        return;
+      }
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a5' });
+      const data = getVoucherData();
+      const code = 'NH-' + Math.floor(100000 + Math.random() * 900000);
+
+      doc.setFillColor(13, 22, 38);
+      doc.rect(0, 0, 210, 148, 'F');
+      doc.setDrawColor(232, 150, 84);
+      doc.setLineWidth(1.1);
+      doc.rect(10, 10, 190, 128);
+      doc.setDrawColor(59, 130, 246);
+      doc.setLineWidth(0.35);
+      doc.rect(13, 13, 184, 122);
+
+      doc.setTextColor(245, 186, 125);
+      doc.setFontSize(10.5);
+      doc.text('NEW HORIZON PARAGLIDING  |  CHIEMGAUER ALPEN', 20, 26);
+      doc.setTextColor(250, 246, 240);
+      doc.setFontSize(28);
+      doc.text('FLUGGUTSCHEIN', 20, 44);
+      doc.setTextColor(232, 150, 84);
+      doc.setFontSize(18);
+      doc.text(data.title, 20, 56);
+      doc.setTextColor(245, 240, 232);
+      doc.setFontSize(14);
+      doc.text(`Für: ${data.recipient}`, 20, 74);
+      doc.setTextColor(203, 213, 225);
+      doc.setFontSize(11);
+      doc.text(doc.splitTextToSize(data.message, 170), 20, 86);
+      doc.setDrawColor(245, 186, 125);
+      doc.setLineWidth(0.25);
+      doc.line(20, 110, 190, 110);
+      doc.setFontSize(10);
+      doc.setTextColor(220, 228, 238);
+      doc.text('Fluggebiete: Kampenwand · Hochfelln · Hochries', 20, 120);
+      doc.text(`Gutschein-Code: ${code}  |  Wert: ${data.total} EUR  |  3 Jahre gültig`, 20, 128);
+
+      doc.save(`Gutschein-New-Horizon-${data.recipient.replace(/\s+/g, '-')}.pdf`);
+      const statusEl = document.getElementById('voucherStatus');
+      if (statusEl) statusEl.style.display = 'block';
+    });
+  }
+
+  window.openVoucherModal = function (preset, addonId) {
+    ensureVoucherModal();
+    bindVoucherModalEvents();
+    const modal = document.getElementById('voucherModal');
+    const vType = document.getElementById('vType');
+    const vPhoto = document.getElementById('vPhoto');
+    const statusEl = document.getElementById('voucherStatus');
+    const addonEl = addonId ? document.getElementById(addonId) : null;
+
+    if (statusEl) statusEl.style.display = 'none';
+
+    if (preset === 'amount') {
+      window.setVoucherMode('amount');
+    } else {
+      if (vType && preset) vType.value = preset;
+      if (vPhoto) vPhoto.checked = Boolean(addonEl && addonEl.checked);
+      window.setVoucherMode('flight');
+    }
+
+    if (modal) {
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+  };
+
+  window.closeVoucherModal = function () {
+    const modal = document.getElementById('voucherModal');
+    if (modal) {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+    }
+  };
 
   window.setVoucherMode = function (mode) {
     voucherMode = mode;
@@ -989,59 +1162,11 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') window.closeBookingModal();
+      if (e.key === 'Escape') {
+        window.closeBookingModal();
+        window.closeVoucherModal();
+      }
     });
-
-    // PDF-Gutschein erzeugen
-    const voucherForm = document.getElementById('voucherForm');
-    if (voucherForm) {
-      voucherForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        if (!window.jspdf || !window.jspdf.jsPDF) {
-          alert('PDF-Bibliothek wird noch geladen – bitte kurz warten und erneut klicken.');
-          return;
-        }
-        const { jsPDF } = window.jspdf;
-        const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a5' });
-        const data = getVoucherData();
-        const code = 'NH-' + Math.floor(100000 + Math.random() * 900000);
-
-        doc.setFillColor(13, 22, 38);
-        doc.rect(0, 0, 210, 148, 'F');
-        doc.setDrawColor(232, 150, 84);
-        doc.setLineWidth(1.1);
-        doc.rect(10, 10, 190, 128);
-        doc.setDrawColor(59, 130, 246);
-        doc.setLineWidth(0.35);
-        doc.rect(13, 13, 184, 122);
-
-        doc.setTextColor(245, 186, 125);
-        doc.setFontSize(10.5);
-        doc.text('NEW HORIZON PARAGLIDING  |  CHIEMGAUER ALPEN', 20, 26);
-        doc.setTextColor(250, 246, 240);
-        doc.setFontSize(28);
-        doc.text('FLUGGUTSCHEIN', 20, 44);
-        doc.setTextColor(232, 150, 84);
-        doc.setFontSize(18);
-        doc.text(data.title, 20, 56);
-        doc.setTextColor(245, 240, 232);
-        doc.setFontSize(14);
-        doc.text(`Für: ${data.recipient}`, 20, 74);
-        doc.setTextColor(203, 213, 225);
-        doc.setFontSize(11);
-        doc.text(doc.splitTextToSize(data.message, 170), 20, 86);
-        doc.setDrawColor(245, 186, 125);
-        doc.setLineWidth(0.25);
-        doc.line(20, 110, 190, 110);
-        doc.setFontSize(10);
-        doc.setTextColor(220, 228, 238);
-        doc.text('Fluggebiete: Kampenwand · Hochfelln · Hochries', 20, 120);
-        doc.text(`Gutschein-Code: ${code}  |  Wert: ${data.total} EUR  |  3 Jahre gültig`, 20, 128);
-
-        doc.save(`Gutschein-New-Horizon-${data.recipient.replace(/\s+/g, '-')}.pdf`);
-        document.getElementById('voucherStatus').style.display = 'block';
-      });
-    }
 
     // FAQ Akkordeon
     const faqItems = document.querySelectorAll('.faq-item');
