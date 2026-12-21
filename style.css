@@ -152,62 +152,36 @@ img {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.75rem;
   text-decoration: none;
   color: var(--text-main);
-  transition: color 0.3s ease;
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-.brand-mark {
-  width: 40px;
-  height: 40px;
-  border-radius: 12px;
-  background: linear-gradient(145deg, #2772e8 0%, #113a86 68%, #0c224d 100%);
-  border: 1px solid rgba(245, 186, 125, 0.42);
-  color: #fff;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 8px 22px rgba(24, 88, 204, 0.34);
-  position: relative;
-  overflow: hidden;
+.brand:hover {
+  transform: translateY(-1px);
+  opacity: 0.94;
 }
 
-.brand-mark::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 80% 15%, rgba(245, 186, 125, 0.45), transparent 58%);
-  pointer-events: none;
+.brand-logo {
+  height: 54px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 12px rgba(6, 10, 18, 0.35));
 }
 
-.brand-mark svg {
-  width: 24px;
-  height: 24px;
-  position: relative;
-  z-index: 1;
+.navbar.scrolled .brand-logo {
+  height: 46px;
+  filter: none;
 }
 
-.brand-text {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.08;
-}
+/* Automatische Logo-Umschaltung: hell über dunklem Hero & im Nachtmodus, Original-Blau/Orange im Tagmodus */
+.brand-logo-dark { display: none; }
+.brand-logo-light { display: block; }
 
-.brand-text strong {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-}
-
-.brand-text span {
-  font-family: var(--font-mono);
-  font-size: 0.64rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--text-muted);
-}
+html[data-theme="light"] .navbar.scrolled .brand-logo-dark { display: block; }
+html[data-theme="light"] .navbar.scrolled .brand-logo-light { display: none; }
 
 .nav-right {
   display: flex;
@@ -1048,12 +1022,19 @@ html.js-anim .reveal:not(.is-visible) {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 1.5rem;
+  gap: 1rem;
+  margin-bottom: 1.4rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: #f5ba7d;
+}
+
+.voucher-logo {
+  height: 42px;
+  width: auto;
+  display: block;
 }
 
 .voucher-preview h3 {
@@ -2251,10 +2232,23 @@ footer {
 .footer-brand {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  flex-wrap: wrap;
+  gap: 0.9rem;
   font-weight: 600;
   color: var(--text-main);
 }
+
+.footer-logo {
+  height: 38px;
+  width: auto;
+  display: block;
+}
+
+.footer-logo-dark { display: block; }
+.footer-logo-light { display: none; }
+
+html[data-theme="dark"] .footer-logo-dark { display: none; }
+html[data-theme="dark"] .footer-logo-light { display: block; }
 
 .footer-nav {
   display: flex;
@@ -2314,12 +2308,9 @@ footer {
 }
 
 @media (max-width: 768px) {
-  .navbar { padding: 0.8rem 1rem; }
-  .brand { gap: 0.55rem; }
-  .brand-mark { width: 34px; height: 34px; border-radius: 10px; }
-  .brand-mark svg { width: 20px; height: 20px; }
-  .brand-text strong { font-size: 1rem; letter-spacing: 0.04em; }
-  .brand-text span { font-size: 0.56rem; letter-spacing: 0.1em; }
+  .navbar { padding: 0.75rem 1rem; }
+  .brand-logo { height: 40px; }
+  .navbar.scrolled .brand-logo { height: 36px; }
   .nav-right { gap: 0.45rem; }
   .theme-toggle { padding: 0.38rem 0.65rem; font-size: 0.66rem; }
   .menu-btn { width: 36px; height: 36px; font-size: 1.1rem; }

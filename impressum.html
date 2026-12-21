@@ -9,24 +9,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
   <!-- NAVIGATION -->
   <header class="navbar" id="navbar">
-    <a href="index.html" class="brand">
-      <div class="brand-mark" aria-hidden="true">
-        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3.5 13.5C6.5 6.8 21.5 6.8 24.5 13.5" />
-          <path d="M6.8 12.6L14 21.5L21.2 12.6" stroke-width="1.35" opacity="0.82" />
-          <circle cx="14" cy="22.3" r="1.4" fill="currentColor" stroke="none" />
-        </svg>
-      </div>
-      <div class="brand-text">
-        <strong>New Horizon</strong>
-        <span>Paragliding · Chiemgau</span>
-      </div>
+    <a href="index.html" class="brand" aria-label="New Horizon Paragliding – Startseite">
+      <img src="logo.png" alt="New Horizon Paragliding" class="brand-logo brand-logo-dark" />
+      <img src="logo-light.png" alt="New Horizon Paragliding" class="brand-logo brand-logo-light" />
     </a>
 
     <div class="nav-right">
@@ -146,7 +139,11 @@
 
   <!-- FOOTER -->
   <footer>
-    <span class="footer-brand">© 2026 New Horizon Paragliding · Kampenwand · Hochfelln · Hochries</span>
+    <div class="footer-brand">
+      <img src="logo.png" alt="New Horizon Paragliding" class="footer-logo footer-logo-dark" />
+      <img src="logo-light.png" alt="New Horizon Paragliding" class="footer-logo footer-logo-light" />
+      <span>© 2026 New Horizon Paragliding · Kampenwand · Hochfelln · Hochries</span>
+    </div>
     <nav class="footer-nav" aria-label="Footer-Navigation">
       <a href="index.html">Tandemflüge</a>
       <a href="ueber-mich.html">Über mich</a>

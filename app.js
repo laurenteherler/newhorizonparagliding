@@ -568,7 +568,7 @@
           <div class="voucher-modal-grid">
             <div class="voucher-preview">
               <div class="voucher-top">
-                <span>New Horizon Paragliding</span>
+                <img src="logo-light.png" alt="New Horizon Paragliding" class="voucher-logo" />
                 <span>Chiemgau · 3 Jahre gültig</span>
               </div>
               <h3 id="vPrevTitle">Thermikflug</h3>
