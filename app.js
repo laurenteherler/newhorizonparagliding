@@ -94,10 +94,10 @@
       <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
         <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
           <button type="button" class="modal-close" onclick="closeBookingModal()" aria-label="Schließen">×</button>
-          <div class="section-kicker">Terminwunsch · Bis zu 3 Wunschtermine wählbar</div>
-          <h2 class="section-title" id="modalTitle" style="font-size: clamp(1.75rem, 3vw, 2.3rem); margin-bottom: 0.35rem;">Wähle deine <em>3 Wunschtermine</em></h2>
+          <div class="section-kicker">Terminwunsch · 1 Haupttermin + bis zu 2 Alternativen</div>
+          <h2 class="section-title" id="modalTitle" style="font-size: clamp(1.75rem, 3vw, 2.3rem); margin-bottom: 0.35rem;">Wähle deine <em>Wunschtermine</em></h2>
           <p style="color: var(--text-muted); font-size: 0.92rem;">
-            Wähle im Live-Kalender bis zu <strong>3 freie Wunschtermine</strong> (Tag &amp; Uhrzeit) – so finden wir wetter- und windabhängig garantiert den besten Flugtag.
+            Der <strong>zeitlich früheste gewählte Termin</strong> wird direkt im Kalender reserviert – bis zu <strong>2 spätere Alternativtermine</strong> vermerken wir in der Beschreibung für unseren Wettercheck.
           </p>
 
           <div class="modal-grid">
@@ -124,7 +124,7 @@
               </div>
 
               <div class="selected-dates-box" id="selectedDatesBox">
-                <span style="font-size: 0.82rem; color: var(--text-muted);">Noch keine Wunschtermine ausgewählt (max. 3)</span>
+                <span style="font-size: 0.82rem; color: var(--text-muted);">Noch kein Termin ausgewählt (1 Haupttermin + bis zu 2 Alternativen)</span>
               </div>
             </div>
 
@@ -229,12 +229,14 @@
     const box = document.getElementById('selectedDatesBox');
     if (!box) return;
     if (selectedSlots.length === 0) {
-      box.innerHTML = '<span style="font-size:0.82rem;color:var(--text-muted);">Noch keine Wunschtermine ausgewählt (max. 3)</span>';
+      box.innerHTML = '<span style="font-size:0.82rem;color:var(--text-muted);">Noch kein Termin ausgewählt (1 Haupttermin + bis zu 2 Alternativen)</span>';
       return;
     }
-    box.innerHTML = selectedSlots.map((slot, i) =>
-      `<span class="date-chip">Wunsch ${i + 1}: ${formatGermanDate(slot.dateIso)} · ${slot.timeLabel} <button type="button" onclick="removeSlot('${slot.start}')" aria-label="Termin entfernen">×</button></span>`
-    ).join('');
+    box.innerHTML = selectedSlots.map((slot, i) => {
+      const label = i === 0 ? 'Haupttermin' : `Alternative ${i}`;
+      const cls = i === 0 ? 'date-chip is-primary' : 'date-chip';
+      return `<span class="${cls}">${label}: ${formatGermanDate(slot.dateIso)} · ${slot.timeLabel} <button type="button" onclick="removeSlot('${slot.start}')" aria-label="Termin entfernen">×</button></span>`;
+    }).join('');
   }
 
   function renderTimeSlotsPanel(dayMap) {
@@ -267,12 +269,13 @@
     if (exists) {
       selectedSlots = selectedSlots.filter((s) => s.start !== slot.start);
     } else if (selectedSlots.length < 3) {
+      // Chronologisch sortieren: der zeitlich früheste Termin ist immer der Haupttermin (im Kalender geblockt)
       selectedSlots.push(slot);
-      selectedSlots.sort((a, b) => a.start.localeCompare(b.start));
+      selectedSlots.sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime());
     } else {
       const status = document.getElementById('modalStatus');
       if (status) {
-        status.textContent = 'Es sind bereits 3 Wunschtermine gewählt – entferne zuerst einen, um einen anderen zu wählen.';
+        status.textContent = 'Es sind bereits 1 Haupttermin und 2 Alternativen gewählt – entferne zuerst einen Termin, um einen anderen zu wählen.';
         status.classList.add('is-error');
         status.style.display = 'block';
       }
@@ -458,90 +461,90 @@
       const persons = document.getElementById('modalPersons').value || '1';
       const note = document.getElementById('modalNote').value.trim();
       const slug = getActiveCalSlug();
-      const allFormatted = selectedSlots.map((s) => `${formatGermanDate(s.dateIso)} (${s.timeLabel} Uhr)`).join(', ');
+
+      // Sicherstellen, dass immer der zeitlich früheste Termin als Haupttermin an Cal.com gesendet wird
+      selectedSlots.sort((a, b) => new Date(a.start).getTime() - new Date(b.start).getTime());
+      const primarySlot = selectedSlots[0];
+      const altSlots = selectedSlots.slice(1);
+      const primaryFormatted = `${formatGermanDate(primarySlot.dateIso)} (${primarySlot.timeLabel} Uhr)`;
+
+      const notesLines = [
+        `Haupttermin (im Kalender reserviert): ${primaryFormatted}`
+      ];
+      if (altSlots.length > 0) {
+        altSlots.forEach((alt, idx) => {
+          notesLines.push(`Alternativtermin ${idx + 1}: ${formatGermanDate(alt.dateIso)} (${alt.timeLabel} Uhr)`);
+        });
+      } else {
+        notesLines.push('Alternativtermine: keine angegeben');
+      }
+      notesLines.push(`Flugpaket: ${pkgLabel}`);
+      notesLines.push(`Personen: ${persons}`);
+      if (note) notesLines.push(`Nachricht: ${note}`);
+
+      const payload = {
+        start: primarySlot.start,
+        eventTypeSlug: slug,
+        username: CAL_USERNAME,
+        attendee: {
+          name,
+          email,
+          timeZone: CAL_TZ,
+          language: 'de'
+        },
+        bookingFieldsResponses: {
+          notes: notesLines.join('\n')
+        }
+      };
 
       submitBtn.disabled = true;
       const origBtnText = submitBtn.textContent;
-      submitBtn.textContent = `Übertrage ${selectedSlots.length} Wunschtermin${selectedSlots.length > 1 ? 'e' : ''}…`;
+      submitBtn.textContent = 'Reservierung wird übertragen…';
       status.style.display = 'none';
       status.classList.remove('is-error');
 
-      const succeeded = [];
-      const failed = [];
-
-      for (let i = 0; i < selectedSlots.length; i++) {
-        const slot = selectedSlots[i];
-        const notesLines = [
-          `Wunschtermin ${i + 1} von ${selectedSlots.length}`,
-          `Alle gewählten Wunschtermine: ${allFormatted}`,
-          `Flugpaket: ${pkgLabel}`,
-          `Personen: ${persons}`
-        ];
-        if (note) notesLines.push(`Nachricht: ${note}`);
-
-        const payload = {
-          start: slot.start,
-          eventTypeSlug: slug,
-          username: CAL_USERNAME,
-          attendee: {
-            name,
-            email,
-            timeZone: CAL_TZ,
-            language: 'de'
+      let ok = false;
+      let errMsg = '';
+      try {
+        const res = await fetch(`${CAL_API_BASE}/bookings`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'cal-api-version': '2024-08-13'
           },
-          bookingFieldsResponses: {
-            notes: notesLines.join('\n')
-          }
-        };
-
-        try {
-          const res = await fetch(`${CAL_API_BASE}/bookings`, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              'cal-api-version': '2024-08-13'
-            },
-            body: JSON.stringify(payload)
-          });
-          if (res.ok) {
-            succeeded.push(slot);
-          } else {
-            let errMsg = `HTTP ${res.status}`;
-            try {
-              const errJson = await res.json();
-              errMsg = (errJson.error && errJson.error.message) || errJson.message || errMsg;
-            } catch (_) {}
-            failed.push({ slot, errMsg });
-          }
-        } catch (_) {
-          failed.push({ slot, errMsg: 'Netzwerkfehler' });
+          body: JSON.stringify(payload)
+        });
+        if (res.ok) {
+          ok = true;
+        } else {
+          errMsg = `HTTP ${res.status}`;
+          try {
+            const errJson = await res.json();
+            errMsg = (errJson.error && errJson.error.message) || errJson.message || errMsg;
+          } catch (_) {}
         }
+      } catch (_) {
+        errMsg = 'Netzwerkfehler';
       }
 
       submitBtn.disabled = false;
       submitBtn.textContent = origBtnText;
-
       Object.keys(monthSlotsCache).forEach((k) => delete monthSlotsCache[k]);
 
-      if (failed.length === 0) {
-        const listTxt = succeeded.map((s) => `${formatGermanDate(s.dateIso)} (${s.timeLabel} Uhr)`).join(', ');
-        status.textContent = `Vielen Dank, ${name}! Alle ${succeeded.length} Wunschtermin${succeeded.length > 1 ? 'e' : ''} (${listTxt}) wurden erfolgreich übermittelt – ich melde mich kurzfristig nach dem Wettercheck bei dir.`;
+      if (ok) {
+        const altSummary = altSlots.length > 0
+          ? ` (Alternativen vermerkt: ${altSlots.map((s) => `${formatGermanDate(s.dateIso)} ${s.timeLabel} Uhr`).join(', ')})`
+          : '';
+        status.textContent = `Vielen Dank, ${name}! Dein Haupttermin am ${primaryFormatted} wurde im Kalender reserviert${altSummary} – du erhältst eine Bestätigungsmail und ich melde mich vorab nach dem Wettercheck bei dir.`;
         status.classList.remove('is-error');
         status.style.display = 'block';
         selectedSlots = [];
         renderCalendar();
-      } else if (succeeded.length > 0) {
-        const okTxt = succeeded.map((s) => `${formatGermanDate(s.dateIso)} (${s.timeLabel} Uhr)`).join(', ');
-        const failTxt = failed.map((f) => `${formatGermanDate(f.slot.dateIso)} (${f.slot.timeLabel} Uhr)`).join(', ');
-        status.textContent = `Übermittelt: ${okTxt}. Nicht mehr verfügbar: ${failTxt} – bitte wähle dafür ggf. eine andere Uhrzeit.`;
-        status.classList.add('is-error');
-        status.style.display = 'block';
-        selectedSlots = failed.map((f) => f.slot);
-        renderCalendar();
       } else {
-        status.textContent = `Die Anfrage konnte leider nicht übertragen werden (${failed[0].errMsg}). Bitte wähle einen anderen freien Termin oder versuche es kurz darauf erneut.`;
+        status.textContent = `Der Haupttermin konnte leider nicht reserviert werden (${errMsg}). Bitte wähle eine andere freie Uhrzeit oder versuche es kurz darauf erneut.`;
         status.classList.add('is-error');
         status.style.display = 'block';
+        renderCalendar();
       }
     });
   }

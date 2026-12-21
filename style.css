@@ -2192,6 +2192,12 @@ html.js-ready .ablauf-track { height: 480vh; }
   font-weight: 600;
 }
 
+.date-chip.is-primary {
+  background: var(--sundowner-glow);
+  color: var(--sundowner-gold);
+  border: 1px solid rgba(226, 135, 67, 0.32);
+}
+
 .date-chip button {
   border: none;
   background: none;
