@@ -1626,7 +1626,7 @@
     }
 
     /* ==========================================================================
-       CAL.COM BUCHUNGS-MODAL (LAZY-LOADED EMBED)
+       BUCHUNGS-MODAL — EIGENER KALENDER MIT CAL.COM API v2 IM HINTERGRUND (3 WUNSCHTERMINE)
        ========================================================================== */
     .modal-backdrop {
       position: fixed;
@@ -1637,7 +1637,7 @@
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 1.1rem;
+      padding: 1.2rem;
     }
 
     .modal-backdrop.open { display: flex; }
@@ -1645,14 +1645,12 @@
     .modal-dialog {
       background: var(--bg-surface);
       border: 1px solid var(--border-strong);
-      border-radius: 26px;
+      border-radius: 28px;
       width: 100%;
-      max-width: 1020px;
-      max-height: 94vh;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      padding: clamp(1.2rem, 2.5vw, 1.8rem);
+      max-width: 920px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: clamp(1.25rem, 2.6vw, 1.95rem);
       box-shadow: 0 36px 90px rgba(0, 0, 0, 0.55);
       position: relative;
     }
@@ -1680,113 +1678,233 @@
       transform: rotate(90deg);
     }
 
-    .cal-modal-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-end;
-      gap: 0.9rem;
-      padding-right: 3rem;
-      margin-bottom: 1rem;
+    .modal-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 1.6rem;
+      margin-top: 1.05rem;
+      align-items: start;
     }
 
-    .cal-modal-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin-bottom: 0.95rem;
-    }
-
-    .cal-type-tabs {
-      display: inline-flex;
-      flex-wrap: wrap;
-      gap: 0.35rem;
+    .calendar-widget {
       background: var(--bg-elevated);
-      padding: 0.3rem;
-      border-radius: 999px;
       border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 1rem 1.1rem;
     }
 
-    .cal-type-tab {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-family: var(--font-body);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.45rem 0.95rem;
-      border-radius: 999px;
-      cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease;
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.55rem;
     }
 
-    .cal-type-tab.active {
-      background: linear-gradient(135deg, #e58742, #c96223);
-      color: #fff;
+    .cal-header strong {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 700;
     }
 
-    .cal-external-link {
+    .cal-live-status {
       font-family: var(--font-mono);
-      font-size: 0.75rem;
+      font-size: 0.69rem;
       color: var(--text-muted);
-      text-decoration: none;
-      padding: 0.42rem 0.85rem;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      transition: border-color 0.2s ease, color 0.2s ease;
-    }
-
-    .cal-external-link:hover {
-      border-color: var(--sundowner-gold);
-      color: var(--sundowner-gold);
-    }
-
-    .cal-addon-pill {
-      display: none;
+      margin-bottom: 0.65rem;
+      display: flex;
       align-items: center;
       gap: 0.45rem;
-      padding: 0.36rem 0.82rem;
+    }
+
+    .cal-live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #22c55e;
+      flex-shrink: 0;
+    }
+
+    .cal-live-dot.loading {
+      background: var(--sundowner-amber);
+      animation: pulseDot 1s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 1; }
+    }
+
+    .cal-nav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      cursor: pointer;
+      font-weight: 700;
+      transition: border-color 0.2s ease;
+    }
+
+    .cal-nav-btn:hover { border-color: var(--sundowner-gold); }
+
+    .cal-weekdays, .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.3rem;
+      text-align: center;
+    }
+
+    .cal-weekdays span {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding-bottom: 0.3rem;
+    }
+
+    .cal-day {
+      aspect-ratio: 1.32;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      position: relative;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.15s ease;
+    }
+
+    .cal-day:hover:not(:disabled) {
+      border-color: var(--wing-blue);
+      transform: translateY(-1px);
+    }
+
+    .cal-day:disabled {
+      opacity: 0.24;
+      cursor: not-allowed;
+      background: transparent;
+    }
+
+    .cal-day.has-slots::after {
+      content: "";
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--sundowner-gold);
+    }
+
+    .cal-day.focused {
+      border-color: var(--wing-blue);
+      box-shadow: 0 0 0 2px var(--wing-blue-soft);
+    }
+
+    .cal-day.selected {
+      background: linear-gradient(135deg, #e58742, #c96223);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 6px 14px rgba(201, 98, 35, 0.34);
+    }
+
+    .cal-day.selected::after {
+      background: #fff;
+    }
+
+    /* Uhrzeiten-Auswahl für den angeklickten Tag */
+    .cal-slots-panel {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .cal-slots-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.48rem;
+    }
+
+    .cal-slots-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .slot-time-btn {
+      padding: 0.38rem 0.72rem;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+    }
+
+    .slot-time-btn:hover {
+      border-color: var(--sundowner-gold);
+    }
+
+    .slot-time-btn.selected {
+      background: linear-gradient(135deg, #e58742, #c96223);
+      color: #fff;
+      border-color: transparent;
+    }
+
+    .selected-dates-box {
+      margin-top: 0.75rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .date-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.32rem 0.7rem;
       border-radius: 999px;
       background: var(--wing-blue-soft);
       color: var(--wing-blue);
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       font-weight: 600;
     }
 
-    .cal-addon-pill.visible { display: inline-flex; }
-
-    .cal-frame-wrap {
-      position: relative;
-      width: 100%;
-      height: min(640px, 68vh);
-      border-radius: 18px;
-      overflow: hidden;
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-elevated);
+    .date-chip button {
+      border: none;
+      background: none;
+      color: inherit;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.95rem;
+      line-height: 1;
     }
 
-    .cal-frame-loading {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      z-index: 0;
-      pointer-events: none;
+    .form-status.is-error {
+      color: #ef4444;
+      background: rgba(239, 68, 68, 0.12);
+      border-color: rgba(239, 68, 68, 0.3);
     }
 
-    .cal-frame-wrap iframe {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      height: 100%;
-      border: 0;
+    .modal-form label.field-label {
       display: block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
     }
 
     /* ==========================================================================
@@ -2001,6 +2119,33 @@
 
       .ablauf-step-nav {
         display: none;
+      }
+
+      .modal-backdrop {
+        padding: 0.65rem;
+      }
+
+      .modal-dialog {
+        padding: 1.15rem;
+        border-radius: 22px;
+      }
+
+      .modal-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.15rem;
+      }
+
+      .modal-grid > * {
+        min-width: 0;
+      }
+
+      .calendar-widget {
+        padding: 0.85rem;
+      }
+
+      .cal-day {
+        aspect-ratio: 1.15;
+        font-size: 0.78rem;
       }
     }
 
@@ -2519,38 +2664,68 @@
   </footer>
 
   <!-- ========================================================================
-       CAL.COM BUCHUNGS-MODAL (NEW-HORIZON-PARAGLIDING)
+       INTERAKTIVES BUCHUNGS-MODAL — CAL.COM API v2 IM HINTERGRUND (3 WUNSCHTERMINE)
        ======================================================================== -->
   <div class="modal-backdrop" id="bookingModal" aria-hidden="true">
     <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
       <button type="button" class="modal-close" onclick="closeBookingModal()" aria-label="Schließen">×</button>
+      <div class="section-kicker">Terminwunsch · Bis zu 3 Wunschtermine wählbar</div>
+      <h2 class="section-title" id="modalTitle" style="font-size: clamp(1.75rem, 3vw, 2.3rem); margin-bottom: 0.35rem;">Wähle deine <em>3 Wunschtermine</em></h2>
+      <p style="color: var(--text-muted); font-size: 0.92rem;">
+        Wähle im Live-Kalender bis zu <strong>3 freie Wunschtermine</strong> (Tag &amp; Uhrzeit) – so finden wir wetter- und windabhängig garantiert den besten Flugtag.
+      </p>
 
-      <div class="cal-modal-header">
+      <div class="modal-grid">
         <div>
-          <div class="section-kicker" style="margin-bottom: 0.35rem;">Online-Terminbuchung · Cal.com</div>
-          <h2 class="section-title" id="modalTitle" style="font-size: clamp(1.55rem, 2.6vw, 2.05rem); margin-bottom: 0;">Wähle deinen <em>Flugtermin</em></h2>
-        </div>
-        <span class="cal-addon-pill" id="calAddonPill">✦ Inkl. Foto- &amp; Videopaket (+40 €)</span>
-      </div>
+          <div class="calendar-widget">
+            <div class="cal-header">
+              <button type="button" class="cal-nav-btn" onclick="changeMonth(-1)" aria-label="Vorheriger Monat">‹</button>
+              <strong id="calMonthLabel">Monat Jahr</strong>
+              <button type="button" class="cal-nav-btn" onclick="changeMonth(1)" aria-label="Nächster Monat">›</button>
+            </div>
+            <div class="cal-live-status" id="calLiveStatus">
+              <span class="cal-live-dot loading" id="calLiveDot"></span>
+              <span id="calLiveText">Freie Termine werden live geladen…</span>
+            </div>
+            <div class="cal-weekdays">
+              <span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span>
+            </div>
+            <div class="cal-days" id="calDays"></div>
 
-      <div class="cal-modal-toolbar">
-        <div class="cal-type-tabs" role="tablist" aria-label="Flugpaket im Kalender">
-          <button type="button" class="cal-type-tab active" data-cal-slug="" onclick="switchCalEvent('')">Alle Flüge</button>
-          <button type="button" class="cal-type-tab" data-cal-slug="gleitflug" onclick="switchCalEvent('gleitflug')">Gleitflug</button>
-          <button type="button" class="cal-type-tab" data-cal-slug="thermikflug" onclick="switchCalEvent('thermikflug')">Thermikflug</button>
-        </div>
-        <a href="https://cal.com/new-horizon-paragliding" id="calExternalLink" class="cal-external-link" target="_blank" rel="noopener noreferrer">
-          Direkt bei Cal.com öffnen ↗
-        </a>
-      </div>
+            <div class="cal-slots-panel" id="calSlotsPanel">
+              <div class="cal-slots-title" id="calSlotsTitle">Tag anklicken, um freie Uhrzeiten zu sehen</div>
+              <div class="cal-slots-grid" id="calSlotsGrid"></div>
+            </div>
+          </div>
 
-      <div class="cal-frame-wrap">
-        <div class="cal-frame-loading">Cal.com Kalender wird geladen…</div>
-        <iframe
-          id="calBookingFrame"
-          title="Terminbuchung New Horizon Paragliding (Cal.com)"
-          allow="payment"
-        ></iframe>
+          <div class="selected-dates-box" id="selectedDatesBox">
+            <span style="font-size: 0.82rem; color: var(--text-muted);">Noch keine Wunschtermine ausgewählt (max. 3)</span>
+          </div>
+        </div>
+
+        <form class="modal-form" id="modalBookingForm">
+          <div>
+            <label class="field-label" for="modalPackage">Flugpaket</label>
+            <select id="modalPackage" onchange="onModalPackageChange()" required>
+              <option value="Gleitflug (140 €)">Gleitflug (140 €)</option>
+              <option value="Gleitflug + Foto/Video (180 €)">Gleitflug + Foto-/Videopaket (180 €)</option>
+              <option value="Thermikflug (180 €)">Thermikflug (180 €)</option>
+              <option value="Thermikflug + Foto/Video (220 €)">Thermikflug + Foto-/Videopaket (220 €)</option>
+              <option value="Couple- / Gruppenflug (auf Anfrage)">Couple- / Gruppenflug (auf Anfrage)</option>
+            </select>
+          </div>
+
+          <input type="text" id="modalName" placeholder="Dein Name" required />
+          <input type="email" id="modalEmail" placeholder="Deine E-Mail" required />
+          <div>
+            <label class="field-label" for="modalPersons">Anzahl Personen</label>
+            <input type="number" id="modalPersons" min="1" max="12" value="1" placeholder="Anzahl Personen" />
+          </div>
+          <textarea rows="3" id="modalNote" placeholder="Nachricht (z. B. Wunschberg, Fragen, Handynummer…)"></textarea>
+
+          <button type="submit" class="btn-primary" id="modalSubmitBtn">Wunschtermine verbindlich anfragen</button>
+          <div class="form-status" id="modalStatus"></div>
+        </form>
       </div>
     </div>
   </div>
@@ -2603,71 +2778,260 @@
     };
 
     /* ========================================================================
-       4. CAL.COM KALENDER-INTEGRATION (https://cal.com/new-horizon-paragliding)
+       4. EIGENER KALENDER + CAL.COM API v2 IM HINTERGRUND (LÖSUNGSWEG 1B)
+          Liest freie Slots live aus Cal.com und sendet bis zu 3 Wunschtermine
+          als einzelne Terminanfragen im Hintergrund an Cal.com.
        ======================================================================== */
-    const CAL_BASE_URL = 'https://cal.com/new-horizon-paragliding';
-    let activeCalSlug = '';
-    let activeCalPhotoAddon = false;
+    const CAL_USERNAME = 'new-horizon-paragliding';
+    const CAL_API_BASE = 'https://api.cal.com/v2';
+    const CAL_TZ = 'Europe/Berlin';
+    const monthNames = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 
-    function buildCalUrl(slug, hasPhotoAddon, forEmbed) {
-      const base = slug ? `${CAL_BASE_URL}/${slug}` : CAL_BASE_URL;
-      const target = forEmbed ? `${base}/embed` : base;
-      const params = new URLSearchParams();
-      if (forEmbed) {
-        params.set('embed', 'true');
-        params.set('layout', 'month_view');
-        const currentTheme = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-        params.set('theme', currentTheme);
-      }
-      if (hasPhotoAddon) {
-        params.set('notes', 'Foto- & Videopaket (+40 €) gewünscht');
-      }
-      const qs = params.toString();
-      return qs ? `${target}?${qs}` : target;
+    let calDate = new Date();
+    calDate.setDate(1);
+    let focusedDateIso = null;
+    let selectedSlots = []; // [{ dateIso, start, timeLabel }] (max 3)
+    const monthSlotsCache = {}; // key: `${slug}|${YYYY-MM}` -> { 'YYYY-MM-DD': [{ start, timeLabel }] }
+    let activeLoadToken = 0;
+
+    function getActiveCalSlug() {
+      const sel = document.getElementById('modalPackage');
+      const val = sel ? sel.value : 'Thermikflug (180 €)';
+      return val.startsWith('Gleitflug') ? 'gleitflug' : 'thermikflug';
     }
 
-    function loadCalEmbed() {
-      const frame = document.getElementById('calBookingFrame');
-      const extLink = document.getElementById('calExternalLink');
-      const addonPill = document.getElementById('calAddonPill');
-      const tabs = document.querySelectorAll('.cal-type-tab');
+    function formatGermanDate(iso) {
+      const [y, m, d] = iso.split('-');
+      return `${d}.${m}.${y}`;
+    }
 
-      tabs.forEach((btn) => {
-        btn.classList.toggle('active', (btn.dataset.calSlug || '') === activeCalSlug);
+    function formatBerlinTime(utcIso) {
+      try {
+        return new Intl.DateTimeFormat('de-DE', {
+          timeZone: CAL_TZ,
+          hour: '2-digit',
+          minute: '2-digit'
+        }).format(new Date(utcIso));
+      } catch (_) {
+        const dt = new Date(utcIso);
+        return `${String(dt.getHours()).padStart(2, '0')}:${String(dt.getMinutes()).padStart(2, '0')}`;
+      }
+    }
+
+    function setCalLiveStatus(text, isLoading) {
+      const dot = document.getElementById('calLiveDot');
+      const label = document.getElementById('calLiveText');
+      if (dot) dot.classList.toggle('loading', Boolean(isLoading));
+      if (label) label.textContent = text;
+    }
+
+    function getMonthKey(slug, year, month) {
+      return `${slug}|${year}-${String(month + 1).padStart(2, '0')}`;
+    }
+
+    async function fetchMonthSlots(slug, year, month) {
+      const key = getMonthKey(slug, year, month);
+      if (monthSlotsCache[key]) return monthSlotsCache[key];
+
+      const startDt = new Date(Date.UTC(year, month, 1, 0, 0, 0));
+      const endDt = new Date(Date.UTC(year, month + 1, 0, 23, 59, 59));
+      const url = `${CAL_API_BASE}/slots?eventTypeSlug=${encodeURIComponent(slug)}&username=${encodeURIComponent(CAL_USERNAME)}&start=${encodeURIComponent(startDt.toISOString())}&end=${encodeURIComponent(endDt.toISOString())}&timeZone=${encodeURIComponent(CAL_TZ)}`;
+
+      const res = await fetch(url, {
+        headers: { 'cal-api-version': '2024-09-04' }
       });
-      if (addonPill) {
-        addonPill.classList.toggle('visible', activeCalPhotoAddon);
-      }
-      if (extLink) {
-        extLink.href = buildCalUrl(activeCalSlug, activeCalPhotoAddon, false);
-      }
-      if (frame) {
-        const nextUrl = buildCalUrl(activeCalSlug, activeCalPhotoAddon, true);
-        if (frame.getAttribute('src') !== nextUrl) {
-          frame.setAttribute('src', nextUrl);
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      const json = await res.json();
+      const raw = json.data || {};
+      const parsed = {};
+      Object.keys(raw).forEach((dayIso) => {
+        const list = Array.isArray(raw[dayIso]) ? raw[dayIso] : [];
+        if (list.length > 0) {
+          parsed[dayIso] = list.map((item) => ({
+            dateIso: dayIso,
+            start: item.start,
+            timeLabel: formatBerlinTime(item.start)
+          }));
         }
-      }
+      });
+      monthSlotsCache[key] = parsed;
+      return parsed;
     }
 
-    window.switchCalEvent = function (slug) {
-      activeCalSlug = slug || '';
-      loadCalEmbed();
+    function renderSelectedChips() {
+      const box = document.getElementById('selectedDatesBox');
+      if (!box) return;
+      if (selectedSlots.length === 0) {
+        box.innerHTML = '<span style="font-size:0.82rem;color:var(--text-muted);">Noch keine Wunschtermine ausgewählt (max. 3)</span>';
+        return;
+      }
+      box.innerHTML = selectedSlots.map((slot, i) =>
+        `<span class="date-chip">Wunsch ${i + 1}: ${formatGermanDate(slot.dateIso)} · ${slot.timeLabel} <button type="button" onclick="removeSlot('${slot.start}')" aria-label="Termin entfernen">×</button></span>`
+      ).join('');
+    }
+
+    function renderTimeSlotsPanel(dayMap) {
+      const titleEl = document.getElementById('calSlotsTitle');
+      const gridEl = document.getElementById('calSlotsGrid');
+      if (!titleEl || !gridEl) return;
+
+      if (!focusedDateIso || !dayMap[focusedDateIso] || dayMap[focusedDateIso].length === 0) {
+        titleEl.textContent = 'Tag im Kalender anklicken, um freie Uhrzeiten zu wählen';
+        gridEl.innerHTML = '';
+        return;
+      }
+
+      const slots = dayMap[focusedDateIso];
+      titleEl.textContent = `Freie Uhrzeiten am ${formatGermanDate(focusedDateIso)} (${selectedSlots.length}/3 gewählt):`;
+      gridEl.innerHTML = '';
+      slots.forEach((slot) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isSel = selectedSlots.some((s) => s.start === slot.start);
+        btn.className = 'slot-time-btn' + (isSel ? ' selected' : '');
+        btn.textContent = `${slot.timeLabel} Uhr`;
+        btn.addEventListener('click', () => window.toggleSlot(slot));
+        gridEl.appendChild(btn);
+      });
+    }
+
+    window.toggleSlot = function (slot) {
+      const exists = selectedSlots.some((s) => s.start === slot.start);
+      if (exists) {
+        selectedSlots = selectedSlots.filter((s) => s.start !== slot.start);
+      } else if (selectedSlots.length < 3) {
+        selectedSlots.push(slot);
+        selectedSlots.sort((a, b) => a.start.localeCompare(b.start));
+      } else {
+        const status = document.getElementById('modalStatus');
+        if (status) {
+          status.textContent = 'Es sind bereits 3 Wunschtermine gewählt – entferne zuerst einen, um einen anderen zu wählen.';
+          status.classList.add('is-error');
+          status.style.display = 'block';
+        }
+        return;
+      }
+      const status = document.getElementById('modalStatus');
+      if (status && status.classList.contains('is-error')) status.style.display = 'none';
+      renderCalendar();
+    };
+
+    window.removeSlot = function (startIso) {
+      selectedSlots = selectedSlots.filter((s) => s.start !== startIso);
+      renderCalendar();
+    };
+
+    async function renderCalendar() {
+      const calMonthLabel = document.getElementById('calMonthLabel');
+      const calDaysEl = document.getElementById('calDays');
+      if (!calMonthLabel || !calDaysEl) return;
+
+      const year = calDate.getFullYear();
+      const month = calDate.getMonth();
+      const slug = getActiveCalSlug();
+      const token = ++activeLoadToken;
+
+      calMonthLabel.textContent = `${monthNames[month]} ${year}`;
+      setCalLiveStatus('Freie Termine werden live geladen…', true);
+
+      let dayMap = {};
+      try {
+        dayMap = await fetchMonthSlots(slug, year, month);
+        if (token !== activeLoadToken) return;
+        const availCount = Object.keys(dayMap).length;
+        setCalLiveStatus(
+          availCount > 0
+            ? `${availCount} freie Tage im ${monthNames[month]} verfügbar`
+            : `Keine freien Termine im ${monthNames[month]} – wähle den nächsten Monat`,
+          false
+        );
+      } catch (err) {
+        if (token !== activeLoadToken) return;
+        setCalLiveStatus('Live-Verfügbarkeit konnte nicht geladen werden – bitte später erneut versuchen.', false);
+      }
+
+      calDaysEl.innerHTML = '';
+      const firstDay = new Date(year, month, 1).getDay();
+      const offset = firstDay === 0 ? 6 : firstDay - 1;
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const today = new Date();
+      today.setHours(0, 0, 0, 0);
+
+      for (let i = 0; i < offset; i++) {
+        calDaysEl.appendChild(document.createElement('div'));
+      }
+
+      const availableDaysInMonth = [];
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cellDate = new Date(year, month, d);
+        const iso = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+        const hasSlots = Boolean(dayMap[iso] && dayMap[iso].length > 0);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'cal-day';
+        btn.textContent = d;
+
+        if (cellDate < today || !hasSlots) {
+          btn.disabled = true;
+        } else {
+          availableDaysInMonth.push(iso);
+          btn.classList.add('has-slots');
+          if (selectedSlots.some((s) => s.dateIso === iso)) btn.classList.add('selected');
+          if (focusedDateIso === iso) btn.classList.add('focused');
+          btn.addEventListener('click', () => {
+            focusedDateIso = iso;
+            renderCalendar();
+          });
+        }
+        calDaysEl.appendChild(btn);
+      }
+
+      // Automatisch ersten freien Tag des Monats vorfokussieren, damit Uhrzeiten sofort sichtbar sind
+      if ((!focusedDateIso || !dayMap[focusedDateIso]) && availableDaysInMonth.length > 0) {
+        focusedDateIso = availableDaysInMonth[0];
+        const buttons = calDaysEl.querySelectorAll('.cal-day.has-slots');
+        if (buttons[0]) buttons[0].classList.add('focused');
+      }
+
+      renderTimeSlotsPanel(dayMap);
+      renderSelectedChips();
+    }
+
+    window.changeMonth = function (delta) {
+      calDate.setMonth(calDate.getMonth() + delta);
+      focusedDateIso = null;
+      renderCalendar();
+    };
+
+    window.onModalPackageChange = function () {
+      // Beim Wechsel zwischen Gleitflug (80 Min) und Thermikflug (90 Min) Slots sauber neu abgleichen
+      selectedSlots = [];
+      focusedDateIso = null;
+      renderCalendar();
     };
 
     window.openBookingModal = function (basePkg, addonId) {
       const modal = document.getElementById('bookingModal');
+      const select = document.getElementById('modalPackage');
       const addonEl = addonId ? document.getElementById(addonId) : null;
-      activeCalPhotoAddon = addonEl ? addonEl.checked : false;
+      const hasAddon = addonEl ? addonEl.checked : false;
 
-      if (basePkg && basePkg.startsWith('Gleitflug')) {
-        activeCalSlug = 'gleitflug';
-      } else if (basePkg && basePkg.startsWith('Thermikflug') && addonId) {
-        activeCalSlug = 'thermikflug';
-      } else {
-        activeCalSlug = '';
+      if (select) {
+        if (basePkg && basePkg.startsWith('Gleitflug')) {
+          select.value = hasAddon ? 'Gleitflug + Foto/Video (180 €)' : 'Gleitflug (140 €)';
+        } else if (basePkg && basePkg.startsWith('Thermikflug')) {
+          select.value = hasAddon ? 'Thermikflug + Foto/Video (220 €)' : 'Thermikflug (180 €)';
+        } else {
+          select.value = 'Couple- / Gruppenflug (auf Anfrage)';
+        }
       }
 
-      loadCalEmbed();
+      const status = document.getElementById('modalStatus');
+      if (status) {
+        status.style.display = 'none';
+        status.classList.remove('is-error');
+      }
+      renderCalendar();
       if (modal) {
         modal.classList.add('open');
         modal.setAttribute('aria-hidden', 'false');
@@ -3054,6 +3418,117 @@
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') window.closeBookingModal();
       });
+
+      // Buchungsformular absenden: Lösungsweg 1B – sendet jeden gewählten Wunschtermin (1–3) im Hintergrund an Cal.com API v2
+      const modalForm = document.getElementById('modalBookingForm');
+      if (modalForm) {
+        modalForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const status = document.getElementById('modalStatus');
+          const submitBtn = document.getElementById('modalSubmitBtn');
+          if (!status || !submitBtn) return;
+
+          if (selectedSlots.length === 0) {
+            status.textContent = 'Bitte wähle mindestens einen Wunschtermin (Tag & Uhrzeit) im Kalender aus – am besten bis zu 3 Termine.';
+            status.classList.add('is-error');
+            status.style.display = 'block';
+            return;
+          }
+
+          const name = document.getElementById('modalName').value.trim();
+          const email = document.getElementById('modalEmail').value.trim();
+          const pkgLabel = document.getElementById('modalPackage').value;
+          const persons = document.getElementById('modalPersons').value || '1';
+          const note = document.getElementById('modalNote').value.trim();
+          const slug = getActiveCalSlug();
+          const allFormatted = selectedSlots.map((s) => `${formatGermanDate(s.dateIso)} (${s.timeLabel} Uhr)`).join(', ');
+
+          submitBtn.disabled = true;
+          const origBtnText = submitBtn.textContent;
+          submitBtn.textContent = `Übertrage ${selectedSlots.length} Wunschtermin${selectedSlots.length > 1 ? 'e' : ''}…`;
+          status.style.display = 'none';
+          status.classList.remove('is-error');
+
+          const succeeded = [];
+          const failed = [];
+
+          for (let i = 0; i < selectedSlots.length; i++) {
+            const slot = selectedSlots[i];
+            const notesLines = [
+              `Wunschtermin ${i + 1} von ${selectedSlots.length}`,
+              `Alle gewählten Wunschtermine: ${allFormatted}`,
+              `Flugpaket: ${pkgLabel}`,
+              `Personen: ${persons}`
+            ];
+            if (note) notesLines.push(`Nachricht: ${note}`);
+
+            const payload = {
+              start: slot.start,
+              eventTypeSlug: slug,
+              username: CAL_USERNAME,
+              attendee: {
+                name,
+                email,
+                timeZone: CAL_TZ,
+                language: 'de'
+              },
+              bookingFieldsResponses: {
+                notes: notesLines.join('\n')
+              }
+            };
+
+            try {
+              const res = await fetch(`${CAL_API_BASE}/bookings`, {
+                method: 'POST',
+                headers: {
+                  'Content-Type': 'application/json',
+                  'cal-api-version': '2024-08-13'
+                },
+                body: JSON.stringify(payload)
+              });
+              if (res.ok) {
+                succeeded.push(slot);
+              } else {
+                let errMsg = `HTTP ${res.status}`;
+                try {
+                  const errJson = await res.json();
+                  errMsg = (errJson.error && errJson.error.message) || errJson.message || errMsg;
+                } catch (_) {}
+                failed.push({ slot, errMsg });
+              }
+            } catch (networkErr) {
+              failed.push({ slot, errMsg: 'Netzwerkfehler' });
+            }
+          }
+
+          submitBtn.disabled = false;
+          submitBtn.textContent = origBtnText;
+
+          // Cache leeren, damit gebuchte Slots direkt aktualisiert werden
+          Object.keys(monthSlotsCache).forEach((k) => delete monthSlotsCache[k]);
+
+          if (failed.length === 0) {
+            const listTxt = succeeded.map((s) => `${formatGermanDate(s.dateIso)} (${s.timeLabel} Uhr)`).join(', ');
+            status.textContent = `Vielen Dank, ${name}! Alle ${succeeded.length} Wunschtermin${succeeded.length > 1 ? 'e' : ''} (${listTxt}) wurden erfolgreich übermittelt – ich melde mich kurzfristig nach dem Wettercheck bei dir.`;
+            status.classList.remove('is-error');
+            status.style.display = 'block';
+            selectedSlots = [];
+            renderCalendar();
+          } else if (succeeded.length > 0) {
+            const okTxt = succeeded.map((s) => `${formatGermanDate(s.dateIso)} (${s.timeLabel} Uhr)`).join(', ');
+            const failTxt = failed.map((f) => `${formatGermanDate(f.slot.dateIso)} (${f.slot.timeLabel} Uhr)`).join(', ');
+            status.textContent = `Übermittelt: ${okTxt}. Nicht mehr verfügbar: ${failTxt} – bitte wähle dafür ggf. eine andere Uhrzeit.`;
+            status.classList.add('is-error');
+            status.style.display = 'block';
+            selectedSlots = failed.map((f) => f.slot);
+            renderCalendar();
+          } else {
+            status.textContent = `Die Anfrage konnte leider nicht übertragen werden (${failed[0].errMsg}). Bitte wähle einen anderen freien Termin oder versuche es kurz darauf erneut.`;
+            status.classList.add('is-error');
+            status.style.display = 'block';
+          }
+        });
+      }
 
       // PDF-Gutschein erzeugen (im neuen Sundowner- & Kobaltblau-Design)
       const voucherForm = document.getElementById('voucherForm');
