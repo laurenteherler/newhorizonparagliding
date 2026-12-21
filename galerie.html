@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Galerie &amp; Flughighlights – New Horizon Paragliding im Chiemgau</title>
+  <meta name="description" content="Flughighlights, Sundowner-Momente und Panoramablicke über Kampenwand, Hochfelln, Hochries und den Chiemsee." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVIGATION (TANDEMFLÜGE · ÜBER MICH · ABLAUF & FAQS · GALERIE) -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 13.5C6.5 6.8 21.5 6.8 24.5 13.5" />
+          <path d="M6.8 12.6L14 21.5L21.2 12.6" stroke-width="1.35" opacity="0.82" />
+          <circle cx="14" cy="22.3" r="1.4" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>New Horizon</strong>
+        <span>Paragliding · Chiemgau</span>
+      </div>
+    </a>
+
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html">Tandemflüge</a></li>
+        <li><a href="ueber-mich.html">Über mich</a></li>
+        <li><a href="ablauf-faq.html">Ablauf &amp; FAQs</a></li>
+        <li><a href="galerie.html" class="active" aria-current="page">Galerie</a></li>
+        <li><button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Termin anfragen</button></li>
+      </ul>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Tag-/Nachtmodus wechseln">☀️ Tag</button>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menü öffnen">☰</button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <a href="index.html" onclick="closeMobileMenu()">Tandemflüge</a>
+    <a href="ueber-mich.html" onclick="closeMobileMenu()">Über mich</a>
+    <a href="ablauf-faq.html" onclick="closeMobileMenu()">Ablauf &amp; FAQs</a>
+    <a href="galerie.html" class="active" onclick="closeMobileMenu()">Galerie</a>
+    <button type="button" class="btn-primary" onclick="closeMobileMenu(); openBookingModal('Thermikflug (180 €)', null)">Termin anfragen</button>
+  </nav>
+
+  <!-- UNTERSEITEN-HERO -->
+  <section class="subpage-hero">
+    <div class="subpage-hero-media">
+      <img src="kampenwand-stage3-close.jpg" alt="Blauer Tandem-Gleitschirm vor dem Kampenwand-Gipfelkreuz im Abendlicht" />
+    </div>
+    <canvas class="atmosphere-canvas" id="subpageAtmosphere" aria-hidden="true"></canvas>
+    <div class="subpage-hero-scrim" aria-hidden="true"></div>
+    <div class="subpage-hero-inner">
+      <div class="subpage-breadcrumb">
+        <a href="index.html">Tandemflüge</a>
+        <span>/</span>
+        <span>Galerie</span>
+      </div>
+      <h1>Flughighlights <em>über dem Chiemgau.</em></h1>
+      <p>
+        Echte Momente in der Luft, goldenes Abendlicht an der Kampenwand und der Blick über Gipfel, Almen und den Chiemsee. Klicke auf ein Bild für die Großansicht.
+      </p>
+    </div>
+  </section>
+
+  <!-- GALERIE-SEKTION -->
+  <section class="content-section" id="galerie">
+    <div class="gallery-toolbar reveal">
+      <div class="gallery-filters" role="tablist" aria-label="Galerie filtern">
+        <button type="button" class="filter-pill active" data-filter="alle">Alle Highlights</button>
+        <button type="button" class="filter-pill" data-filter="flug">Im Flug</button>
+        <button type="button" class="filter-pill" data-filter="kampenwand">Kampenwand</button>
+        <button type="button" class="filter-pill" data-filter="sundowner">Sundowner</button>
+      </div>
+      <span class="gallery-count" id="galleryCount">6 Highlights</span>
+    </div>
+
+    <!--
+      =========================================================================
+      SO FÜGST DU GANZ EINFACH NEUE FLUGHIGHLIGHTS HINZU:
+      1. Lege dein Foto (z. B. mein-flug-01.jpg) in diesen Ordner (oder in einen Unterordner wie "bilder/").
+      2. Kopiere einen der <figure class="gallery-card">...</figure>-Blöcke unten
+         und passe src, alt, data-category ("flug", "kampenwand", "sundowner"), Titel & Untertitel an.
+      3. Optional: "is-wide" (2/3-Breite), "is-fill" (1/3-Breite neben is-wide) oder "is-banner" (volle Breite).
+      =========================================================================
+    -->
+    <div class="gallery-grid" id="galleryGrid">
+      <figure class="gallery-card is-wide reveal" data-category="flug kampenwand">
+        <img
+          src="tandemflug.JPG"
+          onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='tandemflug.jpg';}"
+          alt="Tandemflug unter dem blauen Gleitschirm mit Blick über das Chiemgau"
+          loading="eager"
+        />
+        <div class="gallery-card-overlay">
+          <span class="gallery-card-tag">Im Flug · Chiemgau</span>
+          <figcaption>Freiheit über dem Chiemgau</figcaption>
+          <span class="gallery-card-sub">Original-Aufnahme aus der Luft – entspanntes Schweben mit Panoramablick bis zum Chiemsee.</span>
+        </div>
+      </figure>
+
+      <figure class="gallery-card is-fill reveal" data-category="flug kampenwand sundowner">
+        <img
+          src="kampenwand-stage4-glider.jpg"
+          alt="Blauer Phi Rondo Tandem-Gleitschirm im Sundowner-Licht vor dem Kampenwand-Gipfelkreuz"
+          loading="lazy"
+        />
+        <div class="gallery-card-overlay">
+          <span class="gallery-card-tag">Kampenwand · Sundowner</span>
+          <figcaption>Im Abendlicht am Gipfelkreuz</figcaption>
+          <span class="gallery-card-sub">Der blaue PHI-Tandemschirm in ruhiger Abendthermik vor der Kampenwand.</span>
+        </div>
+      </figure>
+
+      <figure class="gallery-card reveal" data-category="kampenwand sundowner">
+        <img
+          src="kampenwand-stage3-close.jpg"
+          alt="Kaisersäle und Gipfelkreuz der Kampenwand mit Tandem-Gleitschirm"
+          loading="lazy"
+        />
+        <div class="gallery-card-overlay">
+          <span class="gallery-card-tag">Kampenwand · 1.669 m</span>
+          <figcaption>Kaisersäle &amp; Chiemgau-Kreuz</figcaption>
+          <span class="gallery-card-sub">Direkt vorbei an den markanten Felszacken im goldenen Spätnachmittagslicht.</span>
+        </div>
+      </figure>
+
+      <figure class="gallery-card reveal" data-category="kampenwand sundowner">
+        <img
+          src="kampenwand-stage2-mid.jpg"
+          alt="Blick auf die Kampenwand-Nordseite und die Steinlingalm im Abendlicht"
+          loading="lazy"
+        />
+        <div class="gallery-card-overlay">
+          <span class="gallery-card-tag">Kampenwand · Nordseite</span>
+          <figcaption>Über Steinlingalm &amp; Grat</figcaption>
+          <span class="gallery-card-sub">Warme Farben am Fels und ruhige Abendluft über Aschau im Chiemgau.</span>
+        </div>
+      </figure>
+
+      <figure class="gallery-card reveal" data-category="kampenwand sundowner">
+        <img
+          src="kampenwand-stage1b-approach.jpg"
+          alt="Weitblick über das Priental in Richtung Kampenwand im Sundowner-Licht"
+          loading="lazy"
+        />
+        <div class="gallery-card-overlay">
+          <span class="gallery-card-tag">Priental · Sundowner</span>
+          <figcaption>Abendstimmung im Priental</figcaption>
+          <span class="gallery-card-sub">Wenn die Sonne tief steht und der gesamte Alpenrand golden glüht.</span>
+        </div>
+      </figure>
+
+      <figure class="gallery-card is-banner reveal" data-category="kampenwand sundowner">
+        <img
+          src="kampenwand-sundowner.jpg"
+          alt="Tal-Perspektive vom Haindorfer Berg auf die Kampenwand im abendlichen Sundowner-Licht"
+          loading="lazy"
+        />
+        <div class="gallery-card-overlay">
+          <span class="gallery-card-tag">Sundowner · Tal-Perspektive</span>
+          <figcaption>Kampenwand-Panorama im Sundowner</figcaption>
+          <span class="gallery-card-sub">Der weite Blick aus dem Tal hinauf in den bayerischen Abendhimmel.</span>
+        </div>
+      </figure>
+    </div>
+  </section>
+
+  <!-- ABSCHLUSS-CTA -->
+  <section class="content-section" style="padding-top: 0;">
+    <div class="cta-banner reveal">
+      <div>
+        <div class="section-kicker">Dein eigenes Flughighlight</div>
+        <h2>Erlebe diesen Ausblick <em>live aus der Luft</em></h2>
+        <p>Buche das Foto- &amp; Videopaket (+40 €) direkt mit dazu – dann nimmst du deine eigenen Erinnerungen sofort nach der Landung mit nach Hause.</p>
+      </div>
+      <div class="cta-banner-actions">
+        <button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Wunschtermine wählen</button>
+        <a href="index.html#fluege" class="btn-ghost">Flüge &amp; Preise ansehen</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- LIGHTBOX FÜR GROSSANSICHT -->
+  <div class="lightbox-backdrop" id="galleryLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Bild-Großansicht">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Großansicht schließen">×</button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Vorheriges Bild">‹</button>
+    <div class="lightbox-stage">
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" alt="Flughighlight Großansicht" />
+      </div>
+      <div class="lightbox-meta">
+        <div>
+          <strong id="lightboxTitle"></strong>
+          <span id="lightboxSub"></span>
+        </div>
+        <div class="lightbox-counter" id="lightboxCounter"></div>
+      </div>
+    </div>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Nächstes Bild">›</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-brand">© 2026 New Horizon Paragliding · Kampenwand · Hochfelln · Hochries</span>
+    <nav class="footer-nav" aria-label="Footer-Navigation">
+      <a href="index.html">Tandemflüge</a>
+      <a href="ueber-mich.html">Über mich</a>
+      <a href="ablauf-faq.html">Ablauf &amp; FAQs</a>
+      <a href="galerie.html">Galerie</a>
+    </nav>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

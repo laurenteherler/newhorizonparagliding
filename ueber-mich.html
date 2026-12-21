@@ -12,7 +12,7 @@
 </head>
 <body>
 
-  <!-- NAVIGATION (3 SEITEN: TANDEMFLÜGE · ÜBER MICH · INFOS & FAQS) -->
+  <!-- NAVIGATION (TANDEMFLÜGE · ÜBER MICH · ABLAUF & FAQS · GALERIE) -->
   <header class="navbar" id="navbar">
     <a href="index.html" class="brand">
       <div class="brand-mark" aria-hidden="true">
@@ -32,7 +32,8 @@
       <ul class="nav-links">
         <li><a href="index.html">Tandemflüge</a></li>
         <li><a href="ueber-mich.html" class="active" aria-current="page">Über mich</a></li>
-        <li><a href="infos-faq.html">Infos &amp; FAQs</a></li>
+        <li><a href="ablauf-faq.html">Ablauf &amp; FAQs</a></li>
+        <li><a href="galerie.html">Galerie</a></li>
         <li><button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Termin anfragen</button></li>
       </ul>
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Tag-/Nachtmodus wechseln">☀️ Tag</button>
@@ -43,7 +44,8 @@
   <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
     <a href="index.html" onclick="closeMobileMenu()">Tandemflüge</a>
     <a href="ueber-mich.html" class="active" onclick="closeMobileMenu()">Über mich</a>
-    <a href="infos-faq.html" onclick="closeMobileMenu()">Infos &amp; FAQs</a>
+    <a href="ablauf-faq.html" onclick="closeMobileMenu()">Ablauf &amp; FAQs</a>
+    <a href="galerie.html" onclick="closeMobileMenu()">Galerie</a>
     <button type="button" class="btn-primary" onclick="closeMobileMenu(); openBookingModal('Thermikflug (180 €)', null)">Termin anfragen</button>
   </nav>
 
@@ -108,7 +110,7 @@
 
         <div class="pilot-actions">
           <button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Jetzt Wunschtermine auswählen</button>
-          <a href="index.html#galerie" class="btn-ghost">Flughighlights ansehen →</a>
+          <a href="galerie.html" class="btn-ghost">Zur Galerie →</a>
         </div>
       </div>
     </div>
@@ -156,11 +158,11 @@
       <div>
         <div class="section-kicker">Lust abzuheben?</div>
         <h2>Finde deinen perfekten <em>Flugtag</em></h2>
-        <p>Wähle im Live-Kalender bis zu 3 Wunschtermine – oder lies zuerst unsere wichtigsten Tipps vor dem Flug.</p>
+        <p>Wähle im Live-Kalender bis zu 3 Wunschtermine – oder schau dir zuerst den genauen Ablauf eines Tandemflugs an.</p>
       </div>
       <div class="cta-banner-actions">
         <button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Wunschtermine wählen</button>
-        <a href="infos-faq.html" class="btn-ghost">Infos &amp; FAQs lesen</a>
+        <a href="ablauf-faq.html" class="btn-ghost">Ablauf &amp; FAQs lesen</a>
       </div>
     </div>
   </section>
@@ -171,11 +173,11 @@
     <nav class="footer-nav" aria-label="Footer-Navigation">
       <a href="index.html">Tandemflüge</a>
       <a href="ueber-mich.html">Über mich</a>
-      <a href="infos-faq.html">Infos &amp; FAQs</a>
+      <a href="ablauf-faq.html">Ablauf &amp; FAQs</a>
+      <a href="galerie.html">Galerie</a>
     </nav>
   </footer>
 
   <script src="app.js"></script>
 </body>
 </html>
-

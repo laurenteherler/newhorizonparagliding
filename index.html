@@ -13,7 +13,7 @@
 </head>
 <body>
 
-  <!-- NAVIGATION (3 SEITEN: TANDEMFLÜGE · ÜBER MICH · INFOS & FAQS) -->
+  <!-- NAVIGATION (TANDEMFLÜGE · ÜBER MICH · ABLAUF & FAQS · GALERIE) -->
   <header class="navbar" id="navbar">
     <a href="index.html" class="brand">
       <div class="brand-mark" aria-hidden="true">
@@ -33,7 +33,8 @@
       <ul class="nav-links">
         <li><a href="index.html" class="active" aria-current="page">Tandemflüge</a></li>
         <li><a href="ueber-mich.html">Über mich</a></li>
-        <li><a href="infos-faq.html">Infos &amp; FAQs</a></li>
+        <li><a href="ablauf-faq.html">Ablauf &amp; FAQs</a></li>
+        <li><a href="galerie.html">Galerie</a></li>
         <li><button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Termin anfragen</button></li>
       </ul>
       <button type="button" class="theme-toggle" id="themeToggle" aria-label="Tag-/Nachtmodus wechseln">☀️ Tag</button>
@@ -44,7 +45,8 @@
   <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
     <a href="index.html" class="active" onclick="closeMobileMenu()">Tandemflüge</a>
     <a href="ueber-mich.html" onclick="closeMobileMenu()">Über mich</a>
-    <a href="infos-faq.html" onclick="closeMobileMenu()">Infos &amp; FAQs</a>
+    <a href="ablauf-faq.html" onclick="closeMobileMenu()">Ablauf &amp; FAQs</a>
+    <a href="galerie.html" onclick="closeMobileMenu()">Galerie</a>
     <button type="button" class="btn-primary" onclick="closeMobileMenu(); openBookingModal('Thermikflug (180 €)', null)">Termin anfragen</button>
   </nav>
 
@@ -72,7 +74,7 @@
         <div class="hero-actions">
           <button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Wunschtermine wählen</button>
           <a href="#fluege" class="btn-ghost">Flüge &amp; Preise</a>
-          <a href="#galerie" class="btn-ghost">Flughighlights</a>
+          <a href="ablauf-faq.html" class="btn-ghost">Zum Flugablauf</a>
         </div>
       </div>
 
@@ -220,234 +222,20 @@
     </div>
   </section>
 
-  <!-- 4. ABLAUF EINES TANDEMFLUGS (#ablauf) — 5-STUFIGE ZOOM-IN ANIMATION -->
-  <div id="ablauf" style="scroll-margin-top: 72px;">
-    <div class="ablauf-intro-band reveal">
+  <!-- 4. WEITERFÜHRENDER HINWEIS -->
+  <section class="content-section" style="padding-top: 0;">
+    <div class="cta-banner reveal">
       <div>
-        <div class="section-kicker">Ablauf eines Tandemflugs</div>
-        <h2 class="section-title">Stück für Stück <em>näher in die Luft</em></h2>
-        <p class="section-lead">
-          Scrolle weiter nach unten und nähere dich Etappe für Etappe dem Gleitschirm über der Kampenwand – vom ersten Treffpunkt im Tal bis zum sanften Abheben.
-        </p>
+        <div class="section-kicker">Wie läuft ein Flug ab?</div>
+        <h2>Vom Treffpunkt bis in <em>die Luft</em></h2>
+        <p>Erfahre Schritt für Schritt, wie dein Tandemflug abläuft, entdecke unsere Flughighlights oder lerne mich persönlich kennen.</p>
       </div>
-      <div class="ablauf-intro-note">
-        <span>Scrollen oder Etappe wählen</span>
+      <div class="cta-banner-actions">
+        <a href="ablauf-faq.html" class="btn-primary">Ablauf &amp; FAQs ansehen</a>
+        <a href="galerie.html" class="btn-ghost">Zur Galerie →</a>
       </div>
-    </div>
-
-    <div class="ablauf-track" id="ablaufTrack">
-      <div class="ablauf-sticky">
-        <div class="zoom-photo-stage" id="zoomStage">
-          <div class="zoom-layer" id="zoomLayer0" style="opacity: 1;">
-            <img src="kampenwand-stage1-wide.jpg" alt="Blick vom Haindorfer Berg zur Kampenwand mit kleinem Gleitschirm-Punkt am Abendhimmel" />
-          </div>
-          <div class="zoom-layer" id="zoomLayer1" style="opacity: 0; visibility: hidden;">
-            <img src="kampenwand-stage1b-approach.jpg" alt="Annäherung über das Priental in Richtung Kampenwand und Steinlingalm" />
-          </div>
-          <div class="zoom-layer" id="zoomLayer2" style="opacity: 0; visibility: hidden;">
-            <img src="kampenwand-stage2-mid.jpg" alt="Kampenwand-Massiv und Steinlingalm mit erkennbarem blauem Tandemschirm" />
-          </div>
-          <div class="zoom-layer" id="zoomLayer3" style="opacity: 0; visibility: hidden;">
-            <img src="kampenwand-stage3-close.jpg" alt="Kampenwand-Gipfelkreuz und Felsgrat mit dem blauen Phi-Tandem-Gleitschirm" />
-          </div>
-          <div class="zoom-layer" id="zoomLayer4" style="opacity: 0; visibility: hidden;">
-            <img src="kampenwand-stage4-glider.jpg" alt="Nahaufnahme des blauen Phi-Tandem-Gleitschirms im Sundowner-Licht über dem Kampenwand-Gipfelkreuz" />
-          </div>
-        </div>
-
-        <canvas class="atmosphere-canvas" id="ablaufAtmosphere" aria-hidden="true"></canvas>
-        <div class="ablauf-scrim" aria-hidden="true"></div>
-
-        <div class="steps-stage">
-          <article class="step-card is-active" data-step="0">
-            <div class="step-meta">
-              <span class="step-num">Schritt 01 / 04 · Im Tal</span>
-              <span class="step-alt">Talstation</span>
-            </div>
-            <h3>Treffpunkt &amp; Wettercheck</h3>
-            <p>
-              Wir treffen uns entspannt an der Talstation (Kampenwand, Hochfelln oder Hochries). Du brauchst nur feste Schuhe und eine winddichte Jacke – den Rest bringe ich mit.
-            </p>
-          </article>
-
-          <article class="step-card" data-step="1">
-            <div class="step-meta">
-              <span class="step-num">Schritt 02 / 04 · Auffahrt</span>
-              <span class="step-alt">Bergbahn</span>
-            </div>
-            <h3>Gemeinsame Bergfahrt</h3>
-            <p>
-              Während wir mit der Bergbahn nach oben schweben, lernen wir uns in Ruhe kennen, schauen uns die Landewiese von oben an und besprechen deine Wünsche für den Flug.
-            </p>
-          </article>
-
-          <article class="step-card" data-step="2">
-            <div class="step-meta">
-              <span class="step-num">Schritt 03 / 04 · Vorbereitung</span>
-              <span class="step-alt">Startplatz</span>
-            </div>
-            <h3>Briefing &amp; Ausrüstung anlegen</h3>
-            <p>
-              Oben am Startplatz lege ich dir dein komfortables Gurtzeug und den Helm an. Ich erkläre dir die wenigen Handgriffe und wir machen einen kurzen, sicheren Partnercheck.
-            </p>
-          </article>
-
-          <article class="step-card" data-step="3">
-            <div class="step-meta">
-              <span class="step-num">Schritt 04 / 04 · Take-Off</span>
-              <span class="step-alt">Abheben</span>
-            </div>
-            <h3>Wenige Schritte – und wir fliegen</h3>
-            <p>
-              Ein paar lockere Schritte bergab gegen den Wind, der blaue Tandemschirm trägt uns sanft in die Luft. Kein Sprung, kein freier Fall – einfach pures Schweben über dem Chiemgau!
-            </p>
-            <div class="step-cta-wrap">
-              <button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Deinen Flug anfragen</button>
-            </div>
-          </article>
-        </div>
-
-        <div class="ablauf-step-nav" role="tablist" aria-label="Etappen des Tandemflugs">
-          <button type="button" class="ablauf-nav-btn is-active" onclick="jumpToAblaufStep(0)">01 Talstation</button>
-          <button type="button" class="ablauf-nav-btn" onclick="jumpToAblaufStep(1)">02 Bergbahn</button>
-          <button type="button" class="ablauf-nav-btn" onclick="jumpToAblaufStep(2)">03 Startplatz</button>
-          <button type="button" class="ablauf-nav-btn" onclick="jumpToAblaufStep(3)">04 Abheben</button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- 5. FLUGHIGHLIGHTS GALERIE (#galerie) -->
-  <section class="content-section" id="galerie">
-    <div class="section-header-row reveal" style="margin-bottom: 1.6rem;">
-      <div>
-        <div class="section-kicker">Flughighlights · Galerie</div>
-        <h2 class="section-title">Eindrücke <em>aus der Luft</em></h2>
-        <p class="section-lead">
-          Schöne Flugmomente, goldenes Abendlicht an der Kampenwand und der freie Blick über das Chiemgau. Klicke auf ein Bild für die Großansicht.
-        </p>
-      </div>
-    </div>
-
-    <div class="gallery-toolbar reveal">
-      <div class="gallery-filters" role="tablist" aria-label="Galerie filtern">
-        <button type="button" class="filter-pill active" data-filter="alle">Alle Highlights</button>
-        <button type="button" class="filter-pill" data-filter="flug">Im Flug</button>
-        <button type="button" class="filter-pill" data-filter="kampenwand">Kampenwand</button>
-        <button type="button" class="filter-pill" data-filter="sundowner">Sundowner</button>
-      </div>
-      <span class="gallery-count" id="galleryCount">6 Highlights</span>
-    </div>
-
-    <!--
-      =========================================================================
-      SO FÜGST DU GANZ EINFACH NEUE FLUGHIGHLIGHTS HINZU:
-      1. Lege dein Foto (z. B. mein-flug-01.jpg) in diesen Ordner (oder in einen Unterordner wie "bilder/").
-      2. Kopiere einen der <figure class="gallery-card">...</figure>-Blöcke unten
-         und passe src, alt, data-category ("flug", "kampenwand", "sundowner"), Titel & Untertitel an.
-      3. Optional: "is-wide" (2/3-Breite), "is-fill" (1/3-Breite neben is-wide) oder "is-banner" (volle Breite).
-      =========================================================================
-    -->
-    <div class="gallery-grid" id="galleryGrid">
-      <figure class="gallery-card is-wide reveal" data-category="flug kampenwand">
-        <img
-          src="tandemflug.JPG"
-          onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='tandemflug.jpg';}"
-          alt="Tandemflug unter dem blauen Gleitschirm mit Blick über das Chiemgau"
-          loading="lazy"
-        />
-        <div class="gallery-card-overlay">
-          <span class="gallery-card-tag">Im Flug · Chiemgau</span>
-          <figcaption>Freiheit über dem Chiemgau</figcaption>
-          <span class="gallery-card-sub">Original-Aufnahme aus der Luft – entspanntes Schweben mit Panoramablick bis zum Chiemsee.</span>
-        </div>
-      </figure>
-
-      <figure class="gallery-card is-fill reveal" data-category="flug kampenwand sundowner">
-        <img
-          src="kampenwand-stage4-glider.jpg"
-          alt="Blauer Phi Rondo Tandem-Gleitschirm im Sundowner-Licht vor dem Kampenwand-Gipfelkreuz"
-          loading="lazy"
-        />
-        <div class="gallery-card-overlay">
-          <span class="gallery-card-tag">Kampenwand · Sundowner</span>
-          <figcaption>Im Abendlicht am Gipfelkreuz</figcaption>
-          <span class="gallery-card-sub">Der blaue PHI-Tandemschirm in ruhiger Abendthermik vor der Kampenwand.</span>
-        </div>
-      </figure>
-
-      <figure class="gallery-card reveal" data-category="kampenwand sundowner">
-        <img
-          src="kampenwand-stage3-close.jpg"
-          alt="Kaisersäle und Gipfelkreuz der Kampenwand mit Tandem-Gleitschirm"
-          loading="lazy"
-        />
-        <div class="gallery-card-overlay">
-          <span class="gallery-card-tag">Kampenwand · 1.669 m</span>
-          <figcaption>Kaisersäle &amp; Chiemgau-Kreuz</figcaption>
-          <span class="gallery-card-sub">Direkt vorbei an den markanten Felszacken im goldenen Spätnachmittagslicht.</span>
-        </div>
-      </figure>
-
-      <figure class="gallery-card reveal" data-category="kampenwand sundowner">
-        <img
-          src="kampenwand-stage2-mid.jpg"
-          alt="Blick auf die Kampenwand-Nordseite und die Steinlingalm im Abendlicht"
-          loading="lazy"
-        />
-        <div class="gallery-card-overlay">
-          <span class="gallery-card-tag">Kampenwand · Nordseite</span>
-          <figcaption>Über Steinlingalm &amp; Grat</figcaption>
-          <span class="gallery-card-sub">Warme Farben am Fels und ruhige Abendluft über Aschau im Chiemgau.</span>
-        </div>
-      </figure>
-
-      <figure class="gallery-card reveal" data-category="kampenwand sundowner">
-        <img
-          src="kampenwand-stage1b-approach.jpg"
-          alt="Weitblick über das Priental in Richtung Kampenwand im Sundowner-Licht"
-          loading="lazy"
-        />
-        <div class="gallery-card-overlay">
-          <span class="gallery-card-tag">Priental · Sundowner</span>
-          <figcaption>Abendstimmung im Priental</figcaption>
-          <span class="gallery-card-sub">Wenn die Sonne tief steht und der gesamte Alpenrand golden glüht.</span>
-        </div>
-      </figure>
-
-      <figure class="gallery-card is-banner reveal" data-category="kampenwand sundowner">
-        <img
-          src="kampenwand-sundowner.jpg"
-          alt="Tal-Perspektive vom Haindorfer Berg auf die Kampenwand im abendlichen Sundowner-Licht"
-          loading="lazy"
-        />
-        <div class="gallery-card-overlay">
-          <span class="gallery-card-tag">Sundowner · Tal-Perspektive</span>
-          <figcaption>Kampenwand-Panorama im Sundowner</figcaption>
-          <span class="gallery-card-sub">Der weite Blick aus dem Tal hinauf in den bayerischen Abendhimmel.</span>
-        </div>
-      </figure>
     </div>
   </section>
-
-  <!-- LIGHTBOX FÜR GALERIE-GROSSANSICHT -->
-  <div class="lightbox-backdrop" id="galleryLightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Bild-Großansicht">
-    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Großansicht schließen">×</button>
-    <button type="button" class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Vorheriges Bild">‹</button>
-    <div class="lightbox-stage">
-      <div class="lightbox-img-wrap">
-        <img id="lightboxImg" alt="Flughighlight Großansicht" />
-      </div>
-      <div class="lightbox-meta">
-        <div>
-          <strong id="lightboxTitle"></strong>
-          <span id="lightboxSub"></span>
-        </div>
-        <div class="lightbox-counter" id="lightboxCounter"></div>
-      </div>
-    </div>
-    <button type="button" class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Nächstes Bild">›</button>
-  </div>
 
   <!-- FOOTER -->
   <footer>
@@ -455,7 +243,8 @@
     <nav class="footer-nav" aria-label="Footer-Navigation">
       <a href="index.html">Tandemflüge</a>
       <a href="ueber-mich.html">Über mich</a>
-      <a href="infos-faq.html">Infos &amp; FAQs</a>
+      <a href="ablauf-faq.html">Ablauf &amp; FAQs</a>
+      <a href="galerie.html">Galerie</a>
     </nav>
   </footer>
 
