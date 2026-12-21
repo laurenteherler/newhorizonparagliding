@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Über mich – New Horizon Paragliding im Chiemgau</title>
+  <meta name="description" content="Lerne deinen Tandempiloten von New Horizon Paragliding kennen: persönlich, DHV-zertifiziert und mit Leidenschaft über Kampenwand, Hochfelln und Hochries." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVIGATION (3 SEITEN: TANDEMFLÜGE · ÜBER MICH · INFOS & FAQS) -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 13.5C6.5 6.8 21.5 6.8 24.5 13.5" />
+          <path d="M6.8 12.6L14 21.5L21.2 12.6" stroke-width="1.35" opacity="0.82" />
+          <circle cx="14" cy="22.3" r="1.4" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>New Horizon</strong>
+        <span>Paragliding · Chiemgau</span>
+      </div>
+    </a>
+
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html">Tandemflüge</a></li>
+        <li><a href="ueber-mich.html" class="active" aria-current="page">Über mich</a></li>
+        <li><a href="infos-faq.html">Infos &amp; FAQs</a></li>
+        <li><button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Termin anfragen</button></li>
+      </ul>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Tag-/Nachtmodus wechseln">☀️ Tag</button>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menü öffnen">☰</button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <a href="index.html" onclick="closeMobileMenu()">Tandemflüge</a>
+    <a href="ueber-mich.html" class="active" onclick="closeMobileMenu()">Über mich</a>
+    <a href="infos-faq.html" onclick="closeMobileMenu()">Infos &amp; FAQs</a>
+    <button type="button" class="btn-primary" onclick="closeMobileMenu(); openBookingModal('Thermikflug (180 €)', null)">Termin anfragen</button>
+  </nav>
+
+  <!-- UNTERSEITEN-HERO -->
+  <section class="subpage-hero">
+    <div class="subpage-hero-media">
+      <img src="kampenwand-stage2-mid.jpg" alt="Kampenwand-Massiv im Chiemgau im warmen Sundowner-Licht" />
+    </div>
+    <canvas class="atmosphere-canvas" id="subpageAtmosphere" aria-hidden="true"></canvas>
+    <div class="subpage-hero-scrim" aria-hidden="true"></div>
+    <div class="subpage-hero-inner">
+      <div class="subpage-breadcrumb">
+        <a href="index.html">Tandemflüge</a>
+        <span>/</span>
+        <span>Über mich</span>
+      </div>
+      <h1>Persönlich, sicher <em>&amp; mit echter Leidenschaft</em> in der Luft.</h1>
+      <p>
+        Kein Fließbandbetrieb, keine Hektik am Startplatz – bei New Horizon Paragliding steht dein Erlebnis über den Chiemgauer Alpen im Mittelpunkt.
+      </p>
+    </div>
+  </section>
+
+  <!-- PILOTENVORSTELLUNG -->
+  <section class="content-section" id="pilot">
+    <div class="experience-grid">
+      <div class="photo-showcase reveal">
+        <img
+          src="tandemflug.JPG"
+          onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='tandemflug.jpg';}else{this.onerror=null;this.src='kampenwand-sundowner.jpg';}"
+          alt="Tandemflug mit New Horizon Paragliding unter dem blauen Gleitschirm über dem Chiemgau"
+        />
+      </div>
+
+      <div class="experience-copy reveal">
+        <div class="section-kicker">Dein Tandempilot</div>
+        <h2 class="section-title">Zeit für dich – <em>vom Tal bis zur Landewiese</em></h2>
+        <p>
+          Bei <strong>New Horizon Paragliding</strong> bist du keine Nummer in der Massenabfertigung. Ich nehme mir für jeden Flug die Zeit, die du brauchst – vom entspannten Kennenlernen im Tal über ein ruhiges Briefing am Startplatz bis zum breiten Grinsen nach der Landung.
+        </p>
+        <p>
+          Ob an der <strong>Kampenwand</strong>, am <strong>Hochfelln</strong> oder an der <strong>Hochries</strong>: Ich kenne die lokalen Wind-, Talwind- und Thermikbedingungen im Chiemgau genau. So wählen wir immer den Berg und das Zeitfenster, an dem du den schönsten und sichersten Flug erleben kannst.
+        </p>
+        <p>
+          Modernste, regelmäßig vom Fachbetrieb geprüfte Tandemausrüstung und meine DHV-Tandemlizenz geben dir die Sicherheit, einfach loszulassen und das Schweben mit Blick bis zum Chiemsee voll auszukosten.
+        </p>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <strong>3 Berge</strong>
+            <span>Im Chiemgau</span>
+          </div>
+          <div class="stat-item">
+            <strong>10–30</strong>
+            <span>Minuten Flugzeit</span>
+          </div>
+          <div class="stat-item">
+            <strong>100 %</strong>
+            <span>Wetter-Garantie</span>
+          </div>
+        </div>
+
+        <div class="pilot-actions">
+          <button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Jetzt Wunschtermine auswählen</button>
+          <a href="index.html#galerie" class="btn-ghost">Flughighlights ansehen →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHILOSOPHIE & AUSRÜSTUNG -->
+  <section class="content-section" style="padding-top: 0;">
+    <div class="section-header-row reveal">
+      <div>
+        <div class="section-kicker">Philosophie &amp; Sicherheit</div>
+        <h2 class="section-title">Wofür <em>New Horizon</em> steht</h2>
+      </div>
+    </div>
+
+    <div class="values-grid">
+      <article class="value-card reveal">
+        <span class="value-num">01 · Persönliche Betreuung</span>
+        <h3>Ruhe statt Hektik</h3>
+        <p>
+          Jeder Gast startet mit einem anderen Gefühl – ob pure Vorfreude oder leichtes Kribbeln. Ich erkläre jeden Schritt verständlich und ohne Zeitdruck, damit du dich ab der ersten Minute wohlfühlst.
+        </p>
+      </article>
+
+      <article class="value-card reveal">
+        <span class="value-num">02 · Geprüfte Technik</span>
+        <h3>Modernes Tandem-Material</h3>
+        <p>
+          Wir fliegen mit aktueller, gewarteter Ausrüstung (blauer PHI-Tandemschirm, bequemes Passagier-Gurtzeug, frisch gepackter Rettungsschirm und Helm). Alles wird vor jedem Start per Partnercheck geprüft.
+        </p>
+      </article>
+
+      <article class="value-card reveal">
+        <span class="value-num">03 · Flexibel am Berg</span>
+        <h3>Immer im besten Flugwetter</h3>
+        <p>
+          Kampenwand, Hochfelln und Hochries reagieren unterschiedlich auf Windrichtung und Tageszeit. Durch deine bis zu 3 Wunschtermine finden wir gemeinsam das optimale Wetterfenster im Chiemgau.
+        </p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ABSCHLUSS-CTA -->
+  <section class="content-section" style="padding-top: 0;">
+    <div class="cta-banner reveal">
+      <div>
+        <div class="section-kicker">Lust abzuheben?</div>
+        <h2>Finde deinen perfekten <em>Flugtag</em></h2>
+        <p>Wähle im Live-Kalender bis zu 3 Wunschtermine – oder lies zuerst unsere wichtigsten Tipps vor dem Flug.</p>
+      </div>
+      <div class="cta-banner-actions">
+        <button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Wunschtermine wählen</button>
+        <a href="infos-faq.html" class="btn-ghost">Infos &amp; FAQs lesen</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-brand">© 2026 New Horizon Paragliding · Kampenwand · Hochfelln · Hochries</span>
+    <nav class="footer-nav" aria-label="Footer-Navigation">
+      <a href="index.html">Tandemflüge</a>
+      <a href="ueber-mich.html">Über mich</a>
+      <a href="infos-faq.html">Infos &amp; FAQs</a>
+    </nav>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+

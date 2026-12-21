@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infos &amp; FAQs – New Horizon Paragliding im Chiemgau</title>
+  <meta name="description" content="Alle wichtigen Infos und häufige Fragen rund um deinen Tandemflug im Chiemgau: Kleidung, Gewicht, Wetter, Treffpunkt, Foto- &amp; Videopaket und Terminwahl." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVIGATION (3 SEITEN: TANDEMFLÜGE · ÜBER MICH · INFOS & FAQS) -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 13.5C6.5 6.8 21.5 6.8 24.5 13.5" />
+          <path d="M6.8 12.6L14 21.5L21.2 12.6" stroke-width="1.35" opacity="0.82" />
+          <circle cx="14" cy="22.3" r="1.4" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>New Horizon</strong>
+        <span>Paragliding · Chiemgau</span>
+      </div>
+    </a>
+
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html">Tandemflüge</a></li>
+        <li><a href="ueber-mich.html">Über mich</a></li>
+        <li><a href="infos-faq.html" class="active" aria-current="page">Infos &amp; FAQs</a></li>
+        <li><button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Termin anfragen</button></li>
+      </ul>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Tag-/Nachtmodus wechseln">☀️ Tag</button>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menü öffnen">☰</button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <a href="index.html" onclick="closeMobileMenu()">Tandemflüge</a>
+    <a href="ueber-mich.html" onclick="closeMobileMenu()">Über mich</a>
+    <a href="infos-faq.html" class="active" onclick="closeMobileMenu()">Infos &amp; FAQs</a>
+    <button type="button" class="btn-primary" onclick="closeMobileMenu(); openBookingModal('Thermikflug (180 €)', null)">Termin anfragen</button>
+  </nav>
+
+  <!-- UNTERSEITEN-HERO -->
+  <section class="subpage-hero">
+    <div class="subpage-hero-media">
+      <img src="kampenwand-stage1b-approach.jpg" alt="Blick über das Priental hinauf zur Kampenwand im Chiemgau" />
+    </div>
+    <canvas class="atmosphere-canvas" id="subpageAtmosphere" aria-hidden="true"></canvas>
+    <div class="subpage-hero-scrim" aria-hidden="true"></div>
+    <div class="subpage-hero-inner">
+      <div class="subpage-breadcrumb">
+        <a href="index.html">Tandemflüge</a>
+        <span>/</span>
+        <span>Infos &amp; FAQs</span>
+      </div>
+      <h1>Alles, was du vor deinem <em>Tandemflug</em> wissen musst.</h1>
+      <p>
+        Hier findest du kompakte Infos zur Vorbereitung, Checkliste für den Flugtag und ehrliche Antworten auf die häufigsten Fragen.
+      </p>
+    </div>
+  </section>
+
+  <!-- PRAKTISCHE INFOS AUF EINEN BLICK -->
+  <section class="content-section" id="infos">
+    <div class="section-header-row reveal">
+      <div>
+        <div class="section-kicker">Checkliste · Vor dem Flug</div>
+        <h2 class="section-title">Wichtige Infos <em>auf einen Blick</em></h2>
+      </div>
+    </div>
+
+    <div class="info-cards-grid">
+      <article class="info-card reveal">
+        <div class="info-card-icon" aria-hidden="true">🥾</div>
+        <h3>Kleidung &amp; Schuhe</h3>
+        <ul>
+          <li>Knöchelhohe, feste Wanderschuhe oder stabile Sportschuhe</li>
+          <li>Winddichte Jacke &amp; lange Hose (in der Luft ist es kühler)</li>
+          <li>Sonnenbrille – Helm &amp; Gurtzeug bringe ich mit</li>
+        </ul>
+      </article>
+
+      <article class="info-card reveal">
+        <div class="info-card-icon" aria-hidden="true">⚖️</div>
+        <h3>Voraussetzungen</h3>
+        <ul>
+          <li>Keinerlei Vorkenntnisse nötig</li>
+          <li>Ein paar zügige Schritte beim Start bergab genügen</li>
+          <li>Passagiergewicht je nach Wind ca. 35 kg bis 110 kg</li>
+        </ul>
+      </article>
+
+      <article class="info-card reveal">
+        <div class="info-card-icon" aria-hidden="true">⏱️</div>
+        <h3>Zeitbedarf &amp; Bergbahn</h3>
+        <ul>
+          <li>Gesamtdauer ca. 1,5 bis 2 Stunden (inkl. Auffahrt &amp; Briefing)</li>
+          <li>Mit Foto-/Videopaket plane ca. 10 Min. zusätzlich ein</li>
+          <li>Bergbahnticket wird vor Ort separat gelöst</li>
+        </ul>
+      </article>
+
+      <article class="info-card reveal">
+        <div class="info-card-icon" aria-hidden="true">🌤️</div>
+        <h3>Wetter &amp; Bergwahl</h3>
+        <ul>
+          <li>Sicherheit geht immer vor – bei schlechtem Wetter verschieben wir kostenlos</li>
+          <li>Finale Bergwahl (Kampenwand, Hochfelln, Hochries) nach Windlage</li>
+          <li>Bis zu 3 Wunschtermine für maximale Planungssicherheit</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- HÄUFIGE FRAGEN (AKKORDEON) -->
+  <section class="content-section" id="faq" style="padding-top: 1rem;">
+    <div class="faq-layout">
+      <div class="faq-intro reveal">
+        <div class="section-kicker">Häufige Fragen</div>
+        <h2 class="section-title">Gut zu <em>wissen</em></h2>
+        <p style="color: var(--text-muted); margin-bottom: 1.5rem;">
+          Du hast noch eine spezielle Frage zu deinem Wunschberg, einem Gruppenflug oder besonderen Wünschen? Schreib mir einfach direkt über die Terminanfrage.
+        </p>
+        <button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Direkt anfragen</button>
+      </div>
+
+      <div class="faq-list" id="faqList">
+        <div class="faq-item open reveal">
+          <button type="button" class="faq-trigger" aria-expanded="true">
+            <span>An welchem Berg fliegen wir genau?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-content">
+              <p>
+                Wir fliegen an der Kampenwand, am Hochfelln und an der Hochries. Wenn du einen Wunschberg hast, schreib ihn gerne einfach in das Nachrichtenfeld deiner Anfrage – letztlich entscheiden wir kurzfristig nach Windrichtung und Wetterlage, wo wir die schönsten und sichersten Bedingungen haben.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Wie funktioniert die Auswahl von bis zu 3 Wunschterminen?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-content">
+              <p>
+                Gleitschirmfliegen ist wetterabhängig. Im Live-Kalender wählst du bis zu 3 freie Tage und Uhrzeiten aus, die für dich passen. Ich prüfe kurzfristig die lokale Wetter- und Windprognose und bestätige dir den optimalen Termin rechtzeitig vorab.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Brauche ich Vorkenntnisse oder besondere Fitness?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-content">
+              <p>
+                Nein, du brauchst keinerlei Vorkenntnisse. Wenn du beim Start ein paar Schritte zügig bergab laufen kannst, bist du bestens vorbereitet. Das Gewicht sollte je nach Wind zwischen ca. 35 kg und 110 kg liegen.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Was ist, wenn ich Höhenangst habe?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-content">
+              <p>
+                Fast alle Passagiere mit Höhenangst spüren in der Luft überraschenderweise gar kein Schwindelgefühl. Da du sicher im Gurtzeug sitzt und keine direkte Verbindung zum Boden hast, fühlt es sich wie ruhiges Schweben an – kein freier Fall und kein Sprung.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Wie funktioniert das Foto- und Videopaket (+40 €)?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-content">
+              <p>
+                Während des gesamten Fluges nehme ich hochauflösende Fotos und Videos mit der Action-Cam am Teleskopstick auf. Das Paket kostet 40 € zusätzlich zum Flugpreis, wir planen dafür ca. 10 Minuten mehr Zeit für die Datenübergabe ein und du erhältst deine Aufnahmen direkt nach der Landung.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Können wir zu zweit oder als Gruppe gleichzeitig fliegen?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-content">
+              <p>
+                Ja! Für Couple- oder Gruppenflüge organisiere ich befreundete, erfahrene Tandempiloten, damit ihr gemeinsam in der Luft seid. Am Flugpreis (140 € Gleitflug / 180 € Thermikflug pro Person) ändert sich dadurch nichts – einfach die Personenanzahl angeben und anfragen.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Was muss ich mitbringen und was passiert bei schlechtem Wetter?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-content">
+              <p>
+                Bitte bring knöchelhohe, feste Schuhe, eine winddichte Jacke und eine lange Hose mit. Helm und Gurtzeug stelle ich. Sollte das Wetter nicht mitspielen, verschieben wir deinen Termin selbstverständlich kostenlos auf einen neuen Wunschtag.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="faq-item reveal">
+          <button type="button" class="faq-trigger" aria-expanded="false">
+            <span>Wie lange ist ein Gutschein gültig und wie löse ich ihn ein?</span>
+            <span class="faq-icon" aria-hidden="true"></span>
+          </button>
+          <div class="faq-panel">
+            <div class="faq-content">
+              <p>
+                Alle Gutscheine sind 3 Jahre gültig. Zum Einlösen wählst du einfach über „Termin anfragen“ deine bis zu 3 Wunschtermine aus und schreibst deinen Gutschein-Code kurz mit ins Nachrichtenfeld.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABSCHLUSS-CTA -->
+  <section class="content-section" style="padding-top: 0;">
+    <div class="cta-banner reveal">
+      <div>
+        <div class="section-kicker">Noch unsicher oder schon bereit?</div>
+        <h2>Sichere dir jetzt deine <em>Wunschtermine</em></h2>
+        <p>Schau dir auch den Flugablauf und unsere Flughighlights auf der Startseite an.</p>
+      </div>
+      <div class="cta-banner-actions">
+        <button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Wunschtermine wählen</button>
+        <a href="index.html#galerie" class="btn-ghost">Flughighlights ansehen</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-brand">© 2026 New Horizon Paragliding · Kampenwand · Hochfelln · Hochries</span>
+    <nav class="footer-nav" aria-label="Footer-Navigation">
+      <a href="index.html">Tandemflüge</a>
+      <a href="ueber-mich.html">Über mich</a>
+      <a href="infos-faq.html">Infos &amp; FAQs</a>
+    </nav>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
