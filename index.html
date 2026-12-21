@@ -2787,17 +2787,30 @@
     const CAL_TZ = 'Europe/Berlin';
     const monthNames = ['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
 
+    const CAL_EVENT_MAP = {
+      'Gleitflug (140 €)': { slug: 'gleitflug', durationMin: 80 },
+      'Gleitflug + Foto/Video (180 €)': { slug: 'gleitflug-mit-foto-und-videopaket', durationMin: 90 },
+      'Thermikflug (180 €)': { slug: 'thermikflug', durationMin: 90 },
+      'Thermikflug + Foto/Video (220 €)': { slug: 'thermikflug-mit-foto-und-videopaket', durationMin: 100 },
+      'Couple- / Gruppenflug (auf Anfrage)': { slug: 'thermikflug', durationMin: 90 }
+    };
+
     let calDate = new Date();
     calDate.setDate(1);
     let focusedDateIso = null;
+    let lastActiveSlug = null;
     let selectedSlots = []; // [{ dateIso, start, timeLabel }] (max 3)
     const monthSlotsCache = {}; // key: `${slug}|${YYYY-MM}` -> { 'YYYY-MM-DD': [{ start, timeLabel }] }
     let activeLoadToken = 0;
 
-    function getActiveCalSlug() {
+    function getActiveCalConfig() {
       const sel = document.getElementById('modalPackage');
       const val = sel ? sel.value : 'Thermikflug (180 €)';
-      return val.startsWith('Gleitflug') ? 'gleitflug' : 'thermikflug';
+      return CAL_EVENT_MAP[val] || CAL_EVENT_MAP['Thermikflug (180 €)'];
+    }
+
+    function getActiveCalSlug() {
+      return getActiveCalConfig().slug;
     }
 
     function formatGermanDate(iso) {
@@ -2928,7 +2941,7 @@
 
       const year = calDate.getFullYear();
       const month = calDate.getMonth();
-      const slug = getActiveCalSlug();
+      const { slug, durationMin } = getActiveCalConfig();
       const token = ++activeLoadToken;
 
       calMonthLabel.textContent = `${monthNames[month]} ${year}`;
@@ -2941,7 +2954,7 @@
         const availCount = Object.keys(dayMap).length;
         setCalLiveStatus(
           availCount > 0
-            ? `${availCount} freie Tage im ${monthNames[month]} verfügbar`
+            ? `${availCount} freie Tage im ${monthNames[month]} · Dauer ${durationMin} Min.`
             : `Keine freien Termine im ${monthNames[month]} – wähle den nächsten Monat`,
           false
         );
@@ -3004,9 +3017,13 @@
     };
 
     window.onModalPackageChange = function () {
-      // Beim Wechsel zwischen Gleitflug (80 Min) und Thermikflug (90 Min) Slots sauber neu abgleichen
-      selectedSlots = [];
-      focusedDateIso = null;
+      // Beim Wechsel zwischen Paketen (80 / 90 / 100 Min) Slots sauber neu abgleichen
+      const nextSlug = getActiveCalSlug();
+      if (nextSlug !== lastActiveSlug) {
+        selectedSlots = [];
+        focusedDateIso = null;
+        lastActiveSlug = nextSlug;
+      }
       renderCalendar();
     };
 
@@ -3025,6 +3042,13 @@
           select.value = 'Couple- / Gruppenflug (auf Anfrage)';
         }
       }
+
+      const nextSlug = getActiveCalSlug();
+      if (lastActiveSlug && nextSlug !== lastActiveSlug) {
+        selectedSlots = [];
+        focusedDateIso = null;
+      }
+      lastActiveSlug = nextSlug;
 
       const status = document.getElementById('modalStatus');
       if (status) {
