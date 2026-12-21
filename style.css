@@ -913,6 +913,60 @@ html.js-anim .reveal:not(.is-visible) {
 .package-card .btn-primary,
 .package-card .btn-ghost { width: 100%; }
 
+.price-footnote {
+  margin-top: 1.5rem;
+  font-size: 0.84rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   RECHTLICHE SEITEN (impressum.html)
+   ========================================================================== */
+.legal-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 28px;
+  padding: clamp(1.8rem, 4vw, 3.2rem);
+  box-shadow: var(--card-shadow);
+  max-width: 920px;
+}
+
+.legal-section + .legal-section {
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.legal-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+  font-weight: 700;
+  margin-bottom: 0.7rem;
+  color: var(--text-main);
+}
+
+.legal-section p {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+  line-height: 1.72;
+}
+
+.legal-section p + p {
+  margin-top: 0.7rem;
+}
+
+.legal-section a {
+  color: var(--wing-blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.legal-section a:hover {
+  color: var(--sundowner-gold);
+  text-decoration: underline;
+}
+
 /* ==========================================================================
    3. GUTSCHEIN-MODUL (MODAL AUF KLICK AUS DEN FLUGKACHELN)
    ========================================================================== */

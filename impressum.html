@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Impressum – New Horizon Paragliding</title>
+  <meta name="description" content="Impressum und gesetzliche Anbieterkennzeichnung gemäß § 5 DDG für New Horizon Paragliding, Inhaber Laurent Eherler, Bad Feilnbach." />
+  <meta name="robots" content="noindex, follow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <header class="navbar" id="navbar">
+    <a href="index.html" class="brand">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 13.5C6.5 6.8 21.5 6.8 24.5 13.5" />
+          <path d="M6.8 12.6L14 21.5L21.2 12.6" stroke-width="1.35" opacity="0.82" />
+          <circle cx="14" cy="22.3" r="1.4" fill="currentColor" stroke="none" />
+        </svg>
+      </div>
+      <div class="brand-text">
+        <strong>New Horizon</strong>
+        <span>Paragliding · Chiemgau</span>
+      </div>
+    </a>
+
+    <div class="nav-right">
+      <ul class="nav-links">
+        <li><a href="index.html">Tandemflüge</a></li>
+        <li><a href="ueber-mich.html">Über mich</a></li>
+        <li><a href="ablauf-faq.html">Ablauf &amp; FAQs</a></li>
+        <li><a href="galerie.html">Galerie</a></li>
+        <li><button type="button" class="btn-primary" onclick="openBookingModal('Thermikflug (180 €)', null)">Termin anfragen</button></li>
+      </ul>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Tag-/Nachtmodus wechseln">☀️ Tag</button>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Menü öffnen">☰</button>
+    </div>
+  </header>
+
+  <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile Navigation">
+    <a href="index.html" onclick="closeMobileMenu()">Tandemflüge</a>
+    <a href="ueber-mich.html" onclick="closeMobileMenu()">Über mich</a>
+    <a href="ablauf-faq.html" onclick="closeMobileMenu()">Ablauf &amp; FAQs</a>
+    <a href="galerie.html" onclick="closeMobileMenu()">Galerie</a>
+    <button type="button" class="btn-primary" onclick="closeMobileMenu(); openBookingModal('Thermikflug (180 €)', null)">Termin anfragen</button>
+  </nav>
+
+  <!-- UNTERSEITEN-HERO -->
+  <section class="subpage-hero" style="min-height: 36vh;">
+    <div class="subpage-hero-media">
+      <img src="kampenwand-sundowner.jpg" alt="Kampenwand im Chiemgau im Abendlicht" />
+    </div>
+    <canvas class="atmosphere-canvas" id="subpageAtmosphere" aria-hidden="true"></canvas>
+    <div class="subpage-hero-scrim" aria-hidden="true"></div>
+    <div class="subpage-hero-inner">
+      <div class="subpage-breadcrumb">
+        <a href="index.html">Tandemflüge</a>
+        <span>/</span>
+        <span>Impressum</span>
+      </div>
+      <h1><em>Impressum</em></h1>
+      <p>Gesetzliche Anbieterkennzeichnung gemäß § 5 Digitale-Dienste-Gesetz (DDG).</p>
+    </div>
+  </section>
+
+  <!-- IMPRESSUM-INHALT -->
+  <section class="content-section">
+    <div class="legal-card reveal">
+
+      <div class="legal-section">
+        <h2>Angaben gemäß § 5 DDG</h2>
+        <p>
+          <strong>New Horizon Paragliding</strong><br />
+          Inhaber: Laurent Eherler (Einzelunternehmen)<br />
+          Pater-Petrus-Straße 5<br />
+          83075 Bad Feilnbach<br />
+          Deutschland
+        </p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Kontakt</h2>
+        <p>
+          E-Mail: <a href="mailto:info@new-horizon-paragliding.de">info@new-horizon-paragliding.de</a><br />
+          <!-- Optional Telefonnummer hier ergänzen: Telefon: <a href="tel:+49...">+49 ...</a><br /> -->
+          Direkte elektronische Anfrage: <a href="#" onclick="event.preventDefault(); openBookingModal('Thermikflug (180 €)', null)">Online-Termin- &amp; Kontaktanfrage</a>
+        </p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Umsatzsteuer-Hinweis (Kleinunternehmerregelung)</h2>
+        <p>
+          Es handelt sich um ein Kleinunternehmen im Sinne von § 19 UStG. Gemäß § 19 Abs. 1 UStG wird keine Umsatzsteuer erhoben und daher auch nicht ausgewiesen.
+        </p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Luftrechtliche Zulassung &amp; zuständige Stellen</h2>
+        <p>
+          Die gewerblichen Tandem-Gleitschirmflüge erfolgen mit gültiger Passagierflugberechtigung für Luftsportgeräte (Gleitschirm) nach der Verordnung über Luftfahrtpersonal (LuftPersV).
+        </p>
+        <p>
+          <strong>Zuständiger beliehener Verband (Lizenzierung &amp; Luftsport-Fachaufsicht nach § 31c LuftVG):</strong><br />
+          Deutscher Hängegleiterverband e.V. (DHV), Am Hoffeld 4, 83703 Gmund am Tegernsee
+        </p>
+        <p>
+          <strong>Zuständige obere Luftfahrtbehörde (Bayern Süd):</strong><br />
+          Regierung von Oberbayern – Luftamt Südbayern, Maximilianstraße 39, 80538 München
+        </p>
+        <!-- Optional Halter-/Passagierhaftpflichtversicherung (DL-InfoV) hier ergänzen sobald Versicherer-Daten vorliegen -->
+      </div>
+
+      <div class="legal-section">
+        <h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2>
+        <p>
+          Laurent Eherler<br />
+          Pater-Petrus-Straße 5<br />
+          83075 Bad Feilnbach
+        </p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Verbraucherstreitbeilegung (§ 36 VSBG)</h2>
+        <p>
+          Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+        </p>
+      </div>
+
+      <div class="legal-section">
+        <h2>Urheberrecht &amp; Haftung für Inhalte</h2>
+        <p>
+          Die auf dieser Website veröffentlichten Inhalte, Texte und Fotografien unterliegen dem deutschen Urheberrecht. Jede Vervielfältigung, Bearbeitung oder Verbreitung außerhalb der Grenzen des Urheberrechts bedarf der vorherigen schriftlichen Zustimmung des jeweiligen Rechteinhabers.
+        </p>
+        <p>
+          Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Für die Inhalte externer verlinkter Websites übernehmen wir keine Gewähr; für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="footer-brand">© 2026 New Horizon Paragliding · Kampenwand · Hochfelln · Hochries</span>
+    <nav class="footer-nav" aria-label="Footer-Navigation">
+      <a href="index.html">Tandemflüge</a>
+      <a href="ueber-mich.html">Über mich</a>
+      <a href="ablauf-faq.html">Ablauf &amp; FAQs</a>
+      <a href="galerie.html">Galerie</a>
+      <a href="impressum.html">Impressum</a>
+    </nav>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
