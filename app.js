@@ -864,6 +864,7 @@
       this.active = true;
       this.zoomFactor = 1;
       this.intensity = options.intensity || 1;
+      this.cloudsOnly = Boolean(options.cloudsOnly);
       this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       this.sprites = [
         createCloudSprite(11, 'gold'),
@@ -873,18 +874,31 @@
         createCloudSprite(89, 'cirrus')
       ];
 
-      this.clouds = [
-        { x: 0.08, y: 0.09, scale: 1.08, speed: 0.013, alpha: 0.78, sprite: 1, driftAmp: 5, phase: 0.2 },
-        { x: 0.38, y: 0.07, scale: 1.26, speed: 0.010, alpha: 0.72, sprite: 4, driftAmp: 4, phase: 1.6 },
-        { x: 0.72, y: 0.11, scale: 1.18, speed: 0.015, alpha: 0.85, sprite: 0, driftAmp: 6, phase: 2.9 },
-        { x: 0.18, y: 0.17, scale: 0.96, speed: 0.018, alpha: 0.74, sprite: 2, driftAmp: 6, phase: 0.9 },
-        { x: 0.52, y: 0.15, scale: 1.12, speed: 0.014, alpha: 0.76, sprite: 3, driftAmp: 5, phase: 3.4 },
-        { x: 0.88, y: 0.19, scale: 1.30, speed: 0.019, alpha: 0.88, sprite: 0, driftAmp: 5, phase: 4.5 },
-        { x: 0.31, y: 0.24, scale: 1.04, speed: 0.021, alpha: 0.70, sprite: 2, driftAmp: 4, phase: 2.1 },
-        { x: 0.67, y: 0.26, scale: 1.20, speed: 0.017, alpha: 0.82, sprite: 3, driftAmp: 4, phase: 5.2 },
-        { x: 0.96, y: 0.28, scale: 0.98, speed: 0.015, alpha: 0.66, sprite: 1, driftAmp: 3, phase: 3.9 },
-        { x: -0.14, y: 0.22, scale: 1.14, speed: 0.016, alpha: 0.74, sprite: 4, driftAmp: 5, phase: 1.1 }
-      ];
+      this.clouds = this.cloudsOnly
+        ? [
+            // Feine, natürliche Schleier- und Cirruswolken im oberen Abendhimmel (lässt Sonne, Gleitschirm & Licht komplett unverfälscht)
+            { x: 0.06, y: 0.08, scale: 1.22, speed: 0.014, alpha: 0.62, sprite: 1, driftAmp: 4, phase: 0.2 },
+            { x: 0.36, y: 0.06, scale: 1.34, speed: 0.010, alpha: 0.56, sprite: 4, driftAmp: 3, phase: 1.7 },
+            { x: 0.70, y: 0.10, scale: 1.28, speed: 0.016, alpha: 0.66, sprite: 1, driftAmp: 5, phase: 2.8 },
+            { x: 0.19, y: 0.16, scale: 1.08, speed: 0.020, alpha: 0.58, sprite: 4, driftAmp: 5, phase: 0.9 },
+            { x: 0.54, y: 0.15, scale: 1.20, speed: 0.015, alpha: 0.64, sprite: 0, driftAmp: 4, phase: 3.4 },
+            { x: 0.88, y: 0.18, scale: 1.32, speed: 0.021, alpha: 0.62, sprite: 1, driftAmp: 4, phase: 4.5 },
+            { x: 0.28, y: 0.24, scale: 1.12, speed: 0.023, alpha: 0.54, sprite: 2, driftAmp: 4, phase: 2.1 },
+            { x: 0.66, y: 0.25, scale: 1.24, speed: 0.018, alpha: 0.60, sprite: 0, driftAmp: 3, phase: 5.1 },
+            { x: -0.16, y: 0.21, scale: 1.18, speed: 0.017, alpha: 0.56, sprite: 4, driftAmp: 4, phase: 1.2 }
+          ]
+        : [
+            { x: 0.08, y: 0.09, scale: 1.08, speed: 0.013, alpha: 0.78, sprite: 1, driftAmp: 5, phase: 0.2 },
+            { x: 0.38, y: 0.07, scale: 1.26, speed: 0.010, alpha: 0.72, sprite: 4, driftAmp: 4, phase: 1.6 },
+            { x: 0.72, y: 0.11, scale: 1.18, speed: 0.015, alpha: 0.85, sprite: 0, driftAmp: 6, phase: 2.9 },
+            { x: 0.18, y: 0.17, scale: 0.96, speed: 0.018, alpha: 0.74, sprite: 2, driftAmp: 6, phase: 0.9 },
+            { x: 0.52, y: 0.15, scale: 1.12, speed: 0.014, alpha: 0.76, sprite: 3, driftAmp: 5, phase: 3.4 },
+            { x: 0.88, y: 0.19, scale: 1.30, speed: 0.019, alpha: 0.88, sprite: 0, driftAmp: 5, phase: 4.5 },
+            { x: 0.31, y: 0.24, scale: 1.04, speed: 0.021, alpha: 0.70, sprite: 2, driftAmp: 4, phase: 2.1 },
+            { x: 0.67, y: 0.26, scale: 1.20, speed: 0.017, alpha: 0.82, sprite: 3, driftAmp: 4, phase: 5.2 },
+            { x: 0.96, y: 0.28, scale: 0.98, speed: 0.015, alpha: 0.66, sprite: 1, driftAmp: 3, phase: 3.9 },
+            { x: -0.14, y: 0.22, scale: 1.14, speed: 0.016, alpha: 0.74, sprite: 4, driftAmp: 5, phase: 1.1 }
+          ];
 
       this.motes = Array.from({ length: 20 }, (_, i) => ({
         x: ((i * 73) % 100) / 100,
@@ -939,92 +953,97 @@
       const h = this.h;
       ctx.clearRect(0, 0, w, h);
 
-      const sunX = w * 0.92;
-      const sunY = h * 0.46;
+      const sunX = w * (this.cloudsOnly ? 0.71 : 0.92);
+      const sunY = h * (this.cloudsOnly ? 0.38 : 0.46);
       const rayPulse = 0.86 + 0.14 * Math.sin(t * 0.42);
       const zoomBoost = 1 + (this.zoomFactor - 1) * 0.16;
 
-      ctx.save();
-      const rays = [
-        { angle: -2.62, spread: 0.16, len: 1.15, a: 0.09 },
-        { angle: -2.84, spread: 0.12, len: 1.05, a: 0.11 },
-        { angle: -3.02, spread: 0.18, len: 1.2,  a: 0.085 },
-        { angle: -2.42, spread: 0.14, len: 0.92, a: 0.07 }
-      ];
+      if (!this.cloudsOnly) {
+        ctx.save();
+        const rays = [
+          { angle: -2.62, spread: 0.16, len: 1.15, a: 0.09 },
+          { angle: -2.84, spread: 0.12, len: 1.05, a: 0.11 },
+          { angle: -3.02, spread: 0.18, len: 1.2,  a: 0.085 },
+          { angle: -2.42, spread: 0.14, len: 0.92, a: 0.07 }
+        ];
 
-      rays.forEach((ray, idx) => {
-        const sway = Math.sin(t * (0.24 + idx * 0.05) + idx * 1.4) * 0.032;
-        const ang = ray.angle + sway;
-        const length = Math.max(w, h) * ray.len;
-        const x1 = sunX + Math.cos(ang - ray.spread) * length;
-        const y1 = sunY + Math.sin(ang - ray.spread) * length;
-        const x2 = sunX + Math.cos(ang + ray.spread) * length;
-        const y2 = sunY + Math.sin(ang + ray.spread) * length;
+        rays.forEach((ray, idx) => {
+          const sway = Math.sin(t * (0.24 + idx * 0.05) + idx * 1.4) * 0.032;
+          const ang = ray.angle + sway;
+          const length = Math.max(w, h) * ray.len;
+          const x1 = sunX + Math.cos(ang - ray.spread) * length;
+          const y1 = sunY + Math.sin(ang - ray.spread) * length;
+          const x2 = sunX + Math.cos(ang + ray.spread) * length;
+          const y2 = sunY + Math.sin(ang + ray.spread) * length;
 
-        const grad = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, length * 0.85);
-        const alpha = ray.a * rayPulse * this.intensity * zoomBoost;
-        grad.addColorStop(0, `rgba(255, 202, 134, ${alpha.toFixed(3)})`);
-        grad.addColorStop(0.42, `rgba(246, 158, 104, ${(alpha * 0.5).toFixed(3)})`);
-        grad.addColorStop(1, 'rgba(246, 158, 104, 0)');
+          const grad = ctx.createRadialGradient(sunX, sunY, 10, sunX, sunY, length * 0.85);
+          const alpha = ray.a * rayPulse * this.intensity * zoomBoost;
+          grad.addColorStop(0, `rgba(255, 202, 134, ${alpha.toFixed(3)})`);
+          grad.addColorStop(0.42, `rgba(246, 158, 104, ${(alpha * 0.5).toFixed(3)})`);
+          grad.addColorStop(1, 'rgba(246, 158, 104, 0)');
 
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.moveTo(sunX, sunY);
-        ctx.lineTo(x1, y1);
-        ctx.lineTo(x2, y2);
-        ctx.closePath();
-        ctx.fill();
-      });
-      ctx.restore();
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.moveTo(sunX, sunY);
+          ctx.lineTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.closePath();
+          ctx.fill();
+        });
+        ctx.restore();
+      }
 
       const cloudZoomScale = 1 + Math.min(this.zoomFactor - 1, 2.5) * 0.18;
+      const sunCenterNorm = this.cloudsOnly ? 0.71 : 0.78;
       this.clouds.forEach((cl) => {
         cl.x += cl.speed * dt;
         if (cl.x > 1.34) cl.x = -0.34;
 
         const sprite = this.sprites[cl.sprite];
-        const cw = Math.max(w * 0.34, 280) * cl.scale * cloudZoomScale;
+        const cw = Math.max(w * 0.36, 300) * cl.scale * cloudZoomScale;
         const ch = cw * (sprite.height / sprite.width);
         const px = cl.x * w - cw * 0.5;
         const py = cl.y * h + Math.sin(t * 0.35 + cl.phase) * cl.driftAmp - ch * 0.5;
 
-        const sunProximity = 0.82 + 0.28 * Math.max(0, 1 - Math.abs(cl.x - 0.78));
+        const sunProximity = 0.84 + 0.24 * Math.max(0, 1 - Math.abs(cl.x - sunCenterNorm));
         ctx.save();
-        ctx.globalAlpha = Math.min(0.92, cl.alpha * sunProximity * this.intensity);
+        ctx.globalAlpha = Math.min(0.88, cl.alpha * sunProximity * this.intensity);
         ctx.drawImage(sprite, px, py, cw, ch);
         ctx.restore();
       });
 
-      ctx.save();
-      ctx.globalCompositeOperation = 'lighter';
-      const glowRadius = Math.max(w, h) * 0.44;
-      const horizonGlow = ctx.createRadialGradient(w * 0.88, h * 0.36, 0, w * 0.88, h * 0.36, glowRadius);
-      const hAlpha = (0.11 + 0.04 * Math.sin(t * 0.55)) * this.intensity;
-      horizonGlow.addColorStop(0, `rgba(255, 204, 142, ${hAlpha.toFixed(3)})`);
-      horizonGlow.addColorStop(0.5, `rgba(240, 148, 96, ${(hAlpha * 0.34).toFixed(3)})`);
-      horizonGlow.addColorStop(1, 'rgba(240, 148, 96, 0)');
-      ctx.fillStyle = horizonGlow;
-      ctx.fillRect(0, 0, w, h);
-      ctx.restore();
+      if (!this.cloudsOnly) {
+        ctx.save();
+        ctx.globalCompositeOperation = 'lighter';
+        const glowRadius = Math.max(w, h) * 0.44;
+        const horizonGlow = ctx.createRadialGradient(w * 0.88, h * 0.36, 0, w * 0.88, h * 0.36, glowRadius);
+        const hAlpha = (0.11 + 0.04 * Math.sin(t * 0.55)) * this.intensity;
+        horizonGlow.addColorStop(0, `rgba(255, 204, 142, ${hAlpha.toFixed(3)})`);
+        horizonGlow.addColorStop(0.5, `rgba(240, 148, 96, ${(hAlpha * 0.34).toFixed(3)})`);
+        horizonGlow.addColorStop(1, 'rgba(240, 148, 96, 0)');
+        ctx.fillStyle = horizonGlow;
+        ctx.fillRect(0, 0, w, h);
+        ctx.restore();
 
-      this.motes.forEach((m) => {
-        m.x += m.vx * dt;
-        m.y += m.vy * dt;
-        if (m.x > 1.05) m.x = -0.05;
-        if (m.y < 0.05) m.y = 0.72;
+        this.motes.forEach((m) => {
+          m.x += m.vx * dt;
+          m.y += m.vy * dt;
+          if (m.x > 1.05) m.x = -0.05;
+          if (m.y < 0.05) m.y = 0.72;
 
-        const twinkle = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 1.15 + m.phase));
-        const mx = m.x * w;
-        const my = m.y * h;
-        const rad = m.r * (1.8 + 0.6 * twinkle);
-        const mg = ctx.createRadialGradient(mx, my, 0, mx, my, rad * 3);
-        mg.addColorStop(0, `rgba(255, 224, 174, ${(0.42 * twinkle * this.intensity).toFixed(3)})`);
-        mg.addColorStop(1, 'rgba(255, 200, 132, 0)');
-        ctx.fillStyle = mg;
-        ctx.beginPath();
-        ctx.arc(mx, my, rad * 3, 0, Math.PI * 2);
-        ctx.fill();
-      });
+          const twinkle = 0.25 + 0.75 * (0.5 + 0.5 * Math.sin(t * 1.15 + m.phase));
+          const mx = m.x * w;
+          const my = m.y * h;
+          const rad = m.r * (1.8 + 0.6 * twinkle);
+          const mg = ctx.createRadialGradient(mx, my, 0, mx, my, rad * 3);
+          mg.addColorStop(0, `rgba(255, 224, 174, ${(0.42 * twinkle * this.intensity).toFixed(3)})`);
+          mg.addColorStop(1, 'rgba(255, 200, 132, 0)');
+          ctx.fillStyle = mg;
+          ctx.beginPath();
+          ctx.arc(mx, my, rad * 3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
     }
   }
 
@@ -1225,8 +1244,8 @@
     const heroCanvas = document.getElementById('heroAtmosphere');
     const ablaufCanvas = document.getElementById('ablaufAtmosphere');
     const subpageCanvas = document.getElementById('subpageAtmosphere');
-    if (heroCanvas) new SundownerAtmosphere(heroCanvas, { intensity: 1.05 });
-    if (subpageCanvas) new SundownerAtmosphere(subpageCanvas, { intensity: 0.72 });
+    if (heroCanvas) new SundownerAtmosphere(heroCanvas, { intensity: 0.92, cloudsOnly: true });
+    if (subpageCanvas) new SundownerAtmosphere(subpageCanvas, { intensity: 0.7, cloudsOnly: true });
     const ablaufAtmo = ablaufCanvas ? new SundownerAtmosphere(ablaufCanvas, { intensity: 0.92 }) : null;
 
     // Dezente Maus-Parallaxe im Hero
