@@ -62,104 +62,146 @@
     </div>
   </section>
 
-  <!-- GALERIE-SEKTION -->
+  <!-- GALERIE-SEKTION (ALLE BILDER PUR UNTEREINANDER, OHNE KATEGORIEN) -->
   <section class="content-section" id="galerie">
-    <div class="gallery-toolbar reveal">
-      <div class="gallery-filters" role="tablist" aria-label="Galerie filtern">
-        <button type="button" class="filter-pill active" data-filter="alle">Alle Highlights</button>
-        <button type="button" class="filter-pill" data-filter="flug">Im Flug</button>
-        <button type="button" class="filter-pill" data-filter="kampenwand">Kampenwand</button>
-        <button type="button" class="filter-pill" data-filter="sundowner">Sundowner</button>
-      </div>
-      <span class="gallery-count" id="galleryCount">6 Highlights</span>
-    </div>
-
     <!--
       =========================================================================
-      SO FÜGST DU GANZ EINFACH NEUE FLUGHIGHLIGHTS HINZU:
-      1. Lege dein Foto (z. B. mein-flug-01.jpg) in diesen Ordner (oder in einen Unterordner wie "bilder/").
-      2. Kopiere einen der <figure class="gallery-card">...</figure>-Blöcke unten
-         und passe src, alt, data-category ("flug", "kampenwand", "sundowner"), Titel & Untertitel an.
-      3. Optional: "is-wide" (2/3-Breite), "is-fill" (1/3-Breite neben is-wide) oder "is-banner" (volle Breite).
+      SO FÜGST DU WEITERE FLUGHIGHLIGHTS HINZU:
+      1. Foto in den Ordner "galerie/" legen (z. B. galerie/13-mein-flug.jpg).
+      2. Einen <figure class="gallery-card reveal">-Block kopieren und
+         src sowie den kurzen Hover-Text in <figcaption> anpassen.
       =========================================================================
     -->
     <div class="gallery-grid" id="galleryGrid">
-      <figure class="gallery-card is-wide reveal" data-category="flug kampenwand">
+      <figure class="gallery-card reveal">
         <img
-          src="tandemflug.JPG"
-          onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='tandemflug.jpg';}"
-          alt="Tandemflug unter dem blauen Gleitschirm mit Blick über das Chiemgau"
+          src="galerie/01-startplatz-kampenwand.jpg"
+          alt="Startplatz an der Kampenwand mit Blick auf Aschau und den Chiemsee"
           loading="eager"
         />
         <div class="gallery-card-overlay">
-          <span class="gallery-card-tag">Im Flug · Chiemgau</span>
-          <figcaption>Freiheit über dem Chiemgau</figcaption>
-          <span class="gallery-card-sub">Original-Aufnahme aus der Luft – entspanntes Schweben mit Panoramablick bis zum Chiemsee.</span>
+          <figcaption>Startplatz mit Chiemsee-Blick</figcaption>
         </div>
       </figure>
 
-      <figure class="gallery-card is-fill reveal" data-category="flug kampenwand sundowner">
+      <figure class="gallery-card reveal">
         <img
-          src="kampenwand-stage4-glider.jpg"
-          alt="Blauer Phi Rondo Tandem-Gleitschirm im Sundowner-Licht vor dem Kampenwand-Gipfelkreuz"
-          loading="lazy"
+          src="galerie/02-tandemflug-chiemgau.jpg"
+          alt="Tandemflug über dem Chiemgau mit Blick bis zum Chiemsee"
+          loading="eager"
         />
         <div class="gallery-card-overlay">
-          <span class="gallery-card-tag">Kampenwand · Sundowner</span>
-          <figcaption>Im Abendlicht am Gipfelkreuz</figcaption>
-          <span class="gallery-card-sub">Der blaue PHI-Tandemschirm in ruhiger Abendthermik vor der Kampenwand.</span>
+          <figcaption>Gemeinsam über dem Chiemgau</figcaption>
         </div>
       </figure>
 
-      <figure class="gallery-card reveal" data-category="kampenwand sundowner">
+      <figure class="gallery-card reveal">
         <img
-          src="kampenwand-stage3-close.jpg"
-          alt="Kaisersäle und Gipfelkreuz der Kampenwand mit Tandem-Gleitschirm"
+          src="galerie/03-sundowner-abendflug.jpg"
+          alt="Blauer Gleitschirm im Flug vor der tiefstehenden roten Abendsonne"
           loading="lazy"
         />
         <div class="gallery-card-overlay">
-          <span class="gallery-card-tag">Kampenwand · 1.669 m</span>
-          <figcaption>Kaisersäle &amp; Chiemgau-Kreuz</figcaption>
-          <span class="gallery-card-sub">Direkt vorbei an den markanten Felszacken im goldenen Spätnachmittagslicht.</span>
+          <figcaption>Abendflug in den Sonnenuntergang</figcaption>
         </div>
       </figure>
 
-      <figure class="gallery-card reveal" data-category="kampenwand sundowner">
+      <figure class="gallery-card reveal">
         <img
-          src="kampenwand-stage2-mid.jpg"
-          alt="Blick auf die Kampenwand-Nordseite und die Steinlingalm im Abendlicht"
+          src="galerie/04-ueber-den-gipfeln.jpg"
+          alt="Flug hoch über den Alpengipfeln unter strahlender Sonne"
           loading="lazy"
         />
         <div class="gallery-card-overlay">
-          <span class="gallery-card-tag">Kampenwand · Nordseite</span>
-          <figcaption>Über Steinlingalm &amp; Grat</figcaption>
-          <span class="gallery-card-sub">Warme Farben am Fels und ruhige Abendluft über Aschau im Chiemgau.</span>
+          <figcaption>Sonne pur über den Gipfeln</figcaption>
         </div>
       </figure>
 
-      <figure class="gallery-card reveal" data-category="kampenwand sundowner">
+      <figure class="gallery-card reveal">
         <img
-          src="kampenwand-stage1b-approach.jpg"
-          alt="Weitblick über das Priental in Richtung Kampenwand im Sundowner-Licht"
+          src="galerie/05-weitblick-chiemsee.jpg"
+          alt="Tandemflug mit freiem Weitblick ins bayerische Alpenvorland und zum Chiemsee"
           loading="lazy"
         />
         <div class="gallery-card-overlay">
-          <span class="gallery-card-tag">Priental · Sundowner</span>
-          <figcaption>Abendstimmung im Priental</figcaption>
-          <span class="gallery-card-sub">Wenn die Sonne tief steht und der gesamte Alpenrand golden glüht.</span>
+          <figcaption>Weitblick ins Alpenvorland</figcaption>
         </div>
       </figure>
 
-      <figure class="gallery-card is-banner reveal" data-category="kampenwand sundowner">
+      <figure class="gallery-card reveal">
         <img
-          src="kampenwand-sundowner.jpg"
-          alt="Tal-Perspektive vom Haindorfer Berg auf die Kampenwand im abendlichen Sundowner-Licht"
+          src="galerie/06-schweben-im-abendrot.jpg"
+          alt="Gleitschirm-Silhouette am rosafarben leuchtenden Abendhimmel"
           loading="lazy"
         />
         <div class="gallery-card-overlay">
-          <span class="gallery-card-tag">Sundowner · Tal-Perspektive</span>
-          <figcaption>Kampenwand-Panorama im Sundowner</figcaption>
-          <span class="gallery-card-sub">Der weite Blick aus dem Tal hinauf in den bayerischen Abendhimmel.</span>
+          <figcaption>Lautlos in die Dämmerung</figcaption>
+        </div>
+      </figure>
+
+      <figure class="gallery-card reveal">
+        <img
+          src="galerie/07-dynamik-in-der-luft.jpg"
+          alt="Dynamische Kurve mit dem Gleitschirm vor blauem Himmel und Cumuluswolken"
+          loading="lazy"
+        />
+        <div class="gallery-card-overlay">
+          <figcaption>Dynamik in der Steilkurve</figcaption>
+        </div>
+      </figure>
+
+      <figure class="gallery-card reveal">
+        <img
+          src="galerie/08-wolkenstrasse-alpen.jpg"
+          alt="Gleitschirm unter markanten Cumuluswolken vor schneebedeckten Bergen"
+          loading="lazy"
+        />
+        <div class="gallery-card-overlay">
+          <figcaption>Unter den Cumuluswolken</figcaption>
+        </div>
+      </figure>
+
+      <figure class="gallery-card reveal">
+        <img
+          src="galerie/09-frei-an-der-wolkenbasis.jpg"
+          alt="Blick aus dem Cockpit hoch über den verschneiten Alpenkämmen"
+          loading="lazy"
+        />
+        <div class="gallery-card-overlay">
+          <figcaption>Frei wie ein Adler</figcaption>
+        </div>
+      </figure>
+
+      <figure class="gallery-card reveal">
+        <img
+          src="galerie/10-lichtspiel-voralpenland.jpg"
+          alt="Goldene Sonnenstrahlen durchbrechen die Wolken über dem grünen Tal"
+          loading="lazy"
+        />
+        <div class="gallery-card-overlay">
+          <figcaption>Goldenes Licht über dem Tal</figcaption>
+        </div>
+      </figure>
+
+      <figure class="gallery-card reveal">
+        <img
+          src="galerie/11-gipfelpanorama-sonne.jpg"
+          alt="Gleitschirmflug im Gegenlicht hoch über den Alpen"
+          loading="lazy"
+        />
+        <div class="gallery-card-overlay">
+          <figcaption>Grenzenlose Aussicht</figcaption>
+        </div>
+      </figure>
+
+      <figure class="gallery-card reveal">
+        <img
+          src="galerie/12-kampenwand-sundowner.jpg"
+          alt="Blick aus dem Tal auf die Kampenwand im warmen Sundowner-Licht"
+          loading="lazy"
+        />
+        <div class="gallery-card-overlay">
+          <figcaption>Kampenwand im Sundowner</figcaption>
         </div>
       </figure>
     </div>

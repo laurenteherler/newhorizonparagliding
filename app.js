@@ -1092,7 +1092,7 @@
       const card = visible[activeIdx];
       const img = card.querySelector('img');
       const title = card.querySelector('figcaption')?.textContent || '';
-      const sub = card.querySelector('.gallery-card-sub')?.textContent || '';
+      const sub = card.querySelector('.gallery-card-sub')?.textContent || card.querySelector('.gallery-card-tag')?.textContent || '';
       if (lbImg && img) {
         lbImg.src = img.currentSrc || img.src;
         lbImg.alt = img.alt || title;
@@ -1245,8 +1245,58 @@
       });
     }
 
-    // Scroll-Controller: Navbar + 5-stufiger QHD-Zoom
+    // Scroll-Controller: Navbar + Hero-Logo-Morph in die Kopfzeile + 5-stufiger QHD-Zoom
     const navbar = document.getElementById('navbar');
+    const navBrand = navbar ? navbar.querySelector('.brand') : null;
+    const heroLogoSlot = document.getElementById('heroLogoSlot');
+    const heroLogoStage = document.getElementById('heroLogoStage');
+    const hasHeroMorph = Boolean(navbar && navBrand && heroLogoSlot && heroLogoStage);
+    if (hasHeroMorph) {
+      document.documentElement.classList.add('has-hero-morph');
+    }
+
+    function updateHeroLogoMorph() {
+      if (!hasHeroMorph) return;
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const slotRect = heroLogoSlot.getBoundingClientRect();
+      const slotDocTop = slotRect.top + scrollY;
+      const brandRect = navBrand.getBoundingClientRect();
+
+      const startW = Math.max(slotRect.width, 1);
+      const fallbackH = window.innerWidth <= 768 ? 36 : 46;
+      const targetW = brandRect.width >= 20 ? brandRect.width : fallbackH * (1200 / 502);
+      const targetTop = brandRect.height >= 10 ? brandRect.top : (window.innerWidth <= 768 ? 12 : 14);
+      const dockDist = Math.max(150, slotDocTop - targetTop);
+      const rawT = Math.min(Math.max(scrollY / dockDist, 0), 1);
+      const easeT = smoothstep(0, 1, rawT);
+
+      heroLogoStage.style.width = `${startW.toFixed(1)}px`;
+
+      if (rawT >= 1) {
+        heroLogoStage.style.opacity = '0';
+        heroLogoStage.style.visibility = 'hidden';
+        heroLogoStage.style.pointerEvents = 'none';
+        navBrand.style.opacity = '1';
+        navBrand.style.pointerEvents = 'auto';
+        return;
+      }
+
+      const naturalY = slotDocTop - scrollY;
+      const easedY = lerp(slotDocTop, targetTop, easeT);
+      const curY = lerp(naturalY, easedY, 0.32);
+      const curX = lerp(slotRect.left, brandRect.left, easeT);
+      const curScale = lerp(1, targetW / startW, easeT);
+
+      const handoff = smoothstep(0.86, 1.0, rawT);
+      heroLogoStage.style.visibility = 'visible';
+      heroLogoStage.style.opacity = (1 - handoff).toFixed(3);
+      heroLogoStage.style.pointerEvents = handoff > 0.5 ? 'none' : 'auto';
+      heroLogoStage.style.transform = `translate3d(${curX.toFixed(2)}px, ${curY.toFixed(2)}px, 0) scale(${curScale.toFixed(4)})`;
+
+      navBrand.style.opacity = handoff.toFixed(3);
+      navBrand.style.pointerEvents = handoff > 0.5 ? 'auto' : 'none';
+    }
+
     const ablaufTrack = document.getElementById('ablaufTrack');
     const zoomStage = document.getElementById('zoomStage');
     const zoomLayers = [
@@ -1399,6 +1449,7 @@
 
     function updateScrollScene(instant) {
       if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 44);
+      updateHeroLogoMorph();
       if (!ablaufTrack || !zoomStage) return;
 
       if (window.innerWidth <= 768) {
@@ -1426,6 +1477,7 @@
 
     window.addEventListener('scroll', () => updateScrollScene(false), { passive: true });
     window.addEventListener('resize', () => updateScrollScene(true), { passive: true });
+    window.addEventListener('load', () => updateScrollScene(true), { passive: true });
     updateScrollScene(true);
   }
 
