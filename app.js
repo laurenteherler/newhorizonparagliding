@@ -1167,7 +1167,7 @@
     const ablaufCanvas = document.getElementById('ablaufAtmosphere');
     const subpageCanvas = document.getElementById('subpageAtmosphere');
     if (heroCanvas) new SundownerAtmosphere(heroCanvas, { intensity: 0.92, cloudsOnly: true });
-    if (subpageCanvas) new SundownerAtmosphere(subpageCanvas, { intensity: 0.7, cloudsOnly: true });
+    if (subpageCanvas) new SundownerAtmosphere(subpageCanvas, { intensity: 0.95, cloudsOnly: true });
     const ablaufAtmo = ablaufCanvas ? new SundownerAtmosphere(ablaufCanvas, { intensity: 0.92 }) : null;
 
     // Dezente Maus-Parallaxe im Hero
