@@ -2288,6 +2288,35 @@ html.js-ready .ablauf-track { height: 480vh; }
 }
 
 /* ==========================================================================
+   GURADO WEBCONNECT GUTSCHEIN-MODAL (ON-DEMAND)
+   ========================================================================== */
+.gurado-modal-dialog {
+  max-width: 980px;
+}
+
+.gurado-widget-shell {
+  background: #ffffff;
+  color: #18212f;
+  border-radius: 18px;
+  border: 1px solid var(--border-subtle);
+  padding: clamp(0.75rem, 1.8vw, 1.25rem);
+  min-height: 460px;
+  overflow: hidden;
+}
+
+.gurado-loading {
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  font-size: 0.94rem;
+  color: #4b5563;
+}
+
+#guradoWidgetMount gurado-widget {
+  display: block;
+  width: 100%;
+}
+
+/* ==========================================================================
    FOOTER
    ========================================================================== */
 footer {

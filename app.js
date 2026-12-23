@@ -550,78 +550,72 @@
   }
 
   /* ========================================================================
-     5. GUTSCHEIN-MODAL (ÖFFNET SICH ERST BEIM KLICK IN DER FLUGKACHEL)
+     5. GUTSCHEIN-MODAL — GURADO WEBCONNECT (ON-DEMAND BEIM KLICK)
      ======================================================================== */
-  let voucherMode = 'flight';
+  const GURADO_SHOP = 'new-horizon-paragliding';
+  const GURADO_WIDGET_SRC = 'https://statics.gurado.de/widget/assets/widget.js';
+  const GURADO_PRODUCT_MAP = {
+    'Gleitflug|140': {
+      base: { page: 'detail', product: '1', label: 'Gleitflug (140 €)' },
+      photo: { page: 'detail', product: '5', label: 'Gleitflug mit Foto- & Videopaket (180 €)' }
+    },
+    'Thermikflug|180': {
+      base: { page: 'detail', product: '3', label: 'Thermikflug (180 €)' },
+      photo: { page: 'detail', product: '6', label: 'Thermikflug mit Foto- & Videopaket (220 €)' }
+    },
+    'Hike & Fly Tandem|300': {
+      base: { page: 'detail', product: '4', label: 'Gleitschirmflug flex (25 € – 300 €)' }
+    },
+    amount: {
+      base: { page: 'detail', product: '4', label: 'Gleitschirmflug flex (25 € – 300 €)' }
+    }
+  };
+
+  let guradoScriptPromise = null;
   let voucherEventsBound = false;
+
+  function loadGuradoScript() {
+    if (guradoScriptPromise) return guradoScriptPromise;
+    guradoScriptPromise = new Promise((resolve, reject) => {
+      if (customElements && customElements.get && customElements.get('gurado-widget')) {
+        resolve();
+        return;
+      }
+      const existing = document.querySelector(`script[src="${GURADO_WIDGET_SRC}"]`);
+      if (existing) {
+        existing.addEventListener('load', () => resolve(), { once: true });
+        existing.addEventListener('error', () => reject(new Error('load-error')), { once: true });
+        return;
+      }
+      const script = document.createElement('script');
+      script.type = 'text/javascript';
+      script.src = GURADO_WIDGET_SRC;
+      script.async = true;
+      script.onload = () => resolve();
+      script.onerror = () => {
+        guradoScriptPromise = null;
+        reject(new Error('load-error'));
+      };
+      document.head.appendChild(script);
+    });
+    return guradoScriptPromise;
+  }
 
   function ensureVoucherModal() {
     if (document.getElementById('voucherModal')) return;
     const wrapper = document.createElement('div');
     wrapper.innerHTML = `
       <div class="modal-backdrop" id="voucherModal" aria-hidden="true">
-        <div class="modal-dialog voucher-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="voucherModalTitle">
+        <div class="modal-dialog gurado-modal-dialog" role="dialog" aria-modal="true" aria-labelledby="voucherModalTitle">
           <button type="button" class="modal-close" onclick="closeVoucherModal()" aria-label="Schließen">×</button>
-          <div class="section-kicker">Geschenkgutschein · Sofort als PDF</div>
-          <h2 class="section-title" id="voucherModalTitle" style="font-size: clamp(1.75rem, 3vw, 2.3rem); margin-bottom: 0.35rem;">Freiheit <em>verschenken</em></h2>
-          <p style="color: var(--text-muted); font-size: 0.92rem;">
-            Gestalte deinen Tandemflug- oder Wertgutschein und lade ihn direkt als druckfertiges PDF herunter.
+          <div class="section-kicker">Geschenkgutschein · Sofort online kaufen</div>
+          <h2 class="section-title" id="voucherModalTitle" style="font-size: clamp(1.65rem, 3vw, 2.2rem); margin-bottom: 0.35rem;">Freiheit <em>verschenken</em></h2>
+          <p id="voucherModalSubtitle" style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem;">
+            Wähle deinen Gutschein direkt hier im integrierten Shop aus und erhalte ihn sofort per E-Mail.
           </p>
-
-          <div class="voucher-modal-grid">
-            <div class="voucher-preview">
-              <div class="voucher-top">
-                <img src="logo-light.png" alt="New Horizon Paragliding" class="voucher-logo" />
-                <span>Chiemgau · 3 Jahre gültig</span>
-              </div>
-              <h3 id="vPrevTitle">Thermikflug</h3>
-              <div class="voucher-recipient">Für: <span id="vPrevName">Lieblingsmensch</span></div>
-              <p id="vPrevMsg" class="voucher-msg-preview">
-                Ein unvergesslicher Tandemflug über den Chiemgauer Alpen!
-              </p>
-              <div class="voucher-meta">
-                <div>
-                  <strong>Fluggebiet:</strong><br />Kampenwand · Hochfelln · Hochries
-                </div>
-                <div class="voucher-price-tag" id="vPrevPrice">180 €</div>
-              </div>
-            </div>
-
-            <form class="voucher-form" id="voucherForm">
-              <div class="voucher-mode-tabs">
-                <button type="button" class="voucher-tab active" id="tabFlight" onclick="setVoucherMode('flight')">Kompletter Flug</button>
-                <button type="button" class="voucher-tab" id="tabAmount" onclick="setVoucherMode('amount')">Individueller Betrag</button>
-              </div>
-
-              <div id="voucherFlightFields" style="display: grid; gap: 0.9rem;">
-                <select id="vType" onchange="updateVoucherPreview()" aria-label="Flugpaket wählen">
-                  <option value="Gleitflug|140">Gleitflug (ca. 10–15 Min.) – 140 €</option>
-                  <option value="Thermikflug|180" selected>Thermikflug (ca. 20–30 Min.) – 180 €</option>
-                  <option value="Hike & Fly Tandem|300">Hike &amp; Fly Tandem – ab 300 €</option>
-                </select>
-                <label class="addon-toggle" style="margin-bottom: 0;">
-                  <span><input type="checkbox" id="vPhoto" onchange="updateVoucherPreview()" /> Foto- &amp; Videopaket dazubuchen</span>
-                  <span class="addon-price">+40 €</span>
-                </label>
-              </div>
-
-              <div id="voucherAmountFields" style="display: none; gap: 0.85rem;">
-                <div class="quick-amounts">
-                  <button type="button" class="quick-amt-btn" onclick="setCustomAmount(50)">50 €</button>
-                  <button type="button" class="quick-amt-btn" onclick="setCustomAmount(100)">100 €</button>
-                  <button type="button" class="quick-amt-btn" onclick="setCustomAmount(150)">150 €</button>
-                  <button type="button" class="quick-amt-btn" onclick="setCustomAmount(200)">200 €</button>
-                </div>
-                <input type="number" id="vCustomAmount" min="25" max="1000" step="5" value="100" placeholder="Wunschbetrag in €" oninput="updateVoucherPreview()" aria-label="Wunschbetrag in Euro" />
-              </div>
-
-              <input type="text" id="vRecipient" placeholder="Name des Beschenkten" oninput="updateVoucherPreview()" required />
-              <input type="text" id="vMessage" placeholder="Persönliche Grußbotschaft (optional)" oninput="updateVoucherPreview()" />
-              <input type="email" id="vEmail" placeholder="Deine E-Mail für Rechnung &amp; Aktivierung" required />
-
-              <button type="submit" class="btn-primary">Gutschein als PDF herunterladen</button>
-              <div class="form-status" id="voucherStatus">Dein PDF-Gutschein wurde erstellt und heruntergeladen!</div>
-            </form>
+          <div class="gurado-widget-shell">
+            <div class="gurado-loading" id="guradoLoading">Gutschein-Shop wird geladen…</div>
+            <div id="guradoWidgetMount"></div>
           </div>
         </div>
       </div>
@@ -632,86 +626,60 @@
   function bindVoucherModalEvents() {
     if (voucherEventsBound) return;
     const modal = document.getElementById('voucherModal');
-    const voucherForm = document.getElementById('voucherForm');
-    if (!modal || !voucherForm) return;
+    if (!modal) return;
     voucherEventsBound = true;
 
     modal.addEventListener('click', (e) => {
       if (e.target === modal) window.closeVoucherModal();
-    });
-
-    voucherForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      if (!window.jspdf || !window.jspdf.jsPDF) {
-        alert('PDF-Bibliothek wird noch geladen – bitte kurz warten und erneut klicken.');
-        return;
-      }
-      const { jsPDF } = window.jspdf;
-      const doc = new jsPDF({ orientation: 'landscape', unit: 'mm', format: 'a5' });
-      const data = getVoucherData();
-      const code = 'NH-' + Math.floor(100000 + Math.random() * 900000);
-
-      doc.setFillColor(13, 22, 38);
-      doc.rect(0, 0, 210, 148, 'F');
-      doc.setDrawColor(232, 150, 84);
-      doc.setLineWidth(1.1);
-      doc.rect(10, 10, 190, 128);
-      doc.setDrawColor(59, 130, 246);
-      doc.setLineWidth(0.35);
-      doc.rect(13, 13, 184, 122);
-
-      doc.setTextColor(245, 186, 125);
-      doc.setFontSize(10.5);
-      doc.text('NEW HORIZON PARAGLIDING  |  CHIEMGAUER ALPEN', 20, 26);
-      doc.setTextColor(250, 246, 240);
-      doc.setFontSize(28);
-      doc.text('FLUGGUTSCHEIN', 20, 44);
-      doc.setTextColor(232, 150, 84);
-      doc.setFontSize(18);
-      doc.text(data.title, 20, 56);
-      doc.setTextColor(245, 240, 232);
-      doc.setFontSize(14);
-      doc.text(`Für: ${data.recipient}`, 20, 74);
-      doc.setTextColor(203, 213, 225);
-      doc.setFontSize(11);
-      doc.text(doc.splitTextToSize(data.message, 170), 20, 86);
-      doc.setDrawColor(245, 186, 125);
-      doc.setLineWidth(0.25);
-      doc.line(20, 110, 190, 110);
-      doc.setFontSize(10);
-      doc.setTextColor(220, 228, 238);
-      doc.text('Fluggebiete: Kampenwand · Hochfelln · Hochries', 20, 120);
-      doc.text(`Gutschein-Code: ${code}  |  Wert: ${data.total} EUR  |  3 Jahre gültig`, 20, 128);
-
-      doc.save(`Gutschein-New-Horizon-${data.recipient.replace(/\s+/g, '-')}.pdf`);
-      const statusEl = document.getElementById('voucherStatus');
-      if (statusEl) statusEl.style.display = 'block';
     });
   }
 
   window.openVoucherModal = function (preset, addonId) {
     ensureVoucherModal();
     bindVoucherModalEvents();
+
     const modal = document.getElementById('voucherModal');
-    const vType = document.getElementById('vType');
-    const vPhoto = document.getElementById('vPhoto');
-    const statusEl = document.getElementById('voucherStatus');
+    const mount = document.getElementById('guradoWidgetMount');
+    const loading = document.getElementById('guradoLoading');
+    const subtitle = document.getElementById('voucherModalSubtitle');
+    const entry = GURADO_PRODUCT_MAP[preset] || GURADO_PRODUCT_MAP.amount;
     const addonEl = addonId ? document.getElementById(addonId) : null;
+    const hasAddon = Boolean(addonEl && addonEl.checked);
+    const cfg = (hasAddon && entry.photo) ? entry.photo : entry.base;
 
-    if (statusEl) statusEl.style.display = 'none';
-
-    if (preset === 'amount') {
-      window.setVoucherMode('amount');
-    } else {
-      if (vType && preset) vType.value = preset;
-      if (vPhoto) vPhoto.checked = Boolean(addonEl && addonEl.checked);
-      window.setVoucherMode('flight');
+    if (subtitle) {
+      subtitle.textContent = `Ausgewählt: ${cfg.label} – bezahle sicher direkt hier im integrierten Gutschein-Shop.`;
     }
-
     if (modal) {
       modal.classList.add('open');
       modal.setAttribute('aria-hidden', 'false');
     }
+    if (loading) {
+      loading.textContent = 'Gutschein-Shop wird geladen…';
+      loading.style.display = 'block';
+    }
+    if (mount) {
+      mount.innerHTML = '';
+    }
+
+    loadGuradoScript()
+      .then(() => {
+        if (!mount) return;
+        const widget = document.createElement('gurado-widget');
+        widget.setAttribute('shop', GURADO_SHOP);
+        widget.setAttribute('mode', 'embedded');
+        if (cfg.page) widget.setAttribute('page', cfg.page);
+        if (cfg.product) widget.setAttribute('product', cfg.product);
+        mount.innerHTML = '';
+        mount.appendChild(widget);
+        if (loading) loading.style.display = 'none';
+      })
+      .catch(() => {
+        if (loading) {
+          loading.textContent = 'Der Gutschein-Shop konnte gerade nicht geladen werden. Bitte prüfe deine Verbindung oder versuche es gleich erneut.';
+          loading.style.display = 'block';
+        }
+      });
   };
 
   window.closeVoucherModal = function () {
@@ -720,52 +688,6 @@
       modal.classList.remove('open');
       modal.setAttribute('aria-hidden', 'true');
     }
-  };
-
-  window.setVoucherMode = function (mode) {
-    voucherMode = mode;
-    const tabF = document.getElementById('tabFlight');
-    const tabA = document.getElementById('tabAmount');
-    const fieldsF = document.getElementById('voucherFlightFields');
-    const fieldsA = document.getElementById('voucherAmountFields');
-    if (tabF) tabF.classList.toggle('active', mode === 'flight');
-    if (tabA) tabA.classList.toggle('active', mode === 'amount');
-    if (fieldsF) fieldsF.style.display = mode === 'flight' ? 'grid' : 'none';
-    if (fieldsA) fieldsA.style.display = mode === 'amount' ? 'grid' : 'none';
-    window.updateVoucherPreview();
-  };
-
-  window.setCustomAmount = function (val) {
-    const el = document.getElementById('vCustomAmount');
-    if (el) el.value = val;
-    window.updateVoucherPreview();
-  };
-
-  function getVoucherData() {
-    const recipient = (document.getElementById('vRecipient')?.value || '').trim() || 'Lieblingsmensch';
-    const message = (document.getElementById('vMessage')?.value || '').trim() || 'Ein unvergesslicher Tandemflug über den Chiemgauer Alpen!';
-    if (voucherMode === 'flight') {
-      const [title, base] = (document.getElementById('vType')?.value || 'Thermikflug|180').split('|');
-      const photo = Boolean(document.getElementById('vPhoto')?.checked);
-      return {
-        title: photo ? `${title} + Foto/Video` : title,
-        total: parseInt(base, 10) + (photo ? 40 : 0),
-        recipient,
-        message
-      };
-    }
-    const amt = Math.max(25, parseInt(document.getElementById('vCustomAmount')?.value || '100', 10));
-    return { title: 'Wertgutschein', total: amt, recipient, message };
-  }
-
-  window.updateVoucherPreview = function () {
-    const titleEl = document.getElementById('vPrevTitle');
-    if (!titleEl) return;
-    const data = getVoucherData();
-    titleEl.textContent = data.title;
-    document.getElementById('vPrevName').textContent = data.recipient;
-    document.getElementById('vPrevMsg').textContent = data.message;
-    document.getElementById('vPrevPrice').textContent = `${data.total} €`;
   };
 
   /* ========================================================================
