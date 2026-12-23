@@ -76,7 +76,7 @@
     'Thermikflug (180 €)': { slug: 'thermikflug', durationMin: 90 },
     'Thermikflug + Foto/Video (220 €)': { slug: 'thermikflug-mit-foto-und-videopaket', durationMin: 100 },
     'Gruppenflug (auf Anfrage)': { slug: 'thermikflug', durationMin: 90 },
-    'Hike & Fly Tandem (ab 300 €)': { slug: 'hike-fly-tandem', durationMin: 180 }
+    'Hike & Fly (ab 250 €)': { slug: 'hike-fly-tandem', durationMin: 180 }
   };
 
   let calDate = new Date();
@@ -137,7 +137,7 @@
                   <option value="Thermikflug (180 €)">Thermikflug (180 €)</option>
                   <option value="Thermikflug + Foto/Video (220 €)">Thermikflug + Foto-/Videopaket (220 €)</option>
                   <option value="Gruppenflug (auf Anfrage)">Gruppenflug (auf Anfrage)</option>
-                  <option value="Hike & Fly Tandem (ab 300 €)">Hike &amp; Fly Tandem (ab 300 €)</option>
+                  <option value="Hike & Fly (ab 250 €)">Hike &amp; Fly (ab 250 €)</option>
                 </select>
               </div>
 
@@ -397,7 +397,7 @@
       } else if (basePkg && basePkg.startsWith('Thermikflug')) {
         select.value = hasAddon ? 'Thermikflug + Foto/Video (220 €)' : 'Thermikflug (180 €)';
       } else if (basePkg && basePkg.startsWith('Hike')) {
-        select.value = 'Hike & Fly Tandem (ab 300 €)';
+        select.value = 'Hike & Fly (ab 250 €)';
       } else {
         select.value = 'Gruppenflug (auf Anfrage)';
       }
